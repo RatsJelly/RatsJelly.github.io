@@ -7,7 +7,7 @@ Site version is in SITE_VERSION; bump it on every change.
 """
 import math, os, html, json
 
-SITE_VERSION = "1.6.0"
+SITE_VERSION = "1.6.1"
 # Set True once rockcatlabs.com is bought and verified in GitHub: writes the CNAME file for the custom domain.
 USE_DOMAIN = True
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -477,7 +477,7 @@ f.addEventListener('submit',async e=>{e.preventDefault();const d=val();
 
 radios = ("""
 <section class="band"><div class="wrap split">
-<div><div class="eyebrow">Trail Dash</div><h1>Radios</h1><p class="lead">Trail Dash controls and programs ham radios. A radio keeps a Beta tag in the app until owners confirm it works.</p></div>
+<div><div class="eyebrow">Trail Dash</div><h1>Radios</h1><p class="lead">Trail Dash controls and programs ham and GMRS radios. A radio keeps a Beta tag in the app until owners confirm it works.</p></div>
 <div><h2>How the Beta tag works</h2><p>Radios that haven't been confirmed yet show a Beta tag. When owners confirm one, it goes on the tested list below. The app reads that list from GitHub once a day and drops the Beta tag, with no app update needed.</p></div>
 </div></section>
 <section class="band paper" id="list"><div class="wrap split">
@@ -570,7 +570,7 @@ def build():
         "index.html": shell("index.html", "Rockcat Labs", "Rockcat Labs makes Trail Dash, a vehicle dashboard for daily driving, off-roading, and camping, and the Trail Dash Detector.", home),
         "trail-dash.html": shell("trail-dash.html", "Trail Dash · Rockcat Labs", TAGLINE, trail),
         "detector.html": shell("detector.html", "Trail Dash Detector · Rockcat Labs", "An ESP32 board that warns Trail Dash about trackers, drones, hidden cameras and more.", detector),
-        "radios.html": shell("radios.html", "Radios · Trail Dash", "Ham radios confirmed to work with Trail Dash, and how to report yours.", radios, radios_js),
+        "radios.html": shell("radios.html", "Radios · Trail Dash", "Ham and GMRS radios confirmed to work with Trail Dash, and how to report yours.", radios, radios_js),
         "support.html": shell("support.html", "Support · Rockcat Labs", "Help and contact for Trail Dash and the Trail Dash Detector.", support, support_js),
         "privacy.html": shell("privacy.html", "Privacy Policy · Trail Dash", "The Trail Dash privacy policy.", policy()),
         "404.html": shell("404.html", "Not found · Rockcat Labs", "Page not found.", NOT_FOUND, base='<base href="/">'),

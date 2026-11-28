@@ -7,7 +7,7 @@ Site version is in SITE_VERSION; bump it on every change.
 """
 import math, os, html, json
 
-SITE_VERSION = "1.4.3"
+SITE_VERSION = "1.5.0"
 # Set True once rockcatlabs.com is bought and verified in GitHub: writes the CNAME file for the custom domain.
 USE_DOMAIN = True
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -287,7 +287,7 @@ table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-bl
 @media(prefers-reduced-motion:no-preference){.rise{animation:rise .4s ease-out both}@keyframes rise{from{transform:translateY(14px);opacity:0}}}
 """
 
-PAGES = [("trail-dash.html", "Trail Dash"), ("detector.html", "Detector"), ("support.html", "Support"), ("privacy.html", "Privacy")]
+PAGES = [("trail-dash.html", "Trail Dash"), ("detector.html", "Detector"), ("radios.html", "Radios"), ("support.html", "Support"), ("privacy.html", "Privacy")]
 
 SITE = "https://rockcatlabs.com/"
 def meta(fname, title, desc):
@@ -381,7 +381,7 @@ trail = ("""
 <tr><td>Control of other radios</td><td>Beta until owners confirm</td></tr>
 <tr><td>Programming untested radio models</td><td>Beta until owners confirm</td></tr>
 <tr><td>Trail Dash Detector</td><td>Beta</td></tr></tbody></table>
-<p class="small muted" style="margin-top:12px">Confirmed radios lose their Beta tag right away through the <a href="support.html#radios">tested-radios list</a>, no app update needed.</p></div>
+<p class="small muted" style="margin-top:12px">Confirmed radios lose their Beta tag right away through the <a href="radios.html">tested-radios list</a>, no app update needed.</p></div>
 </div></section>
 <section class="band paper"><div class="wrap split"><div><h2>Private by design</h2><p>Trail Dash keeps your vehicles, tracks, documents, and radio logs on your phone. It only goes online for maps and public data, and rounds your position to about 1 km when a service needs to know where you are.</p>
 <a class="btn" href="privacy.html">Read the privacy policy</a></div>
@@ -430,7 +430,7 @@ detector = ("""
 support = ("""
 <section class="band"><div class="wrap split">
 <div><h1>Support</h1><p class="lead">Write to us with the form below or by email. Both reach the developer directly.</p>%s</div>
-<div><h2>Radio reports</h2><p>Some radios show a Beta tag until owners confirm they work. In Trail Dash, tap <b>Works on my radio</b> or <b>Report a problem</b>: your own email app opens a message with the radio model, how it was connected, and what the app said. Nothing is sent until you press Send, and you can edit anything first.</p></div>
+<div><h2>Radios</h2><p>Which radios are confirmed, how the Beta tag works, and how to report a radio are on the <a href="radios.html">Radios page</a>.</p></div>
 </div></section>
 <section class="band paper" id="contact"><div class="wrap split">
 <div><h2>Send us a message</h2><p class="muted">Questions, bug reports, radio reports, partnerships or press. For an app problem, include your phone model, the Trail Dash version (Settings, About), and what you were doing.</p>
@@ -445,13 +445,6 @@ support = ("""
 <p class="small" id="cstatus" role="status" aria-live="polite"></p>
 </form>
 </div></section>
-<section class="band" id="radios"><div class="wrap split">
-<div><h2>Tested radios</h2><p>Radios on this list have been confirmed by owners. The app reads the same list from GitHub once a day and drops the Beta tag, with no update needed.</p>
-<p class="small muted" id="radio-src">Showing the list as of this page's last update.</p>
-<p class="small"><a href="%s">See the list on GitHub</a></p></div>
-<div><h3>Radio control</h3><ul class="radios" id="r-control"><li>%s Kenwood TH-D75<small>control</small></li></ul>
-<h3 style="margin-top:22px">Programming (CHIRP-style)</h3><ul class="radios" id="r-chirp"><li>%s Kenwood TH-D75<small>programming</small></li></ul></div>
-</div></section>
 <section class="band"><div class="wrap"><h2>Common questions</h2>
 <details open><summary>Can I get Trail Dash now?</summary><p>Not yet. Trail Dash is coming soon to Google Play, and the Trail Dash Detector will follow. Email us to hear when they launch.</p></details>
 <details><summary>Do I need an account?</summary><p>No. Trail Dash has no account, no sign-in, and no ads.</p></details>
@@ -461,7 +454,7 @@ support = ("""
 <details><summary>How do I delete my data?</summary><p>Uninstalling Trail Dash removes everything it stored on your phone. The only thing we ever hold is email you chose to send; ask and we'll delete it.</p></details>
 <details><summary>Is there an iPhone version?</summary><p>It's in the works. Trail Dash is on Android and Android Auto first.</p></details>
 </div></section>
-""") % (copyrow(), EMAIL, GITHUB + "/blob/HEAD/tested-radios.json", ICONS['check'], ICONS['check'])
+""") % (copyrow(), EMAIL)
 
 support_js = """
 const KEY=%s, TO=%s;
@@ -483,6 +476,27 @@ f.addEventListener('submit',async e=>{e.preventDefault();const d=val();
   else throw new Error()}
  catch(e){say('Sending failed. Please try again, or email '+TO+'.','err')}
  finally{send.disabled=false}});
+""" % (json.dumps(WEB3FORMS_KEY), json.dumps(EMAIL))
+
+radios = ("""
+<section class="band"><div class="wrap split">
+<div><div class="eyebrow">Trail Dash</div><h1>Radios</h1><p class="lead">Trail Dash controls and programs ham radios. A radio keeps a Beta tag in the app until owners confirm it works.</p></div>
+<div><h2>How the Beta tag works</h2><p>Radios that haven't been confirmed yet show a Beta tag. When owners confirm one, it goes on the tested list below. The app reads that list from GitHub once a day and drops the Beta tag, with no app update needed.</p></div>
+</div></section>
+<section class="band paper" id="list"><div class="wrap split">
+<div><h2>Tested radios</h2><p>Radios on this list have been confirmed by owners and show no Beta tag in Trail Dash.</p>
+<p class="small muted" id="radio-src">Showing the list as of this page's last update.</p>
+<p class="small"><a href="%s">See the list on GitHub</a></p></div>
+<div><h3>Radio control</h3><ul class="radios" id="r-control"><li>%s Kenwood TH-D75<small>control</small></li></ul>
+<h3 style="margin-top:22px">Programming (CHIRP-style)</h3><ul class="radios" id="r-chirp"><li>%s Kenwood TH-D75<small>programming</small></li></ul></div>
+</div></section>
+<section class="band"><div class="wrap split">
+<div><h2>Report a radio</h2><p>In Trail Dash, tap <b>Works on my radio</b> or <b>Report a problem</b>: your own email app opens a message with the radio model, how it was connected, and what the app said. Nothing is sent until you press Send, and you can edit anything first.</p></div>
+<div><h2>Radio not listed?</h2><p>Tell us which radio you have and how you connect it. Use the <a href="support.html#contact">message form</a> (topic: Radio report) or write to us.</p>%s</div>
+</div></section>
+""") % (GITHUB + "/blob/HEAD/tested-radios.json", ICONS['check'], ICONS['check'], copyrow())
+
+radios_js = """
 const CHECK=%s;
 const NAMES={thd75:'Kenwood TH-D75'};
 const tidy=x=>String(x).replace(/[_-]+/g,' ').toUpperCase();
@@ -498,7 +512,7 @@ fetch('https://raw.githubusercontent.com/RatsJelly/trail-dash/HEAD/tested-radios
  const p=(j.chirp||[]).map(x=>{const a=String(x).split('|');return [a[1],a[2],a[3]].filter(Boolean).join(' ')||a[0]});
  fill('r-control',c,'control');fill('r-chirp',p,'programming');
  document.getElementById('radio-src').textContent='Live from GitHub just now.'}).catch(()=>{});
-""" % (json.dumps(WEB3FORMS_KEY), json.dumps(EMAIL), repr(ICONS['check']))
+""" % repr(ICONS['check'])
 
 def policy():
     rows = [("Maps", "OpenFreeMap, USGS The National Map, Mapzen terrain tiles (AWS)", "The map area you're viewing or downloading"),
@@ -581,7 +595,8 @@ def build():
         "index.html": shell("index.html", "Rockcat Labs", "Rockcat Labs makes Trail Dash, a vehicle dashboard for daily driving, off-roading, and camping, and the Trail Dash Detector.", home),
         "trail-dash.html": shell("trail-dash.html", "Trail Dash · Rockcat Labs", TAGLINE, trail),
         "detector.html": shell("detector.html", "Trail Dash Detector · Rockcat Labs", "An ESP32 board that warns Trail Dash about trackers, drones, hidden cameras and more.", detector),
-        "support.html": shell("support.html", "Support · Rockcat Labs", "Help, radio reports and the tested-radios list for Trail Dash.", support, support_js),
+        "radios.html": shell("radios.html", "Radios · Trail Dash", "Ham radios confirmed to work with Trail Dash, and how to report yours.", radios, radios_js),
+        "support.html": shell("support.html", "Support · Rockcat Labs", "Help and contact for Trail Dash and the Trail Dash Detector.", support, support_js),
         "privacy.html": shell("privacy.html", "Privacy Policy · Trail Dash", "The Trail Dash privacy policy.", policy()),
         "404.html": shell("404.html", "Not found · Rockcat Labs", "Page not found.", NOT_FOUND, base='<base href="/">'),
         "favicon.svg": FAVICON,

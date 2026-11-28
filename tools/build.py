@@ -7,9 +7,9 @@ Site version is in SITE_VERSION; bump it on every change.
 """
 import math, os, html
 
-SITE_VERSION = "1.0.2"
+SITE_VERSION = "1.1.0"
 # Set True once rockcatlabs.com is bought and verified in GitHub: writes the CNAME file for the custom domain.
-USE_DOMAIN = False
+USE_DOMAIN = True
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 EMAIL = "rockcatlabs@gmail.com"
 GITHUB = "https://github.com/RatsJelly/trail-dash"
@@ -203,82 +203,80 @@ ICONS = {
 
 # ---------------------------------------------------------------- page shell
 CSS = """
-/* VOICE  rugged, plain-spoken, made by someone who drives the trails
-   IDEA   a trail map and a gauge cluster: topo lines, ridges, one redline
-   PICTURE layered night ridges with the Trail Dash gauge rising over them
-   COLOUR night brown ground, desert sand pages, the icon's redline red
-   TYPE   Barlow Condensed (road-sign lettering) over Barlow */
-:root{color-scheme:light dark;--bg:light-dark(#EFE3CB,#161210);--paper:light-dark(#F8F0E1,#211A16);--ink:light-dark(#231B15,#F3E6CF);
---muted:light-dark(#5E4F40,#BFAE95);--line:light-dark(#D6C3A1,#3A3029);--red:light-dark(#B23E24,#F07A52);--rock:light-dark(#3A3029,#E8D0A6);
---night:#141110;--nightink:#F3E6CF;--nightmuted:#CDBB9F}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+/* VOICE  calm, corporate, boardroom-ready; facts over flourish
+   IDEA   an annual-report page: white paper, one rule line, a dark masthead carrying the tan mark
+   PICTURE product drawings set in dark device panels, like product photography
+   COLOUR white and warm stone, charcoal ink, brand tan for the mark, bronze for links and icons
+   TYPE   Inter throughout, tight headings, generous measure */
+:root{color-scheme:light;--bg:#FFFFFF;--paper:#F5F2ED;--ink:#1A1714;--muted:#5C5348;--line:#E3DDD3;--accent:#8A6A43;--tan:#E8D0A6;--night:#141110;--nightink:#F3E6CF;--nightmuted:#BFB3A2}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Barlow,"Segoe UI",system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3,.brand,.btn,.pill{font-family:"Barlow Condensed","Arial Narrow",Barlow,sans-serif;font-weight:700;line-height:1.05;text-wrap:balance}
-h1{font-size:clamp(40px,6vw,64px);margin:0 0 16px}h2{font-size:clamp(30px,3.6vw,42px);margin:0 0 14px}h3{font-size:24px;margin:0 0 6px}
-p{margin:0 0 14px;max-width:68ch}a{color:var(--red);text-underline-offset:3px}a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var(--red);outline-offset:3px;border-radius:6px}
-.wrap{max-width:1240px;margin:0 auto}
-.band{padding:clamp(36px,5vw,76px) max(5vw,16px)}
+html{scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 Inter,"Segoe UI",system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:Inter,"Segoe UI",system-ui,sans-serif;font-weight:650;letter-spacing:-.02em;line-height:1.12;text-wrap:balance;margin:0 0 14px}
+h1{font-size:clamp(38px,5vw,56px)}h2{font-size:clamp(28px,3vw,36px)}h3{font-size:19px;letter-spacing:-.01em;margin-bottom:6px}
+p{margin:0 0 14px;max-width:64ch}a{color:var(--accent);text-underline-offset:3px}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:6px}
+.wrap{max-width:1180px;margin:0 auto}
+.band{padding:clamp(48px,7vw,104px) max(5vw,20px)}
 .paper{background:var(--paper)}
-.night{background:var(--night);color:var(--nightink)}.night p,.night .muted{color:var(--nightmuted)}.night a{color:#F07A52}
+.night{background:var(--night);color:var(--nightink)}.night p,.night .muted{color:var(--nightmuted)}.night a{color:var(--tan)}
 .muted{color:var(--muted)}.small{font-size:14px}
-header.top{position:sticky;top:0;z-index:9;background:var(--night);color:var(--nightink);border-bottom:1px solid #3A3029}
-header.top{padding:0 max(5vw,16px)}header.top .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:6px 22px;padding:10px 0}
-.brand{display:flex;align-items:center;gap:10px;font-size:26px;color:var(--nightink);text-decoration:none;margin-right:auto;--rock:#E8D0A6;--red:#F07A52}
-.mark{width:42px;height:42px}
-nav{display:flex;flex-wrap:wrap;gap:2px 6px}nav a{color:var(--nightink);text-decoration:none;padding:10px 10px;border-radius:8px;font-size:16px}
-nav a:hover{background:#2A231E}nav a[aria-current]{color:#F07A52;box-shadow:inset 0 -3px 0 #F07A52;border-radius:0}
-.hero{position:relative;overflow:hidden}
-.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(24px,4vw,56px);align-items:center}
-.hero .lead{font-size:clamp(18px,2vw,21px);color:var(--nightmuted)}
+.lead{font-size:clamp(18px,1.8vw,21px);color:var(--muted);max-width:56ch}
+.eyebrow{font-size:14px;font-weight:600;color:var(--accent);margin-bottom:12px}
+header.top{position:sticky;top:0;z-index:9;background:var(--night);color:var(--nightink);padding:0 max(5vw,20px)}
+header.top .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:6px 28px;padding:14px 0}
+.brand{display:flex;align-items:center;gap:12px;font-size:20px;font-weight:650;letter-spacing:-.01em;color:var(--nightink);text-decoration:none;margin-right:auto}
+.mark{width:36px;height:36px}
+nav{display:flex;flex-wrap:wrap;gap:2px 4px}nav a{color:var(--nightmuted);text-decoration:none;padding:10px 12px;border-radius:8px;font-size:15px;font-weight:500}
+nav a:hover{color:var(--nightink)}nav a[aria-current]{color:var(--nightink);box-shadow:inset 0 -2px 0 var(--tan);border-radius:0}
+.hero .wrap.plain{display:block}.hero .wrap{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(32px,5vw,72px);align-items:center}
+.device{background:var(--night);border-radius:20px;padding:clamp(18px,3vw,34px);box-shadow:0 24px 60px -30px rgba(20,17,16,.55)}
 .scene{display:block;width:100%;height:auto}
-.btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
-.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border-radius:12px;font-size:20px;text-decoration:none;border:2px solid #F07A52;color:#F3E6CF;cursor:pointer;background:none}
-.btn.solid{background:#F07A52;color:#141110}.btn:hover{filter:brightness(1.1)}
-.pill{display:inline-block;font-size:17px;padding:5px 12px;border-radius:99px;border:1.5px solid currentColor;margin:0 8px 8px 0;font-weight:600}
-.pill.red{color:#F07A52}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:clamp(18px,2.4vw,30px)}
-.feat{display:grid;grid-template-columns:44px minmax(0,1fr);gap:4px 14px;align-content:start}
-.feat .ic{grid-row:span 2;width:40px;height:40px;color:var(--red)}.feat p{margin:0;color:var(--muted);font-size:16px}
-.ic{width:32px;height:32px;flex:none}
-.products{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:clamp(18px,3vw,36px)}
-.product{display:grid;grid-template-columns:120px minmax(0,1fr);gap:20px;align-items:start;background:var(--paper);border-radius:22px;padding:clamp(20px,3vw,32px);text-decoration:none;color:inherit;border:1px solid var(--line)}
-.product:hover{border-color:var(--red)}.product .appicon,.product .ic{width:120px;height:120px;border-radius:26px}
-.product .ic{background:var(--night);color:#F07A52;padding:22px;stroke-width:2}
-.product .go{color:var(--red);font-weight:600}
-.appicon{width:112px;height:112px;border-radius:24px;box-shadow:0 10px 30px rgba(0,0,0,.35)}
-.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start}
-.copyrow{display:flex;flex-wrap:wrap;align-items:center;gap:12px;font-size:clamp(20px,2.6vw,28px);font-weight:600}
-.copyrow .btn{font-size:17px;min-height:44px;color:var(--red);border-color:var(--red)}
-.night .copyrow .btn{color:#F07A52;border-color:#F07A52}
-table{border-collapse:collapse;width:100%;font-size:16px}th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
-th{font-family:"Barlow Condensed",sans-serif;font-size:19px}
-.radios{list-style:none;padding:0;margin:0;display:grid;gap:10px}
-.radios li{display:flex;gap:12px;align-items:center;background:var(--bg);border-radius:12px;padding:12px 14px}.radios .ic{color:var(--red)}
+.btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border-radius:10px;font:600 16px Inter,system-ui,sans-serif;text-decoration:none;border:1.5px solid var(--ink);color:var(--ink);cursor:pointer;background:none}
+.btn.solid{background:var(--ink);color:#fff}.btn:hover{opacity:.88}
+.night .btn{border-color:var(--tan);color:var(--tan)}.night .btn.solid{background:var(--tan);color:var(--night)}
+.pill{display:inline-block;font-size:13px;font-weight:600;padding:5px 11px;border-radius:99px;border:1px solid var(--line);background:#fff;color:var(--muted);margin:0 6px 8px 0}
+.pill.red{color:var(--accent);border-color:#D8C6AA}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));border-top:1px solid var(--line);margin-top:clamp(40px,5vw,64px)}
+.facts div{padding:22px 24px 4px 0}.facts b{display:block;font-size:15px;font-weight:600;margin-bottom:4px}.facts span{color:var(--muted);font-size:15px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:clamp(28px,3vw,44px) clamp(28px,4vw,56px)}
+.feat{display:grid;grid-template-columns:40px minmax(0,1fr);gap:2px 16px;align-content:start}
+.feat .ic{grid-row:span 2;width:28px;height:28px;color:var(--accent);margin-top:2px}.feat p{margin:0;color:var(--muted);font-size:16px}
+.ic{width:28px;height:28px;flex:none}
+.products{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr));gap:clamp(20px,3vw,32px)}
+.product{display:flex;flex-direction:column;gap:18px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:clamp(24px,3vw,36px);text-decoration:none;color:inherit;transition:border-color .2s}
+.product:hover{border-color:var(--accent)}.product p{color:var(--muted)}
+.product .appicon,.product .ic{width:72px;height:72px;border-radius:16px}
+.product .ic{background:var(--night);color:var(--tan);padding:16px;stroke-width:2}
+.product .go{color:var(--accent);font-weight:600;margin-top:auto}
+.appicon{width:88px;height:88px;border-radius:20px;box-shadow:0 10px 24px -12px rgba(0,0,0,.45)}
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,5vw,72px);align-items:start}
+.copyrow{display:flex;flex-wrap:wrap;align-items:center;gap:12px;font-size:clamp(19px,2.2vw,24px);font-weight:600}
+.copyrow .ic{color:var(--accent)}.night .copyrow .ic{color:var(--tan)}
+.copyrow .btn{font-size:15px;min-height:44px;padding:0 18px}
+table{border-collapse:collapse;width:100%;font-size:16px}th,td{text-align:left;padding:12px 14px 12px 0;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:14px;font-weight:600;color:var(--muted)}
+.radios{list-style:none;padding:0;margin:0 0 8px;display:grid;gap:10px}
+.radios li{display:flex;gap:12px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 16px}.radios .ic{color:var(--accent);width:22px;height:22px}
 .radios small{color:var(--muted);margin-left:auto;white-space:nowrap}
-details{border-bottom:1px solid var(--line);padding:6px 0}summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center;font-size:18px}
-details p{margin:4px 0 12px}
-.policy h2{margin-top:36px;font-size:32px}.policy li{margin-bottom:8px;max-width:68ch}
-.toc{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px}.toc a{flex:none;padding:8px 12px;border-radius:99px;border:1px solid var(--line);text-decoration:none;color:var(--ink);font-size:15px}
+details{border-bottom:1px solid var(--line);padding:6px 0}summary{cursor:pointer;font-weight:600;min-height:48px;display:flex;align-items:center;font-size:17px}
+details p{margin:2px 0 14px;color:var(--muted)}
+.policy h2{margin-top:44px;font-size:26px}.policy li{margin-bottom:8px;max-width:64ch}
+.toc{display:flex;gap:8px;overflow-x:auto;padding:4px 0 6px}.toc a{flex:none;padding:8px 14px;border-radius:99px;border:1px solid var(--line);background:#fff;text-decoration:none;color:var(--ink);font-size:14px}
 footer{background:var(--night);color:var(--nightmuted);font-size:15px}footer .wrap{display:flex;flex-wrap:wrap;gap:10px 28px;align-items:center}
-footer a{color:var(--nightink)}footer .brand{font-size:22px;margin-right:auto}footer .mark{width:30px;height:30px}
-.phone text{font-family:Barlow,sans-serif}.t1{fill:#F3E6CF;font-size:16px;font-weight:600}.t2{fill:#BFAE95;font-size:11px}
+footer a{color:var(--nightink)}footer .brand{font-size:17px;margin-right:auto}footer .mark{width:28px;height:28px}
+.phone text{font-family:Inter,sans-serif}.t1{fill:#F3E6CF;font-size:16px;font-weight:600}.t2{fill:#BFAE95;font-size:11px}
 .gv{fill:#F3E6CF;font-size:24px;font-weight:600;text-anchor:middle}.gl{fill:#BFAE95;font-size:13px;text-anchor:middle}
 .big{fill:#F3E6CF;font-size:28px;font-weight:600}
-.oled{fill:#9FD3FF;font:600 13px monospace}.oled.dim{fill-opacity:.6}.sos{fill:#F3E6CF;font:700 10px Barlow,sans-serif;text-anchor:middle}
-.lab{fill:#E8D0A6;font:600 15px Barlow,sans-serif;text-anchor:middle}
-.caption{font-size:13px;color:var(--nightmuted);margin-top:8px}
-.home-hero{min-height:min(78vh,640px);display:grid;align-items:end;padding:clamp(40px,8vw,110px) max(5vw,16px) clamp(40px,6vw,80px)}
-.home-hero .scene{position:absolute;inset:0;width:100%;height:100%}
-.home-hero .wrap{position:relative;display:block;width:100%}
-.home-hero h1{font-size:clamp(54px,9vw,104px);margin-bottom:10px}.home-hero .lead{max-width:34ch;color:#E8D9BF}
-.home-hero .wrap>div{max-width:560px;text-shadow:0 2px 18px rgba(0,0,0,.6)}
+.oled{fill:#9FD3FF;font:600 13px monospace}.oled.dim{fill-opacity:.6}.sos{fill:#F3E6CF;font:700 10px Inter,sans-serif;text-anchor:middle}
+.lab{fill:#E8D0A6;font:600 15px Inter,sans-serif;text-anchor:middle}
+.caption{font-size:13px;color:var(--muted);margin-top:12px}
 @media(max-width:860px){.hero .wrap,.split{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:600px){nav a{padding:10px 8px;font-size:15px}.product{grid-template-columns:minmax(0,1fr)}.product .appicon,.product .ic{width:84px;height:84px}
-.home-hero{min-height:560px}.home-hero .scene{opacity:.55}
+@media(max-width:600px){nav a{padding:10px 8px;font-size:14px}
 table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em}
 .stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;font-weight:600}.stack td:empty{display:none}}
-@media(prefers-reduced-motion:no-preference){.rise{animation:rise .9s ease-out both}@keyframes rise{from{transform:translateY(24px);opacity:0}}}
+@media(prefers-reduced-motion:no-preference){.rise{animation:rise .7s ease-out both}@keyframes rise{from{transform:translateY(14px);opacity:0}}}
 """
 
 PAGES = [("trail-dash.html", "Trail Dash"), ("detector.html", "Detector"), ("support.html", "Support"), ("privacy.html", "Privacy")]
@@ -287,10 +285,10 @@ def shell(fname, title, desc, body, extra_js=""):
     nav = "".join('<a href="%s"%s>%s</a>' % (f, ' aria-current="page"' if f == fname else '', t) for f, t in PAGES)
     return """<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>%s</title><meta name="description" content="%s"><meta name="theme-color" content="#141110">
+<title>%s</title><meta name="description" content="%s"><meta name="theme-color" content="#141110"><meta name="color-scheme" content="light">
 <link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;650;700&display=swap">
 <style>%s</style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head><body>
@@ -315,37 +313,45 @@ def feats(items):
 TAGLINE = "Your one-stop vehicle dashboard for daily driving, off-roading, and camping."
 
 home = ("""
-<section class="hero night home-hero">%s<div class="wrap"><div class="rise">
-<h1>Rockcat Labs</h1>
-<p class="lead">We make Trail Dash, a vehicle dashboard for daily driving, off-roading and camping, and the Trail Dash Detector that rides along with it.</p>
-<div class="btns"><a class="btn solid" href="trail-dash.html">See Trail Dash</a><a class="btn" href="detector.html">Meet the Detector</a></div>
+<section class="band hero"><div class="wrap">
+<div class="rise">
+<h1>Vehicle software and hardware for people who drive beyond the pavement.</h1>
+<p class="lead">We build Trail Dash, a dashboard app for daily driving, off-roading and camping, and the Trail Dash Detector, a companion device that watches for wireless threats around the vehicle.</p>
+<div class="btns"><a class="btn solid" href="trail-dash.html">Trail Dash</a><a class="btn" href="detector.html">Trail Dash Detector</a></div></div>
+<div class="device">%s</div>
+</div>
+<div class="wrap plain"><div class="facts">
+<div><b>Platforms</b><span>Android and Android Auto; iPhone in development</span></div>
+<div><b>Business model</b><span>Paid app, no ads, no accounts, no subscriptions</span></div>
+<div><b>Data</b><span>Stays on the user's phone; nothing sold or shared</span></div>
+<div><b>Code</b><span>Published on GitHub as RatsJelly/trail-dash</span></div>
 </div></div></section>
-<section class="band"><div class="wrap">
-<h2>What we make</h2>
-<div class="products">
-<a class="product" href="trail-dash.html">%s<div><h3>Trail Dash</h3><p>%s Gauges, pitch and roll, radios, power and trail maps on one screen, built for Android Auto split screen next to Google Maps.</p>
-<p><span class="pill">Android</span><span class="pill">Android Auto</span><span class="pill red">Coming to Google Play</span></p><span class="go">Read more →</span></div></a>
-<a class="product" href="detector.html">%s<div><h3>Trail Dash Detector</h3><p>A small ESP32 board that watches the airwaves around your vehicle and warns Trail Dash about trackers, drones, hidden cameras and more. It can pass alerts to your group over a Meshtastic mesh.</p>
-<p><span class="pill">Heltec WiFi LoRa 32 V4</span><span class="pill red">Beta</span></p><span class="go">Read more →</span></div></a>
+<section class="band paper"><div class="wrap">
+<div class="eyebrow">Products</div><h2>Two products, one dashboard</h2>
+<div class="products" style="margin-top:28px">
+<a class="product" href="trail-dash.html">%s<div><h3>Trail Dash</h3><p>%s Engine gauges, pitch and roll, radios, power systems and trail maps on one screen, built for Android Auto beside Google Maps.</p>
+<p><span class="pill">Android</span><span class="pill">Android Auto</span><span class="pill red">Coming to Google Play</span></p></div><span class="go">Product overview →</span></a>
+<a class="product" href="detector.html">%s<div><h3>Trail Dash Detector</h3><p>A compact ESP32 device that detects trackers, drones, hidden cameras and other wireless threats, and can relay alerts to a group over a Meshtastic mesh.</p>
+<p><span class="pill">Heltec WiFi LoRa 32 V4</span><span class="pill red">Beta</span></p></div><span class="go">Product overview →</span></a>
 </div></div></section>
-<section class="band paper"><div class="wrap"><h2>How we build</h2>%s</div></section>
-<section class="band"><div class="wrap split"><div><h2>Talk to us</h2><p>Questions, bug reports, a radio that works (or doesn't): one address reaches the developer.</p></div>
-<div>%s<p class="small" style="margin-top:12px">Or open an issue on <a href="%s">GitHub</a>.</p></div></div></section>
-""") % (HOME_SCENE, app_icon('appicon', 'h'), TAGLINE, ICONS['detector'],
-       feats([('lock', 'Your data stays on your phone', 'No account, no ads, no analytics and no tracking. We never sell or share your data.'),
-              ('code', 'Open on GitHub', 'Code and the tested-radios list live at RatsJelly/trail-dash, so anyone can check them.'),
-              ('check', 'Beta until proven', 'Radios and features stay tagged Beta until owners confirm they work in a real vehicle.')]),
+<section class="band"><div class="wrap"><div class="eyebrow">Principles</div><h2>How we build</h2><div style="margin-top:32px">%s</div></div></section>
+<section class="band paper"><div class="wrap split"><div><div class="eyebrow">Contact</div><h2>Talk to us</h2><p class="muted">Partnerships, press, support or a radio report: one address reaches the developer.</p></div>
+<div>%s<p class="small muted" style="margin-top:14px">Or open an issue on <a href="%s">GitHub</a>.</p></div></div></section>
+""") % (PHONE, app_icon('appicon', 'h'), TAGLINE, ICONS['detector'],
+       feats([('lock', 'Privacy first', 'No account, no ads, no analytics and no tracking. User data stays on the phone and is never sold or shared.'),
+              ('code', 'Open and checkable', 'Code and the tested-radios list are public on GitHub, so anyone can review them.'),
+              ('check', 'Verified before release', 'Radios and features stay marked Beta until owners confirm them in real vehicles.')]),
        copyrow(), GITHUB)
 
 trail = ("""
-<section class="band night hero"><div class="wrap">
-<div class="rise">%s<h1 style="margin-top:22px">Trail Dash</h1><p class="lead">%s</p>
+<section class="band hero"><div class="wrap">
+<div class="rise">%s<h1 style="margin-top:24px">Trail Dash</h1><p class="lead">%s</p>
 <p><span class="pill">Android</span><span class="pill">Android Auto</span><span class="pill red">Coming soon to Google Play</span></p>
 <p class="small">A paid app with no ads, no account and no subscriptions. An iPhone version is in the works.</p></div>
-<div>%s<p class="caption">Sample screen: Trail Dash on the right, Google Maps on the left, in Android Auto split screen.</p></div>
+<div><div class="device">%s</div><p class="caption">Sample screen: Trail Dash on the right, Google Maps on the left, in Android Auto split screen.</p></div>
 </div></section>
-<section class="band"><div class="wrap"><h2>Everything on one dash</h2>%s</div></section>
-<section class="band paper"><div class="wrap split">
+<section class="band paper"><div class="wrap"><h2>Everything on one dash</h2>%s</div></section>
+<section class="band"><div class="wrap split">
 <div><h2>Many vehicles, no fuss</h2><p>Add each vehicle you drive. Trail Dash opens on its own when your car's Bluetooth or your OBD2 adapter connects, and switches to that vehicle's gauges and records.</p>
 <p>Your phone is always the gauge, so there's nothing else to mount or wire for the basics: plug in a Bluetooth OBD2 adapter and go.</p></div>
 <div><h2>What's still Beta</h2><table class="stack"><thead><tr><th>Feature</th><th>Status</th></tr></thead><tbody>
@@ -356,7 +362,7 @@ trail = ("""
 <tr><td>Trail Dash Detector</td><td>Beta</td></tr></tbody></table>
 <p class="small muted" style="margin-top:12px">Confirmed radios lose their Beta tag right away through the <a href="support.html#radios">tested-radios list</a>, no app update needed.</p></div>
 </div></section>
-<section class="band night"><div class="wrap split"><div><h2>Private by design</h2><p>Trail Dash keeps your vehicles, tracks, documents and radio logs on your phone. It only goes online for maps and public data, and rounds your position to about 1 km when a service needs to know where you are.</p>
+<section class="band paper"><div class="wrap split"><div><h2>Private by design</h2><p>Trail Dash keeps your vehicles, tracks, documents and radio logs on your phone. It only goes online for maps and public data, and rounds your position to about 1 km when a service needs to know where you are.</p>
 <a class="btn" href="privacy.html">Read the privacy policy</a></div>
 <div><h2>Questions?</h2><p>Write to us any time. The app's own "Report a problem" button fills in the details for you.</p>%s</div></div></section>
 """) % (app_icon('appicon', 't'), TAGLINE, PHONE,
@@ -368,16 +374,16 @@ trail = ("""
               ('map', 'Trails and conditions', 'Maps you can download, trails, public land and camping, weather alerts, fires, stream levels, aircraft overhead.'),
               ('glove', 'Glovebox', 'Encrypted documents and photos, emergency contacts, incident notes and recall checks for your VIN.'),
               ('detector', 'Pairs with the Detector', 'Add the Trail Dash Detector and its warnings show up right on your dash.')]),
-       copyrow('night'))
+       copyrow())
 
 detector = ("""
-<section class="band night hero"><div class="wrap">
-<div class="rise"><h1>Trail Dash Detector</h1><p class="lead">A small ESP32 board that rides in your vehicle, listens to the wireless gear around you, and warns Trail Dash when something looks wrong.</p>
+<section class="band hero"><div class="wrap">
+<div class="rise"><div class="eyebrow">Companion hardware</div><h1>Trail Dash Detector</h1><p class="lead">A small ESP32 board that rides in your vehicle, listens to the wireless gear around you, and warns Trail Dash when something looks wrong.</p>
 <p><span class="pill red">Beta</span><span class="pill">Heltec WiFi LoRa 32 V4</span><span class="pill">Meshtastic link</span></p>
 <p class="small">Open-source firmware. A browser installer is on the way.</p></div>
-<div>%s</div></div></section>
-<section class="band"><div class="wrap"><h2>What it watches for</h2>%s</div></section>
-<section class="band paper"><div class="wrap split">
+<div class="device">%s</div></div></section>
+<section class="band paper"><div class="wrap"><h2>What it watches for</h2>%s</div></section>
+<section class="band"><div class="wrap split">
 <div><h2>Alerts for your whole group</h2>%s</div>
 <div><h2>Hardware</h2><table class="stack"><thead><tr><th>Part</th><th>Details</th></tr></thead><tbody>
 <tr><td>Detector board</td><td>Heltec WiFi LoRa 32 V4, the standard version (ESP32-S3R2). The V4-R8 has a different pinout and isn't supported.</td></tr>
@@ -386,7 +392,7 @@ detector = ("""
 <tr><td>Power</td><td>One USB port runs both boards.</td></tr>
 <tr><td>Screen</td><td>The board's own OLED shows status and alerts, and dims itself when nothing is happening.</td></tr></tbody></table></div>
 </div></section>
-<section class="band night"><div class="wrap split"><div><h2>Credits</h2><p>The Detector's detection work builds on <a href="https://squachwatch.com/">SquachWatch</a>. Thank you.</p></div>
+<section class="band paper"><div class="wrap split"><div><h2>Credits</h2><p>The Detector's detection work builds on <a href="https://squachwatch.com/">SquachWatch</a>. Thank you.</p></div>
 <div><h2>Build one</h2><p>The firmware is on <a href="%s">GitHub</a>. We'll post a one-click browser installer here when it's ready. Until then, questions go to:</p>%s</div></div></section>
 """) % (DETECTOR,
        feats([('detector', 'Trackers that follow you', 'Bluetooth tags that keep showing up wherever you go, not just ones passing by.'),
@@ -398,10 +404,10 @@ detector = ("""
        feats([('mesh', 'Meshtastic mesh', 'Wire it to a stock Meshtastic board and chosen alerts go out to your private group channel, no cell signal needed.'),
               ('sos', 'SOS button', 'Press SOS and the group gets an emergency message with your position.'),
               ('chip', 'Messages both ways', 'Read and send mesh messages from Trail Dash, with a link check that tells you in plain words if a wire is wrong.')]),
-       GITHUB, copyrow('night'))
+       GITHUB, copyrow())
 
 support = ("""
-<section class="band night"><div class="wrap split">
+<section class="band"><div class="wrap split">
 <div><h1>Support</h1><p class="lead">Email reaches the developer directly. Include your phone model, the Trail Dash version (Settings, About) and what you were doing.</p>%s</div>
 <div><h2>Radio reports</h2><p>Some radios show a Beta tag until owners confirm they work. In Trail Dash, tap <b>Works on my radio</b> or <b>Report a problem</b>: your own email app opens a message with the radio model, how it was connected and what the app said. Nothing is sent until you press Send, and you can edit anything first.</p></div>
 </div></section>
@@ -420,7 +426,7 @@ support = ("""
 <details><summary>How do I delete my data?</summary><p>Uninstalling Trail Dash removes everything it stored on your phone. The only thing we ever hold is email you chose to send; ask and we'll delete it.</p></details>
 <details><summary>Is there an iPhone version?</summary><p>It's in the works. Trail Dash is on Android and Android Auto first.</p></details>
 </div></section>
-""") % (copyrow('night'), GITHUB + "/blob/HEAD/tested-radios.json", ICONS['check'], ICONS['check'])
+""") % (copyrow(), GITHUB + "/blob/HEAD/tested-radios.json", ICONS['check'], ICONS['check'])
 
 support_js = """
 const CHECK=%s;
@@ -464,7 +470,7 @@ def policy():
     t1 = "".join("<tr><td>%s</td><td>%s</td><td>%s</td></tr>" % tuple(map(html.escape, r)) for r in rows)
     t2 = "".join("<tr><td>%s</td><td>%s</td></tr>" % tuple(map(html.escape, r)) for r in perms)
     return """
-<section class="band night"><div class="wrap"><h1>Trail Dash Privacy Policy</h1><p class="lead">Effective November 28, 2026. Covers the Trail Dash app for Android and the Trail Dash Detector, by Rockcat Labs.</p>
+<section class="band paper"><div class="wrap"><h1>Trail Dash Privacy Policy</h1><p class="lead">Effective November 28, 2026. Covers the Trail Dash app for Android and the Trail Dash Detector, by Rockcat Labs.</p>
 <nav class="toc" aria-label="Sections"><a href="#summary">Summary</a><a href="#phone">On your phone</a><a href="#online">What goes online</a><a href="#public">Made public</a><a href="#devices">Devices</a><a href="#permissions">Permissions</a><a href="#contact">Contact</a></nav></div></section>
 <section class="band policy"><div class="wrap">
 <h2 id="summary">Summary</h2>
@@ -502,14 +508,14 @@ def policy():
 <p>Trail Dash is not directed at children under 13 and does not knowingly collect anything from them.</p>
 <p>If this policy changes, the new version will be posted at this address with a new effective date, and big changes will be noted in the app's release notes.</p>
 <p>Trail Dash and the Trail Dash Detector are made by Rockcat Labs (rockcatlabs.com; code on GitHub: <a href="%(g)s">RatsJelly/trail-dash</a>). Questions or requests: <a href="mailto:%(e)s">%(e)s</a>. The developer holds nothing about you except emails you chose to send; ask and they will be deleted. Uninstalling the app removes everything it stored on your phone.</p>
-<p class="small muted">This website itself sets no cookies and runs no analytics. Its fonts load from Google Fonts.</p>
+<p class="small muted">This website itself sets no cookies and runs no analytics. Its font (Inter) loads from Google Fonts.</p>
 </div></section>""" % {'e': EMAIL, 'g': GITHUB, 't1': t1, 't2': t2}
 
 FAVICON = ('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200"><rect width="200" height="200" rx="44" fill="#141110"/>'
            '<g transform="translate(100 106) scale(.8) translate(-100 -103)" fill="none" stroke="%s" stroke-width="14" '
            'stroke-linecap="round" stroke-linejoin="round">%s</g></svg>') % (TAN, MARK_PATHS)
 
-NOT_FOUND = """<section class="band night" style="min-height:50vh"><div class="wrap"><h1>Off the map</h1>
+NOT_FOUND = """<section class="band" style="min-height:50vh"><div class="wrap"><h1>Off the map</h1>
 <p class="lead">That page isn't here. Try the <a href="index.html">home page</a> or <a href="support.html">support</a>.</p></div></section>"""
 
 def build():

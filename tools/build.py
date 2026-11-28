@@ -7,7 +7,7 @@ Site version is in SITE_VERSION; bump it on every change.
 """
 import math, os, html
 
-SITE_VERSION = "1.2.1"
+SITE_VERSION = "1.2.2"
 # Set True once rockcatlabs.com is bought and verified in GitHub: writes the CNAME file for the custom domain.
 USE_DOMAIN = True
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -434,12 +434,16 @@ support = ("""
 support_js = """
 const CHECK=%s;
 const NAMES={thd75:'Kenwood TH-D75'};
+const tidy=x=>String(x).replace(/[_-]+/g,' ').toUpperCase();
 const fill=(id,items,kind)=>{const ul=document.getElementById(id);ul.textContent='';
  if(!items.length){const li=document.createElement('li');li.textContent='None confirmed yet';ul.append(li);return}
  for(const name of items){const li=document.createElement('li');li.insertAdjacentHTML('afterbegin',CHECK);
   li.append(document.createTextNode(' '+name));const s=document.createElement('small');s.textContent=kind;li.append(s);ul.append(li)}};
 fetch('https://raw.githubusercontent.com/RatsJelly/trail-dash/HEAD/tested-radios.json',{cache:'no-store'}).then(r=>r.ok?r.json():Promise.reject())
-.then(j=>{const c=(j.control||[]).map(x=>NAMES[String(x)]||String(x));
+.then(async j=>{
+ try{const r=await fetch('https://raw.githubusercontent.com/RatsJelly/trail-dash/HEAD/radios.json',{cache:'no-store'});
+  if(r.ok){const m=(await r.json()).models;for(const e of (Array.isArray(m)?m:Object.values(m||{})))if(e&&e.id&&e.name&&!NAMES[e.id])NAMES[String(e.id)]=String(e.name)}}catch(e){}
+ const c=(j.control||[]).map(x=>NAMES[String(x)]||tidy(x));
  const p=(j.chirp||[]).map(x=>{const a=String(x).split('|');return [a[1],a[2],a[3]].filter(Boolean).join(' ')||a[0]});
  fill('r-control',c,'control');fill('r-chirp',p,'programming');
  document.getElementById('radio-src').textContent='Live from GitHub just now.'}).catch(()=>{});
@@ -457,7 +461,7 @@ def policy():
             ("Repeaters and reflectors", "HearHam, Pi-Star", "Nothing about you (whole lists are downloaded)"),
             ("Public safety channels", "RadioReference", "Your own RadioReference login and your area"),
             ("Recalls, complaints, VIN", "NHTSA (api.nhtsa.gov, vPIC)", "The VIN, or the make, model and year you look up"),
-            ("Vehicle readings and code titles", "OBDb and OBDex (GitHub)", "The make and model being downloaded"),
+            ("Vehicle readings", "OBDb (GitHub)", "The make and model being downloaded"),
             ("APRS stations nearby", "APRS-IS (rotate.aprs2.net)", "Only if you turn it on: your area (about 1 km) and range; your call sign and beacons if you entered one (see below)"),
             ("Tested-radios list and radio profiles", "GitHub (raw.githubusercontent.com; api.github.com when you tap Refresh)", "Nothing about you (public lists, read once a day)")]
     perms = [("Location (while the app or its service is running)", "Speed, the map, your track, cell signal marks, nearby conditions and alerts on the move"),
@@ -479,7 +483,7 @@ def policy():
 <h2 id="summary">Summary</h2>
 <p>Trail Dash keeps your data on your phone. It has no account, no ads, no analytics and no tracking, and the developer, Rockcat Labs, never sells or shares your data. The developer only receives what you choose to email (see Radio reports).</p>
 <p>The app only goes online to fetch maps and public data, such as weather alerts, trail conditions and safety recalls, and, if you turn it on, to list nearby stations on the public APRS radio network. Those requests go straight from your phone to the public service named below, and some include your position rounded to about 1 km so the service can answer for where you are.</p>
-<p>This policy covers the Trail Dash app for Android by Rockcat Labs, who can be reached at <a href="mailto:%(e)s">%(e)s</a>.</p>
+<p>This policy covers the Trail Dash app for Android and the Trail Dash Detector by Rockcat Labs, who can be reached at <a href="mailto:%(e)s">%(e)s</a>.</p>
 <h2 id="phone">What stays on your phone</h2>
 <p>Everything you enter or the app records is stored only on your phone. That includes:</p>
 <ul><li>Your vehicles, VINs, gauge readings, trip and fuel records, trouble-code history and recall checks</li><li>Your GPS track, pins, saved trails and imported GPX files</li>

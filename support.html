@@ -114,12 +114,16 @@ for(const b of document.querySelectorAll('[data-copy]')){b.addEventListener('cli
 
 const CHECK='<svg class="ic" viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="16" cy="16" r="12"/><path d="M10 16.5 L14 20.5 L22 12"/></svg>';
 const NAMES={thd75:'Kenwood TH-D75'};
+const tidy=x=>String(x).replace(/[_-]+/g,' ').toUpperCase();
 const fill=(id,items,kind)=>{const ul=document.getElementById(id);ul.textContent='';
  if(!items.length){const li=document.createElement('li');li.textContent='None confirmed yet';ul.append(li);return}
  for(const name of items){const li=document.createElement('li');li.insertAdjacentHTML('afterbegin',CHECK);
   li.append(document.createTextNode(' '+name));const s=document.createElement('small');s.textContent=kind;li.append(s);ul.append(li)}};
 fetch('https://raw.githubusercontent.com/RatsJelly/trail-dash/HEAD/tested-radios.json',{cache:'no-store'}).then(r=>r.ok?r.json():Promise.reject())
-.then(j=>{const c=(j.control||[]).map(x=>NAMES[String(x)]||String(x));
+.then(async j=>{
+ try{const r=await fetch('https://raw.githubusercontent.com/RatsJelly/trail-dash/HEAD/radios.json',{cache:'no-store'});
+  if(r.ok){const m=(await r.json()).models;for(const e of (Array.isArray(m)?m:Object.values(m||{})))if(e&&e.id&&e.name&&!NAMES[e.id])NAMES[String(e.id)]=String(e.name)}}catch(e){}
+ const c=(j.control||[]).map(x=>NAMES[String(x)]||tidy(x));
  const p=(j.chirp||[]).map(x=>{const a=String(x).split('|');return [a[1],a[2],a[3]].filter(Boolean).join(' ')||a[0]});
  fill('r-control',c,'control');fill('r-chirp',p,'programming');
  document.getElementById('radio-src').textContent='Live from GitHub just now.'}).catch(()=>{});

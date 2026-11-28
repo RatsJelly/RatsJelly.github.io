@@ -7,7 +7,7 @@ Site version is in SITE_VERSION; bump it on every change.
 """
 import math, os, html
 
-SITE_VERSION = "1.0.1"
+SITE_VERSION = "1.0.2"
 # Set True once rockcatlabs.com is bought and verified in GitHub: writes the CNAME file for the custom domain.
 USE_DOMAIN = False
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -28,13 +28,13 @@ def topo(cx, cy, n, r0, step, seed, stroke, op, sx=1.0, sy=0.62):
         out.append('<path d="M%sZ" fill="none" stroke="%s" stroke-opacity="%.2f" stroke-width="1"/>' % (" L".join(pts), stroke, op))
     return "".join(out)
 
-# Rockcat Labs mark: a boulder with cat ears, its far face in shade, two eyes.
-MARK = ('<svg class="mark" viewBox="0 0 64 64" aria-hidden="true">'
-        '<path d="M7 54 L13 33 L18 11 L28 24 L36 24 L46 11 L51 33 L57 54 Z" fill="var(--rock)"/>'
-        '<path d="M36 24 L46 11 L51 33 L57 54 L40 54 Z" fill="#000" fill-opacity=".22"/>'
-        '<path d="M18 11 L22 22 L26 23 Z M46 11 L42 22 L38 23 Z" fill="#fff" fill-opacity=".18"/>'
-        '<path d="M21.5 37 q4-3.6 8 0 q-4 2.4-8 0Z M34.5 37 q4-3.6 8 0 q-4 2.4-8 0Z" fill="var(--red)"/>'
-        '<path d="M4 54 H60" stroke="var(--rock)" stroke-width="3" stroke-linecap="round"/></svg>')
+# Rockcat Labs mark (owner's pick 2026-11-28, option C5): a rock outline shaped like a cat's head, slanted line eyes,
+# one solid tan line. Source of truth for every logo file (tools/logo.py writes them from MARK_PATHS).
+TAN = "#E8D0A6"
+MARK_PATHS = ('<path d="M22,170 L40,104 L56,36 L88,76 L112,76 L144,36 L160,104 L178,170 Z"/>'
+              '<path d="M70,114 L90,120 M130,114 L110,120"/>')
+MARK = ('<svg class="mark" viewBox="0 0 200 200" aria-hidden="true" fill="none" stroke="%s" stroke-width="10" '
+        'stroke-linecap="round" stroke-linejoin="round">%s</svg>') % (TAN, MARK_PATHS)
 
 # Trail Dash app icon, from claude/app-icon-source.md (same paths and colours).
 CREAM = '#F3E6CF'
@@ -225,7 +225,7 @@ p{margin:0 0 14px;max-width:68ch}a{color:var(--red);text-underline-offset:3px}a:
 header.top{position:sticky;top:0;z-index:9;background:var(--night);color:var(--nightink);border-bottom:1px solid #3A3029}
 header.top{padding:0 max(5vw,16px)}header.top .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:6px 22px;padding:10px 0}
 .brand{display:flex;align-items:center;gap:10px;font-size:26px;color:var(--nightink);text-decoration:none;margin-right:auto;--rock:#E8D0A6;--red:#F07A52}
-.mark{width:40px;height:40px}
+.mark{width:42px;height:42px}
 nav{display:flex;flex-wrap:wrap;gap:2px 6px}nav a{color:var(--nightink);text-decoration:none;padding:10px 10px;border-radius:8px;font-size:16px}
 nav a:hover{background:#2A231E}nav a[aria-current]{color:#F07A52;box-shadow:inset 0 -3px 0 #F07A52;border-radius:0}
 .hero{position:relative;overflow:hidden}
@@ -288,7 +288,7 @@ def shell(fname, title, desc, body, extra_js=""):
     return """<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>%s</title><meta name="description" content="%s"><meta name="theme-color" content="#141110">
-<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;600&display=swap">
 <style>%s</style>
@@ -296,7 +296,7 @@ def shell(fname, title, desc, body, extra_js=""):
 </head><body>
 <header class="top"><div class="wrap"><a class="brand" href="index.html">%s Rockcat Labs</a><nav aria-label="Main">%s</nav></div></header>
 <main>%s</main>
-<footer class="band"><div class="wrap"><a class="brand" href="index.html" style="--rock:#E8D0A6;--red:#F07A52">%s Rockcat Labs</a>
+<footer class="band"><div class="wrap"><a class="brand" href="index.html">%s Rockcat Labs</a>
 <a href="mailto:%s">%s</a><a href="%s">GitHub</a><a href="privacy.html">Privacy</a><span>© 2026 Rockcat Labs</span></div></footer>
 <script>{
 for(const b of document.querySelectorAll('[data-copy]')){b.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(b.dataset.copy);b.textContent='Copied'}catch(e){b.textContent='Select the address to copy'}setTimeout(()=>{b.textContent='Copy'},2200)})}
@@ -505,7 +505,9 @@ def policy():
 <p class="small muted">This website itself sets no cookies and runs no analytics. Its fonts load from Google Fonts.</p>
 </div></section>""" % {'e': EMAIL, 'g': GITHUB, 't1': t1, 't2': t2}
 
-FAVICON = MARK.replace('class="mark" ', 'xmlns="http://www.w3.org/2000/svg" ').replace('var(--rock)', '#3A3029').replace('var(--red)', '#C2462A')
+FAVICON = ('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200"><rect width="200" height="200" rx="44" fill="#141110"/>'
+           '<g transform="translate(100 106) scale(.8) translate(-100 -103)" fill="none" stroke="%s" stroke-width="14" '
+           'stroke-linecap="round" stroke-linejoin="round">%s</g></svg>') % (TAN, MARK_PATHS)
 
 NOT_FOUND = """<section class="band night" style="min-height:50vh"><div class="wrap"><h1>Off the map</h1>
 <p class="lead">That page isn't here. Try the <a href="index.html">home page</a> or <a href="support.html">support</a>.</p></div></section>"""

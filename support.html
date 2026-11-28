@@ -131,11 +131,11 @@ const mailto=d=>{const b=d.message+'\n\n'+d.name+(d.email?' ('+d.email+')':'');
  location.href='mailto:'+TO+'?subject='+encodeURIComponent('Rockcat Labs: '+(d.topic||'Message'))+'&body='+encodeURIComponent(b)};
 if(!KEY)send.textContent='Open in my email app';
 const HINTS={
- 'Question':'Your question, and anything that helps us answer it.',
+ 'Question':'Radio make and model (if it is about a radio):\nTrail Dash version (Settings, About):\nPhone model and Android version:\nWhat you were doing:\nWhat happened, and what you expected:\nYour question:',
  'Bug report':'What happened:\nWhat you expected:\nSteps to make it happen again:\nAny message Trail Dash showed:\nPhone model and Android version:\nTrail Dash version (Settings, About):',
  'Radio report':'Radio make and model:\nFirmware version (if the radio shows one):\nHow it is connected (USB-C cable, Bluetooth, or which programming cable):\nWhat you were doing (control, programming, scanning, or APRS):\nWhat happened, and what you expected:\nAny message Trail Dash showed:\nPhone model, Android version, and Trail Dash version:',
  'Partnership or press':'Who you are, your organization, and what you have in mind.',
- 'Other':'How can we help?'};
+ 'Other':'Radio make and model (if it is about a radio):\nTrail Dash version (Settings, About):\nPhone model and Android version:\nWhat you were doing:\nWhat happened, and what you expected:\nHow can we help?'};
 const msg=document.getElementById('cmsg'), topic=f.elements.topic;
 const hint=()=>{msg.placeholder=HINTS[topic.value]||''};topic.addEventListener('change',hint);hint();
 f.addEventListener('submit',async e=>{e.preventDefault();const d=val();

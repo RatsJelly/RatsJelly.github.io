@@ -139,7 +139,7 @@ const HINTS={
 const msg=document.getElementById('cmsg'), topic=f.elements.topic;
 const hint=()=>{msg.placeholder=HINTS[topic.value]||''};topic.addEventListener('change',hint);hint();
 f.addEventListener('submit',async e=>{e.preventDefault();const d=val();
- if(!d.name.trim()||!d.message.trim()||!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(d.email)){say('Please fill in your name, a valid email and a message.','err');return}
+ if(!d.name.trim()||!d.message.trim()||!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(d.email)){say('Please fill in your name, a valid email, and a message.','err');return}
  if(!KEY){mailto(d);return}
  if(d.botcheck)return;
  send.disabled=true;say('Sending…');

@@ -7,7 +7,7 @@ Site version is in SITE_VERSION; bump it on every change.
 """
 import math, os, html, json
 
-SITE_VERSION = "1.7.3"
+SITE_VERSION = "1.7.4"
 # Set True once rockcatlabs.com is bought and verified in GitHub: writes the CNAME file for the custom domain.
 USE_DOMAIN = True
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -390,7 +390,7 @@ trail = ("""
               ('tilt', 'Pitch and roll', 'Tilt warnings before things get steep, plus an optional rollover beacon you can cancel.'),
               ('auto', 'Made for Android Auto', 'Runs beside Google Maps in split screen and can show its next turn.'),
               ('radio', 'Ham radio', 'Radio control and programming over USB-C, APRS, Winlink email, and a map of reachable repeaters.'),
-              ('power', 'Power and camp', 'Victron power, Starlink Mini, Switch-Pros switches, fridge, propane, and tire sensors, and dash cams.'),
+              ('power', 'Power and camp', 'Victron power, Starlink Mini, Switch-Pros switches, dash cams, and fridge, propane, and tire sensors.'),
               ('map', 'Trails and conditions', 'Offline maps, trails, public land, campsites, weather alerts, fires, and stream levels.'),
               ('glove', 'Glovebox', 'Encrypted documents and photos, emergency contacts, incident notes, and recall checks for your VIN.'),
               ('detector', 'Pairs with the Detector', 'Add the Trail Dash Detector and its warnings show up right on your dash.')]),
@@ -470,7 +470,7 @@ const HINTS={
 const msg=document.getElementById('cmsg'), topic=f.elements.topic;
 const hint=()=>{msg.placeholder=HINTS[topic.value]||''};topic.addEventListener('change',hint);hint();
 f.addEventListener('submit',async e=>{e.preventDefault();const d=val();
- if(!d.name.trim()||!d.message.trim()||!/^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$/.test(d.email)){say('Please fill in your name, a valid email and a message.','err');return}
+ if(!d.name.trim()||!d.message.trim()||!/^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$/.test(d.email)){say('Please fill in your name, a valid email, and a message.','err');return}
  if(!KEY){mailto(d);return}
  if(d.botcheck)return;
  send.disabled=true;say('Sending…');
@@ -577,8 +577,8 @@ def policy():
 <h2 id="contact">Changes and contact</h2>
 <p>Changes will be posted here with a new date. Questions or deletion requests: <a href="mailto:%(e)s">%(e)s</a>.</p>
 <p class="small muted">Trail Dash is made for drivers and is not intended for children.</p>
-<p class="small muted">This website uses no cookies or analytics. The support form sends your message to %(e)s via Web3Forms. Fonts load from Google Fonts.</p>
-</div></section>""" % {'e': EMAIL, 't1': t1, 't2': t2}
+<p class="small muted">This website uses no cookies or analytics. The support form %(form)s. Fonts load from Google Fonts.</p>
+</div></section>""" % {'e': EMAIL, 't1': t1, 't2': t2, 'form': ("sends your message to %s via Web3Forms" % EMAIL) if WEB3FORMS_KEY else ("opens your email app with a message to %s; nothing is sent until you press Send" % EMAIL)}
 
 FAVICON = ('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200"><rect width="200" height="200" rx="44" fill="#141110"/>'
            '<g transform="translate(100 106) scale(.8) translate(-100 -103)" fill="none" stroke="%s" stroke-width="14" '

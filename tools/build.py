@@ -6,8 +6,9 @@ Edit the text here, then run:  python3 tools/build.py
 Site version is in SITE_VERSION; bump it on every change.
 """
 import math, os, html, json
+import versions_page
 
-SITE_VERSION = "1.7.4"
+SITE_VERSION = "1.8.0"
 # Set True once rockcatlabs.com is bought and verified in GitHub: writes the CNAME file for the custom domain.
 USE_DOMAIN = True
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -287,7 +288,7 @@ table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-bl
 @media(prefers-reduced-motion:no-preference){.rise{animation:rise .4s ease-out both}@keyframes rise{from{transform:translateY(14px);opacity:0}}}
 """
 
-PAGES = [("trail-dash.html", "Trail Dash"), ("detector.html", "Detector"), ("radios.html", "Radios"), ("support.html", "Support"), ("privacy.html", "Privacy")]
+PAGES = [("trail-dash.html", "Trail Dash"), ("detector.html", "Detector"), ("radios.html", "Radios"), ("support.html", "Support"), ("privacy.html", "Privacy"), ("versions.html", "Version history")]
 
 SITE = "https://rockcatlabs.com/"
 def meta(fname, title, desc):
@@ -588,6 +589,8 @@ NOT_FOUND = """<section class="band" style="min-height:50vh"><div class="wrap"><
 <p class="lead">That page isn't here. Try the <a href="index.html">home page</a> or <a href="support.html">support</a>.</p></div></section>"""
 
 def build():
+    vbody, vcss, vjs, vn = versions_page.page()
+    vbody = "<style>%s</style>" % vcss + vbody
     out = {
         "index.html": shell("index.html", "Rockcat Labs", "Rockcat Labs makes Trail Dash, a vehicle dashboard for daily driving, off-roading, and camping, and the Trail Dash Detector.", home),
         "trail-dash.html": shell("trail-dash.html", "Trail Dash · Rockcat Labs", TAGLINE, trail),
@@ -595,6 +598,7 @@ def build():
         "radios.html": shell("radios.html", "Radios · Trail Dash", "Ham and GMRS radios confirmed to work with Trail Dash, and how to report yours.", radios, radios_js),
         "support.html": shell("support.html", "Support · Rockcat Labs", "Help and contact for Trail Dash and the Trail Dash Detector.", support, support_js),
         "privacy.html": shell("privacy.html", "Privacy Policy · Trail Dash", "The Trail Dash privacy policy.", policy()),
+        "versions.html": shell("versions.html", "Version history · Trail Dash", "Every Trail Dash version, from the first design to today.", vbody, vjs),
         "404.html": shell("404.html", "Not found · Rockcat Labs", "Page not found.", NOT_FOUND, base='<base href="/">'),
         "favicon.svg": FAVICON,
         ".nojekyll": "",

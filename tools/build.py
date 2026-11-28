@@ -7,7 +7,7 @@ Site version is in SITE_VERSION; bump it on every change.
 """
 import math, os, html
 
-SITE_VERSION = "1.2.2"
+SITE_VERSION = "1.3.0"
 # Set True once rockcatlabs.com is bought and verified in GitHub: writes the CNAME file for the custom domain.
 USE_DOMAIN = True
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -277,21 +277,31 @@ footer a{color:var(--nightink)}footer .brand{font-size:17px;margin-right:auto}fo
 @media(max-width:600px){nav a{padding:10px 8px;font-size:14px}
 table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em}
 .stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;font-weight:600}.stack td:empty{display:none}}
-@media(prefers-reduced-motion:no-preference){.rise{animation:rise .7s ease-out both}@keyframes rise{from{transform:translateY(14px);opacity:0}}}
+@media(prefers-reduced-motion:no-preference){.rise{animation:rise .4s ease-out both}@keyframes rise{from{transform:translateY(14px);opacity:0}}}
 """
 
 PAGES = [("trail-dash.html", "Trail Dash"), ("detector.html", "Detector"), ("support.html", "Support"), ("privacy.html", "Privacy")]
+
+SITE = "https://rockcatlabs.com/"
+def meta(fname, title, desc):
+    url = SITE + ("" if fname == "index.html" else fname)
+    t, d = html.escape(title), html.escape(desc)
+    tags = '' if fname == "404.html" else '<link rel="canonical" href="%s">' % url
+    return tags + ('<meta property="og:type" content="website"><meta property="og:site_name" content="Rockcat Labs">'
+            '<meta property="og:title" content="%s"><meta property="og:description" content="%s"><meta property="og:url" content="%s">'
+            '<meta property="og:image" content="%slogo/og-image.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">'
+            '<meta name="twitter:card" content="summary_large_image">') % (t, d, url, SITE)
 
 def shell(fname, title, desc, body, extra_js="", base=""):
     nav = "".join('<a href="%s"%s>%s</a>' % (f, ' aria-current="page"' if f == fname else '', t) for f, t in PAGES)
     return """<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">%s<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>%s</title><meta name="description" content="%s"><meta name="theme-color" content="#141110"><meta name="color-scheme" content="light">
-<link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="apple-touch-icon.png">
+%s<link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;650;700&display=swap">
 <style>%s</style>
-<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+<script>document.addEventListener('DOMContentLoaded',()=>{for(const c of document.querySelectorAll('.stack td')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}})</script>
 </head><body>
 <header class="top"><div class="wrap"><a class="brand" href="index.html">%s Rockcat Labs</a><nav aria-label="Main">%s</nav></div></header>
 <div class="notice" role="note"><div class="wrap"><b>Coming soon.</b> Trail Dash and the Trail Dash Detector are not available yet. Trail Dash is headed to Google Play first.</div></div>
@@ -303,7 +313,7 @@ for(const b of document.querySelectorAll('[data-copy]')){b.addEventListener('cli
 %s
 }</script>
 </body></html>
-""" % (base, html.escape(title), html.escape(desc), CSS, MARK, nav, body, MARK, EMAIL, EMAIL, GITHUB, extra_js)
+""" % (base, html.escape(title), html.escape(desc), meta(fname, title, desc), CSS, MARK, nav, body, MARK, EMAIL, EMAIL, GITHUB, extra_js)
 
 def copyrow(cls=""):
     return '<div class="copyrow %s">%s<a href="mailto:%s">%s</a><button class="btn" type="button" data-copy="%s">Copy</button></div>' % (cls, ICONS['mail'], EMAIL, EMAIL, EMAIL)
@@ -318,7 +328,7 @@ home = ("""
 <section class="band hero"><div class="wrap">
 <div class="rise">
 <h1>Vehicle software and hardware for people who drive beyond the pavement.</h1>
-<p class="lead">We build Trail Dash, a dashboard app for daily driving, off-roading and camping, and the Trail Dash Detector, a companion device that watches for wireless threats around the vehicle, your offline camp security.</p>
+<p class="lead">We build Trail Dash, a dashboard app for daily driving, off-roading, and camping, and the Trail Dash Detector, a companion device that watches for wireless threats around the vehicle, your offline camp security.</p>
 <div class="btns"><a class="btn solid" href="trail-dash.html">Trail Dash</a><a class="btn" href="detector.html">Trail Dash Detector</a></div></div>
 <div class="device">%s</div>
 </div>
@@ -331,16 +341,16 @@ home = ("""
 <section class="band paper"><div class="wrap">
 <div class="eyebrow">Products</div><h2>Two products, one dashboard</h2>
 <div class="products" style="margin-top:28px">
-<a class="product" href="trail-dash.html">%s<div><h3>Trail Dash</h3><p>%s Engine gauges, pitch and roll, radios, power systems and trail maps on one screen, built for Android Auto beside Google Maps.</p>
+<a class="product" href="trail-dash.html">%s<div><h3>Trail Dash</h3><p>%s Engine gauges, pitch and roll, radios, power systems, and trail maps on one screen, built for Android Auto beside Google Maps.</p>
 <p><span class="pill">Android</span><span class="pill">Android Auto</span><span class="pill red">Coming soon to Google Play</span></p></div><span class="go">Product overview →</span></a>
-<a class="product" href="detector.html">%s<div><h3>Trail Dash Detector</h3><p>A compact ESP32 device that detects trackers, drones, hidden cameras and other wireless threats, and can relay alerts to a group over a Meshtastic mesh.</p>
+<a class="product" href="detector.html">%s<div><h3>Trail Dash Detector</h3><p>A compact ESP32 device that detects trackers, drones, hidden cameras, and other wireless threats, and can relay alerts to a group over a Meshtastic mesh.</p>
 <p><span class="pill">Heltec WiFi LoRa 32 V4</span><span class="pill red">Coming soon</span></p></div><span class="go">Product overview →</span></a>
 </div></div></section>
 <section class="band"><div class="wrap"><div class="eyebrow">Principles</div><h2>How we build</h2><div style="margin-top:32px">%s</div></div></section>
-<section class="band paper"><div class="wrap split"><div><div class="eyebrow">Contact</div><h2>Talk to us</h2><p class="muted">Partnerships, press, support or a radio report: one address reaches the developer.</p></div>
+<section class="band paper"><div class="wrap split"><div><div class="eyebrow">Contact</div><h2>Talk to us</h2><p class="muted">Partnerships, press, support, or a radio report: one address reaches the developer.</p></div>
 <div>%s<p class="small muted" style="margin-top:14px">Or open an issue on <a href="%s">GitHub</a>.</p></div></div></section>
 """) % (PHONE, app_icon('appicon', 'h'), TAGLINE, ICONS['detector'],
-       feats([('lock', 'Privacy first', 'No account, no ads, no analytics and no tracking. User data stays on the phone and is never sold or shared.'),
+       feats([('lock', 'Privacy first', 'No account, no ads, no analytics, and no tracking. User data stays on the phone and is never sold or shared.'),
               ('code', 'Open and checkable', 'The list of tested radios is public on GitHub, so anyone can see what has been confirmed.'),
               ('check', 'Verified before release', 'Radios and features stay marked Beta until owners confirm them.')]),
        copyrow(), GITHUB)
@@ -349,7 +359,7 @@ trail = ("""
 <section class="band hero"><div class="wrap">
 <div class="rise">%s<h1 style="margin-top:24px">Trail Dash</h1><p class="lead">%s</p>
 <p><span class="pill">Android</span><span class="pill">Android Auto</span><span class="pill red">Coming soon to Google Play</span></p>
-<p class="small">Not available yet. When it launches it will be a paid app with no ads, no account and no subscriptions. An iPhone version is in the works.</p></div>
+<p class="small">Not available yet. When it launches it will be a paid app with no ads, no account, and no subscriptions. An iPhone version is in the works.</p></div>
 <div><div class="device">%s</div><p class="caption">Sample screen: Trail Dash on the right, Google Maps on the left, in Android Auto split screen.</p></div>
 </div></section>
 <section class="band paper"><div class="wrap"><h2>Everything on one dash</h2>%s</div></section>
@@ -364,17 +374,17 @@ trail = ("""
 <tr><td>Trail Dash Detector</td><td>Beta</td></tr></tbody></table>
 <p class="small muted" style="margin-top:12px">Confirmed radios lose their Beta tag right away through the <a href="support.html#radios">tested-radios list</a>, no app update needed.</p></div>
 </div></section>
-<section class="band paper"><div class="wrap split"><div><h2>Private by design</h2><p>Trail Dash keeps your vehicles, tracks, documents and radio logs on your phone. It only goes online for maps and public data, and rounds your position to about 1 km when a service needs to know where you are.</p>
+<section class="band paper"><div class="wrap split"><div><h2>Private by design</h2><p>Trail Dash keeps your vehicles, tracks, documents, and radio logs on your phone. It only goes online for maps and public data, and rounds your position to about 1 km when a service needs to know where you are.</p>
 <a class="btn" href="privacy.html">Read the privacy policy</a></div>
 <div><h2>Questions?</h2><p>Write to us any time. The app's own "Report a problem" button fills in the details for you.</p>%s</div></div></section>
 """) % (app_icon('appicon', 't'), TAGLINE, PHONE,
        feats([('gauge', 'Gauges and OBD2', 'Live engine readings from a Bluetooth OBD2 adapter, trouble codes with plain titles, trip and fuel records, for many makes.'),
               ('tilt', 'Pitch and roll', 'An inclinometer with warnings before things get steep, plus an optional rollover beacon with a 30-second countdown you can cancel.'),
               ('auto', 'Made for Android Auto', 'Sits next to Google Maps in split screen, and can show Maps\' next turn on the Dash.'),
-              ('radio', 'Ham radio', 'Control and CHIRP-style programming over USB-C, APRS, Winlink email and a map of the repeaters you can actually reach.'),
-              ('power', 'Power and camp', 'Victron batteries and solar, Starlink Mini, up to 12 Switch-Pros switches, fridge, propane and tire sensors, dash cams.'),
+              ('radio', 'Ham radio', 'Control and CHIRP-style programming over USB-C, APRS, Winlink email, and a map of the repeaters you can actually reach.'),
+              ('power', 'Power and camp', 'Victron batteries and solar, Starlink Mini, up to 12 Switch-Pros switches, fridge, propane, and tire sensors, dash cams.'),
               ('map', 'Trails and conditions', 'Maps you can download, trails, public land and camping, weather alerts, fires, stream levels, aircraft overhead.'),
-              ('glove', 'Glovebox', 'Encrypted documents and photos, emergency contacts, incident notes and recall checks for your VIN.'),
+              ('glove', 'Glovebox', 'Encrypted documents and photos, emergency contacts, incident notes, and recall checks for your VIN.'),
               ('detector', 'Pairs with the Detector', 'Add the Trail Dash Detector and its warnings show up right on your dash.')]),
        copyrow())
 
@@ -410,8 +420,8 @@ detector = ("""
 
 support = ("""
 <section class="band"><div class="wrap split">
-<div><h1>Support</h1><p class="lead">Email reaches the developer directly. Include your phone model, the Trail Dash version (Settings, About) and what you were doing.</p>%s</div>
-<div><h2>Radio reports</h2><p>Some radios show a Beta tag until owners confirm they work. In Trail Dash, tap <b>Works on my radio</b> or <b>Report a problem</b>: your own email app opens a message with the radio model, how it was connected and what the app said. Nothing is sent until you press Send, and you can edit anything first.</p></div>
+<div><h1>Support</h1><p class="lead">Email reaches the developer directly. Include your phone model, the Trail Dash version (Settings, About), and what you were doing.</p>%s</div>
+<div><h2>Radio reports</h2><p>Some radios show a Beta tag until owners confirm they work. In Trail Dash, tap <b>Works on my radio</b> or <b>Report a problem</b>: your own email app opens a message with the radio model, how it was connected, and what the app said. Nothing is sent until you press Send, and you can edit anything first.</p></div>
 </div></section>
 <section class="band paper" id="radios"><div class="wrap split">
 <div><h2>Tested radios</h2><p>Radios on this list have been confirmed by owners. The app reads the same list from GitHub once a day and drops the Beta tag, with no update needed.</p>
@@ -422,8 +432,8 @@ support = ("""
 </div></section>
 <section class="band"><div class="wrap"><h2>Common questions</h2>
 <details open><summary>Can I get Trail Dash now?</summary><p>Not yet. Trail Dash is coming soon to Google Play, and the Trail Dash Detector will follow. Email us to hear when they launch.</p></details>
-<details><summary>Do I need an account?</summary><p>No. Trail Dash has no account, no sign-in and no ads.</p></details>
-<details><summary>Does it work without cell signal?</summary><p>Gauges, pitch and roll, radios and the Detector all work offline. Maps, weather and other online data need a connection, or map areas you downloaded before you left.</p></details>
+<details><summary>Do I need an account?</summary><p>No. Trail Dash has no account, no sign-in, and no ads.</p></details>
+<details><summary>Does it work without cell signal?</summary><p>Gauges, pitch and roll, radios, and the Detector all work offline. Maps, weather, and other online data need a connection, or map areas you downloaded before you left.</p></details>
 <details><summary>Which OBD2 adapter should I use?</summary><p>Any good Bluetooth OBD2 adapter for your vehicle. We drive with an OBDLink CX.</p></details>
 <details><summary>What does the Beta tag mean?</summary><p>That feature or radio hasn't been confirmed in a real vehicle yet. It should work, and your report helps us remove the tag.</p></details>
 <details><summary>How do I delete my data?</summary><p>Uninstalling Trail Dash removes everything it stored on your phone. The only thing we ever hold is email you chose to send; ask and we'll delete it.</p></details>
@@ -460,12 +470,12 @@ def policy():
             ("Satellites", "CelesTrak, SatNOGS", "Nothing about you"),
             ("Repeaters and reflectors", "HearHam, Pi-Star", "Nothing about you (whole lists are downloaded)"),
             ("Public safety channels", "RadioReference", "Your own RadioReference login and your area"),
-            ("Recalls, complaints, VIN", "NHTSA (api.nhtsa.gov, vPIC)", "The VIN, or the make, model and year you look up"),
+            ("Recalls, complaints, VIN", "NHTSA (api.nhtsa.gov, vPIC)", "The VIN, or the make, model, and year you look up"),
             ("Vehicle readings", "OBDb (GitHub)", "The make and model being downloaded"),
             ("APRS stations nearby", "APRS-IS (rotate.aprs2.net)", "Only if you turn it on: your area (about 1 km) and range; your call sign and beacons if you entered one (see below)"),
             ("Tested-radios list and radio profiles", "GitHub (raw.githubusercontent.com; api.github.com when you tap Refresh)", "Nothing about you (public lists, read once a day)")]
-    perms = [("Location (while the app or its service is running)", "Speed, the map, your track, cell signal marks, nearby conditions and alerts on the move"),
-             ("Nearby devices (Bluetooth)", "The OBD2 adapter, radios, the Detector, Victron and other sensors"),
+    perms = [("Location (while the app or its service is running)", "Speed, the map, your track, cell signal marks, nearby conditions, and alerts on the move"),
+             ("Nearby devices (Bluetooth)", "The OBD2 adapter, radios, the Detector, Victron, and other sensors"),
              ("Nearby Wi-Fi devices", "The dash cam's Wi-Fi and Starlink"),
              ("Camera", "Glovebox photos and the hidden-camera finder"),
              ("Microphone", "Decoding radio audio (APRS, the waterfall, USB radio audio); nothing is recorded or sent"),
@@ -481,19 +491,19 @@ def policy():
 <nav class="toc" aria-label="Sections"><a href="#summary">Summary</a><a href="#phone">On your phone</a><a href="#online">What goes online</a><a href="#public">Made public</a><a href="#devices">Devices</a><a href="#permissions">Permissions</a><a href="#contact">Contact</a></nav></div></section>
 <section class="band policy"><div class="wrap">
 <h2 id="summary">Summary</h2>
-<p>Trail Dash keeps your data on your phone. It has no account, no ads, no analytics and no tracking, and the developer, Rockcat Labs, never sells or shares your data. The developer only receives what you choose to email (see Radio reports).</p>
-<p>The app only goes online to fetch maps and public data, such as weather alerts, trail conditions and safety recalls, and, if you turn it on, to list nearby stations on the public APRS radio network. Those requests go straight from your phone to the public service named below, and some include your position rounded to about 1 km so the service can answer for where you are.</p>
+<p>Trail Dash keeps your data on your phone. It has no account, no ads, no analytics, and no tracking, and the developer, Rockcat Labs, never sells or shares your data. The developer only receives what you choose to email (see Radio reports).</p>
+<p>The app only goes online to fetch maps and public data, such as weather alerts, trail conditions, and safety recalls, and, if you turn it on, to list nearby stations on the public APRS radio network. Those requests go straight from your phone to the public service named below, and some include your position rounded to about 1 km so the service can answer for where you are.</p>
 <p>This policy covers the Trail Dash app for Android and the Trail Dash Detector by Rockcat Labs, who can be reached at <a href="mailto:%(e)s">%(e)s</a>.</p>
 <h2 id="phone">What stays on your phone</h2>
 <p>Everything you enter or the app records is stored only on your phone. That includes:</p>
-<ul><li>Your vehicles, VINs, gauge readings, trip and fuel records, trouble-code history and recall checks</li><li>Your GPS track, pins, saved trails and imported GPX files</li>
-<li>Glovebox documents and photos, incident notes, emergency contacts and roadside shortcuts</li><li>Radio channels and backups, call signs, contact log and scan history</li><li>Alerts, the event log and the crash log</li></ul>
+<ul><li>Your vehicles, VINs, gauge readings, trip and fuel records, trouble-code history, and recall checks</li><li>Your GPS track, pins, saved trails, and imported GPX files</li>
+<li>Glovebox documents and photos, incident notes, emergency contacts, and roadside shortcuts</li><li>Radio channels and backups, call signs, contact log, and scan history</li><li>Alerts, the event log, and the crash log</li></ul>
 <p>Glovebox documents and their index are encrypted on the phone. Logins and keys you enter (RadioReference, NASA FIRMS, Recreation.gov) are encrypted with a key that never leaves the phone.</p>
-<p>Android's cloud backup leaves out the Glovebox, VINs, incident details, emergency contacts, logins and device keys. A direct phone-to-phone transfer can still copy them to your new phone. Uninstalling Trail Dash deletes all of its data.</p>
+<p>Android's cloud backup leaves out the Glovebox, VINs, incident details, emergency contacts, logins, and device keys. A direct phone-to-phone transfer can still copy them to your new phone. Uninstalling Trail Dash deletes all of its data.</p>
 <h2 id="online">What goes online, and to whom</h2>
 <p>Trail Dash talks directly to these public services. Each receives only what it needs to answer, along with your phone's IP address, as with any internet request. Where a service needs your position, Trail Dash rounds it to about 1 km (0.01°) before sending; all of these connections are encrypted (HTTPS) except APRS-IS, below. Their own privacy policies apply to what they receive.</p>
 <table class="stack"><thead><tr><th>Feature</th><th>Service</th><th>What it receives</th></tr></thead><tbody>%(t1)s</tbody></table>
-<p style="margin-top:16px">None of these requests carry your name, account, contacts or documents. Opening a trail in onX, Google Maps or a website hands that place to that app or site, under its own policy.</p>
+<p style="margin-top:16px">None of these requests carry your name, account, contacts, or documents. Opening a trail in onX, Google Maps, or a website hands that place to that app or site, under its own policy.</p>
 <h2 id="public">Things you choose to make public</h2>
 <p>Some radio features exist to broadcast, so what they send is public by design. Sending anything needs your call sign, which Trail Dash only has if you enter it (and an amateur radio license to hold one); you can turn each of these off in Settings.</p>
 <ul><li><b>APRS-IS (off unless you turn it on)</b> connects to the public APRS-IS network (rotate.aprs2.net) over the internet. That network is unencrypted by design, like the radio side of APRS. To list stations near you it sends the server your area, rounded to about 1 km, and the range you chose. With your call sign entered, your beacons and the packets your radio hears are also passed to APRS-IS and can be seen on sites like aprs.fi.</li>
@@ -503,10 +513,10 @@ def policy():
 <li><b>Mesh messages and alerts (only with a Detector wired to a Meshtastic radio)</b>: messages you send, and the alert kinds you turn on, go out over the LoRa mesh to the channel you set, and alerts include your position. Your phone can also give its position to the Meshtastic radio, which shares it on the mesh as Meshtastic is set up to. Anyone with that channel's key can read them, so use a private channel.</li>
 <li><b>Anything you transmit by radio</b> can be heard by anyone on that frequency.</li></ul>
 <h2 id="devices">Devices you connect, and Google Maps turns</h2>
-<p>Trail Dash talks directly to gear you pair or plug in: an OBD2 adapter, radios, the optional Detector, Victron devices, Starlink, dash cams, switch panels, and fridge, propane and tire sensors. That happens over Bluetooth, Wi-Fi or USB, between your phone and the device, and the readings stay on your phone.</p>
-<p>The Detector and the Bluetooth search note nearby wireless devices, such as trackers, cameras and drones, so they can warn you. That list stays on your phone.</p>
+<p>Trail Dash talks directly to gear you pair or plug in: an OBD2 adapter, radios, the optional Detector, Victron devices, Starlink, dash cams, switch panels, and fridge, propane, and tire sensors. That happens over Bluetooth, Wi-Fi, or USB, between your phone and the device, and the readings stay on your phone.</p>
+<p>The Detector and the Bluetooth search note nearby wireless devices, such as trackers, cameras, and drones, so they can warn you. That list stays on your phone.</p>
 <p>If you allow notification access, Trail Dash reads only Google Maps' turn-by-turn notification, to show the next turn on the Dash and the trail map. It ignores every other app's notifications, and the turn text is shown live only. It is never saved or sent.</p>
-<p><b>Radio reports.</b> Some radios show a Beta tag until users confirm they work. If you tap "Works on my radio" or "Report a problem", your own email app opens a message to the developer with the radio model, how it was connected, what the app said, the Trail Dash and Android versions and your phone's model. Nothing is sent unless you press Send, and you can edit or delete anything first. Emails you send are kept only to fix problems and mark radios as tested.</p>
+<p><b>Radio reports.</b> Some radios show a Beta tag until users confirm they work. If you tap "Works on my radio" or "Report a problem", your own email app opens a message to the developer with the radio model, how it was connected, what the app said, the Trail Dash and Android versions, and your phone's model. Nothing is sent unless you press Send, and you can edit or delete anything first. Emails you send are kept only to fix problems and mark radios as tested.</p>
 <h2 id="permissions">Permissions</h2>
 <p>Android asks for each permission the first time a feature needs it, and you can change any of them in Android settings.</p>
 <table class="stack"><thead><tr><th>Permission</th><th>Why Trail Dash asks</th></tr></thead><tbody>%(t2)s</tbody></table>
@@ -527,7 +537,7 @@ NOT_FOUND = """<section class="band" style="min-height:50vh"><div class="wrap"><
 
 def build():
     out = {
-        "index.html": shell("index.html", "Rockcat Labs", "Rockcat Labs makes Trail Dash, a vehicle dashboard for daily driving, off-roading and camping, and the Trail Dash Detector.", home),
+        "index.html": shell("index.html", "Rockcat Labs", "Rockcat Labs makes Trail Dash, a vehicle dashboard for daily driving, off-roading, and camping, and the Trail Dash Detector.", home),
         "trail-dash.html": shell("trail-dash.html", "Trail Dash · Rockcat Labs", TAGLINE, trail),
         "detector.html": shell("detector.html", "Trail Dash Detector · Rockcat Labs", "An ESP32 board that warns Trail Dash about trackers, drones, hidden cameras and more.", detector),
         "support.html": shell("support.html", "Support · Rockcat Labs", "Help, radio reports and the tested-radios list for Trail Dash.", support, support_js),

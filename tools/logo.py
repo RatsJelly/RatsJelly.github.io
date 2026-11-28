@@ -13,7 +13,13 @@ def mark(color, w=10, bg=None):
 def lockup(color, text):
     return ('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 200"><g %s>%s</g>'
             '<text x="226" y="132" font-family="Barlow Condensed, Arial Narrow, sans-serif" font-weight="700" font-size="112" fill="%s">Rockcat Labs</text></svg>') % (G % (color, 10), MARK_PATHS, text)
+OG = ('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630"><rect width="1200" height="630" fill="#141110"/>'
+      '<g transform="translate(110 175) scale(1.4)" %s>%s</g>'
+      '<text x="460" y="300" font-family="Inter, Segoe UI, sans-serif" font-weight="700" font-size="92" fill="#F3E6CF" letter-spacing="-2">Rockcat Labs</text>'
+      '<text x="464" y="370" font-family="Inter, Segoe UI, sans-serif" font-size="34" fill="#BFB3A2">Trail Dash and the Trail Dash Detector</text>'
+      '<text x="464" y="420" font-family="Inter, Segoe UI, sans-serif" font-size="30" fill="#E8D0A6">Coming soon</text></svg>') % (G % (TAN, 10), MARK_PATHS)
 files = {
+  "og-image.svg": OG,
   "rockcat-mark-tan.svg": mark(TAN),
   "rockcat-mark-dark.svg": mark("#231B15"),
   "rockcat-icon.svg": mark(TAN, bg="#141110"),
@@ -26,4 +32,5 @@ for src, sizes in (("rockcat-mark-tan.svg", (512, 1024)), ("rockcat-icon.svg", (
     for px in sizes:
         subprocess.run(["rsvg-convert", "-w", str(px), "-h", str(px), os.path.join(OUT, src), "-o",
                         os.path.join(OUT, src.replace(".svg", "-%d.png" % px))], check=True)
+subprocess.run(["rsvg-convert", "-w", "1200", "-h", "630", os.path.join(OUT, "og-image.svg"), "-o", os.path.join(OUT, "og-image.png")], check=True)
 print("logo files:", sorted(os.listdir(OUT)))

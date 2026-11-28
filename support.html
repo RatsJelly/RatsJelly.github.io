@@ -62,7 +62,7 @@ table{border-collapse:collapse;width:100%;font-size:16px}th,td{text-align:left;p
 th{font-size:14px;font-weight:600;color:var(--muted)}
 .cform{display:grid;gap:16px}.cform label{display:grid;gap:6px;font-size:15px;font-weight:600}
 .cform input,.cform select,.cform textarea{font:16px/1.5 Inter,system-ui,sans-serif;padding:11px 14px;border:1px solid #CFC6B8;border-radius:10px;background:#fff;color:var(--ink);min-height:46px;width:100%}
-.cform textarea{resize:vertical}.cform :focus-visible{outline:3px solid var(--accent);outline-offset:1px}
+.cform textarea{resize:vertical}.cform ::placeholder{color:#9A9085;opacity:1}.cform :focus-visible{outline:3px solid var(--accent);outline-offset:1px}
 .row2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:16px}.hp{position:absolute;left:-9999px}
 #cstatus{min-height:22px;margin:0}#cstatus.ok{color:#2F6B3A}#cstatus.err{color:#A3361F}
 .radios{list-style:none;padding:0;margin:0 0 8px;display:grid;gap:10px}
@@ -95,13 +95,13 @@ table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-bl
 <h1>Support</h1><p class="lead">Write to us with the form below or by email. Both reach the developer directly.</p><div class="copyrow "><svg class="ic" viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="8" width="24" height="17" rx="3"/><path d="M5 10 L16 18 L27 10"/></svg><a href="mailto:rockcatlabs@gmail.com">rockcatlabs@gmail.com</a></div>
 </div></section>
 <section class="band paper" id="contact"><div class="wrap split">
-<div><h2>Send us a message</h2><p class="muted">Questions, bug reports, radio reports, partnerships or press. For an app problem, include your phone model, the Trail Dash version (Settings, About), and what you were doing.</p>
+<div><h2>Send us a message</h2><p class="muted">Questions, bug reports, radio reports, partnerships, or press. Pick a topic and the message box shows what helps us most.</p>
 <p class="small muted">Messages go to rockcatlabs@gmail.com. We only use what you send to answer you.</p></div>
 <form class="cform" id="cform" novalidate>
 <div class="row2"><label>Name<input name="name" autocomplete="name" required maxlength="100"></label>
 <label>Email<input name="email" type="email" autocomplete="email" required maxlength="200"></label></div>
 <label>Topic<select name="topic"><option>Question</option><option>Bug report</option><option>Radio report</option><option>Partnership or press</option><option>Other</option></select></label>
-<label>Message<textarea name="message" rows="6" required maxlength="5000"></textarea></label>
+<label>Message<textarea name="message" id="cmsg" rows="8" required maxlength="5000"></textarea></label>
 <input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
 <div class="btns" style="margin-top:6px"><button class="btn solid" type="submit" id="csend">Send message</button></div>
 <p class="small" id="cstatus" role="status" aria-live="polite"></p>
@@ -130,6 +130,14 @@ const say=(t,c)=>{st.textContent=t;st.className='small '+(c||'')};
 const mailto=d=>{const b=d.message+'\n\n'+d.name+(d.email?' ('+d.email+')':'');
  location.href='mailto:'+TO+'?subject='+encodeURIComponent('Rockcat Labs: '+(d.topic||'Message'))+'&body='+encodeURIComponent(b)};
 if(!KEY)send.textContent='Open in my email app';
+const HINTS={
+ 'Question':'Your question, and anything that helps us answer it.',
+ 'Bug report':'What happened:\nWhat you expected:\nSteps to make it happen again:\nAny message Trail Dash showed:\nPhone model and Android version:\nTrail Dash version (Settings, About):',
+ 'Radio report':'Radio make and model:\nFirmware version (if the radio shows one):\nHow it is connected (USB-C cable, Bluetooth, or which programming cable):\nWhat you were doing (control, programming, scanning, or APRS):\nWhat happened, and what you expected:\nAny message Trail Dash showed:\nPhone model, Android version, and Trail Dash version:',
+ 'Partnership or press':'Who you are, your organization, and what you have in mind.',
+ 'Other':'How can we help?'};
+const msg=document.getElementById('cmsg'), topic=f.elements.topic;
+const hint=()=>{msg.placeholder=HINTS[topic.value]||''};topic.addEventListener('change',hint);hint();
 f.addEventListener('submit',async e=>{e.preventDefault();const d=val();
  if(!d.name.trim()||!d.message.trim()||!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(d.email)){say('Please fill in your name, a valid email and a message.','err');return}
  if(!KEY){mailto(d);return}

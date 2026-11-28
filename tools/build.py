@@ -7,7 +7,7 @@ Site version is in SITE_VERSION; bump it on every change.
 """
 import math, os, html
 
-SITE_VERSION = "1.1.2"
+SITE_VERSION = "1.2.0"
 # Set True once rockcatlabs.com is bought and verified in GitHub: writes the CNAME file for the custom domain.
 USE_DOMAIN = True
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -221,6 +221,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var
 .paper{background:var(--paper)}
 .night{background:var(--night);color:var(--nightink)}.night p,.night .muted{color:var(--nightmuted)}.night a{color:var(--tan)}
 .muted{color:var(--muted)}.small{font-size:14px}
+.notice{background:#F3E6CF;color:#3A2E22;font-size:15px;padding:11px max(5vw,20px);border-bottom:1px solid #E3D3B5}.notice b{font-weight:650}
 .lead{font-size:clamp(18px,1.8vw,21px);color:var(--muted);max-width:56ch}
 .eyebrow{font-size:14px;font-weight:600;color:var(--accent);margin-bottom:12px}
 header.top{position:sticky;top:0;z-index:9;background:var(--night);color:var(--nightink);padding:0 max(5vw,20px)}
@@ -293,6 +294,7 @@ def shell(fname, title, desc, body, extra_js="", base=""):
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head><body>
 <header class="top"><div class="wrap"><a class="brand" href="index.html">%s Rockcat Labs</a><nav aria-label="Main">%s</nav></div></header>
+<div class="notice" role="note"><div class="wrap"><b>Coming soon.</b> Trail Dash and the Trail Dash Detector are not available yet. Trail Dash is headed to Google Play first.</div></div>
 <main>%s</main>
 <footer class="band"><div class="wrap"><a class="brand" href="index.html">%s Rockcat Labs</a>
 <a href="mailto:%s">%s</a><a href="%s">GitHub</a><a href="privacy.html">Privacy</a><span>© 2026 Rockcat Labs</span></div></footer>
@@ -321,25 +323,25 @@ home = ("""
 <div class="device">%s</div>
 </div>
 <div class="wrap plain"><div class="facts">
-<div><b>Platforms</b><span>Android and Android Auto; iPhone in development</span></div>
+<div><b>Availability</b><span>Coming soon; not available yet</span></div>
+<div><b>Platforms</b><span>Android and Android Auto first; iPhone in development</span></div>
 <div><b>Business model</b><span>Paid app, no ads, no accounts, no subscriptions</span></div>
 <div><b>Data</b><span>Stays on the user's phone; nothing sold or shared</span></div>
-<div><b>Code</b><span>Published on GitHub as RatsJelly/trail-dash</span></div>
 </div></div></section>
 <section class="band paper"><div class="wrap">
 <div class="eyebrow">Products</div><h2>Two products, one dashboard</h2>
 <div class="products" style="margin-top:28px">
 <a class="product" href="trail-dash.html">%s<div><h3>Trail Dash</h3><p>%s Engine gauges, pitch and roll, radios, power systems and trail maps on one screen, built for Android Auto beside Google Maps.</p>
-<p><span class="pill">Android</span><span class="pill">Android Auto</span><span class="pill red">Coming to Google Play</span></p></div><span class="go">Product overview →</span></a>
+<p><span class="pill">Android</span><span class="pill">Android Auto</span><span class="pill red">Coming soon to Google Play</span></p></div><span class="go">Product overview →</span></a>
 <a class="product" href="detector.html">%s<div><h3>Trail Dash Detector</h3><p>A compact ESP32 device that detects trackers, drones, hidden cameras and other wireless threats, and can relay alerts to a group over a Meshtastic mesh.</p>
-<p><span class="pill">Heltec WiFi LoRa 32 V4</span><span class="pill red">Beta</span></p></div><span class="go">Product overview →</span></a>
+<p><span class="pill">Heltec WiFi LoRa 32 V4</span><span class="pill red">Coming soon</span></p></div><span class="go">Product overview →</span></a>
 </div></div></section>
 <section class="band"><div class="wrap"><div class="eyebrow">Principles</div><h2>How we build</h2><div style="margin-top:32px">%s</div></div></section>
 <section class="band paper"><div class="wrap split"><div><div class="eyebrow">Contact</div><h2>Talk to us</h2><p class="muted">Partnerships, press, support or a radio report: one address reaches the developer.</p></div>
 <div>%s<p class="small muted" style="margin-top:14px">Or open an issue on <a href="%s">GitHub</a>.</p></div></div></section>
 """) % (PHONE, app_icon('appicon', 'h'), TAGLINE, ICONS['detector'],
        feats([('lock', 'Privacy first', 'No account, no ads, no analytics and no tracking. User data stays on the phone and is never sold or shared.'),
-              ('code', 'Open and checkable', 'Code and the tested-radios list are public on GitHub, so anyone can review them.'),
+              ('code', 'Open and checkable', 'The list of tested radios is public on GitHub, so anyone can see what has been confirmed.'),
               ('check', 'Verified before release', 'Radios and features stay marked Beta until owners confirm them in real vehicles.')]),
        copyrow(), GITHUB)
 
@@ -347,7 +349,7 @@ trail = ("""
 <section class="band hero"><div class="wrap">
 <div class="rise">%s<h1 style="margin-top:24px">Trail Dash</h1><p class="lead">%s</p>
 <p><span class="pill">Android</span><span class="pill">Android Auto</span><span class="pill red">Coming soon to Google Play</span></p>
-<p class="small">A paid app with no ads, no account and no subscriptions. An iPhone version is in the works.</p></div>
+<p class="small">Not available yet. When it launches it will be a paid app with no ads, no account and no subscriptions. An iPhone version is in the works.</p></div>
 <div><div class="device">%s</div><p class="caption">Sample screen: Trail Dash on the right, Google Maps on the left, in Android Auto split screen.</p></div>
 </div></section>
 <section class="band paper"><div class="wrap"><h2>Everything on one dash</h2>%s</div></section>
@@ -379,8 +381,8 @@ trail = ("""
 detector = ("""
 <section class="band hero"><div class="wrap">
 <div class="rise"><div class="eyebrow">Companion hardware</div><h1>Trail Dash Detector</h1><p class="lead">A small ESP32 board that rides in your vehicle, listens to the wireless gear around you, and warns Trail Dash when something looks wrong.</p>
-<p><span class="pill red">Beta</span><span class="pill">Heltec WiFi LoRa 32 V4</span><span class="pill">Meshtastic link</span></p>
-<p class="small">Open-source firmware. A browser installer is on the way.</p></div>
+<p><span class="pill red">Coming soon</span><span class="pill">Heltec WiFi LoRa 32 V4</span><span class="pill">Meshtastic link</span></p>
+<p class="small">Not available yet. The firmware and a browser installer will be published here when they are ready.</p></div>
 <div class="device">%s</div></div></section>
 <section class="band paper"><div class="wrap"><h2>What it watches for</h2>%s</div></section>
 <section class="band"><div class="wrap split">
@@ -393,7 +395,7 @@ detector = ("""
 <tr><td>Screen</td><td>The board's own OLED shows status and alerts, and dims itself when nothing is happening.</td></tr></tbody></table></div>
 </div></section>
 <section class="band paper"><div class="wrap split"><div><h2>Credits</h2><p>The Detector's detection work builds on <a href="https://squachwatch.com/">SquachWatch</a>. Thank you.</p></div>
-<div><h2>Build one</h2><p>The firmware is on <a href="%s">GitHub</a>. We'll post a one-click browser installer here when it's ready. Until then, questions go to:</p>%s</div></div></section>
+<div><h2>Availability</h2><p>The Trail Dash Detector is not available yet. Its firmware and a one-click browser installer will be published here when they are ready. Questions in the meantime:</p>%s</div></div></section>
 """) % (DETECTOR,
        feats([('detector', 'Trackers that follow you', 'Bluetooth tags that keep showing up wherever you go, not just ones passing by.'),
               ('radio', 'Wi-Fi attacks and jamming', 'Signs that someone is knocking devices off Wi-Fi or faking networks, such as a WiFi Pineapple.'),
@@ -404,7 +406,7 @@ detector = ("""
        feats([('mesh', 'Meshtastic mesh', 'Wire it to a stock Meshtastic board and chosen alerts go out to your private group channel, no cell signal needed.'),
               ('sos', 'SOS button', 'Press SOS and the group gets an emergency message with your position.'),
               ('chip', 'Messages both ways', 'Read and send mesh messages from Trail Dash, with a link check that tells you in plain words if a wire is wrong.')]),
-       GITHUB, copyrow())
+       copyrow())
 
 support = ("""
 <section class="band"><div class="wrap split">
@@ -419,6 +421,7 @@ support = ("""
 <h3 style="margin-top:22px">Programming (CHIRP-style)</h3><ul class="radios" id="r-chirp"><li>%s Kenwood TH-D75<small>programming</small></li></ul></div>
 </div></section>
 <section class="band"><div class="wrap"><h2>Common questions</h2>
+<details open><summary>Can I get Trail Dash now?</summary><p>Not yet. Trail Dash is coming soon to Google Play, and the Trail Dash Detector will follow. Email us to hear when they launch.</p></details>
 <details><summary>Do I need an account?</summary><p>No. Trail Dash has no account, no sign-in and no ads.</p></details>
 <details><summary>Does it work without cell signal?</summary><p>Gauges, pitch and roll, radios and the Detector all work offline. Maps, weather and other online data need a connection, or map areas you downloaded before you left.</p></details>
 <details><summary>Which OBD2 adapter should I use?</summary><p>Any good Bluetooth OBD2 adapter for your vehicle. We drive with an OBDLink CX.</p></details>

@@ -7,7 +7,7 @@ Site version is in SITE_VERSION; bump it on every change.
 """
 import math, os, html, json
 
-SITE_VERSION = "1.6.8"
+SITE_VERSION = "1.6.9"
 # Set True once rockcatlabs.com is bought and verified in GitHub: writes the CNAME file for the custom domain.
 USE_DOMAIN = True
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -437,7 +437,7 @@ support = ("""
 <div class="row2"><label>Name<input name="name" autocomplete="name" required maxlength="100"></label>
 <label>Email<input name="email" type="email" autocomplete="email" required maxlength="200"></label></div>
 <label>Topic<select name="topic"><option>Question</option><option>Bug report</option><option>Radio report</option><option>Partnership or press</option><option>Other</option></select></label>
-<label>Message<textarea name="message" id="cmsg" rows="8" required maxlength="5000"></textarea></label>
+<label>Message<textarea name="message" id="cmsg" rows="10" required maxlength="5000"></textarea></label>
 <input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
 <div class="btns" style="margin-top:6px"><button class="btn solid" type="submit" id="csend">Send message</button></div>
 <p class="small" id="cstatus" role="status" aria-live="polite"></p>
@@ -462,11 +462,11 @@ const mailto=d=>{const b=d.message+'\\n\\n'+d.name+(d.email?' ('+d.email+')':'')
  location.href='mailto:'+TO+'?subject='+encodeURIComponent('Rockcat Labs: '+(d.topic||'Message'))+'&body='+encodeURIComponent(b)};
 if(!KEY)send.textContent='Open in my email app';
 const HINTS={
- 'Question':'Radio make and model (if it is about a radio):\\nTrail Dash version (Settings, About):\\nPhone model and Android version:\\nWhat you were doing:\\nWhat happened, and what you expected:\\nYour question:',
- 'Bug report':'What happened:\\nWhat you expected:\\nSteps to make it happen again:\\nAny message Trail Dash showed:\\nPhone model and Android version:\\nTrail Dash version (Settings, About):',
- 'Radio report':'Radio make and model:\\nFirmware version (if the radio shows one):\\nHow it is connected (USB-C cable, Bluetooth, or which programming cable):\\nWhat you were doing (control, programming, scanning, or APRS):\\nWhat happened, and what you expected:\\nAny message Trail Dash showed:\\nPhone model, Android version, and Trail Dash version:',
- 'Partnership or press':'Who you are, your organization, and what you have in mind.',
- 'Other':'Radio make and model (if it is about a radio):\\nTrail Dash version (Settings, About):\\nPhone model and Android version:\\nWhat you were doing:\\nWhat happened, and what you expected:\\nHow can we help?'};
+ 'Question':'Trail Dash version (Settings > About):\\nDevice model and Android version:\\nRadio make and model (if applicable):\\nSteps taken:\\nObserved behavior:\\nExpected behavior:\\nQuestion:',
+ 'Bug report':'Summary:\\nSteps to reproduce:\\nExpected result:\\nActual result:\\nError message (if any):\\nDevice model and Android version:\\nTrail Dash version (Settings > About):',
+ 'Radio report':'Radio make and model:\\nRadio firmware version:\\nConnection type (USB-C, Bluetooth, or programming cable):\\nFunction used (control, programming, scanning, or APRS):\\nExpected result:\\nActual result:\\nError message (if any):\\nDevice model and Android version:\\nTrail Dash version (Settings > About):',
+ 'Partnership or press':'Organization:\\nNature of your inquiry:\\nTimeline (if any):',
+ 'Other':'Trail Dash version (Settings > About):\\nDevice model and Android version:\\nRadio make and model (if applicable):\\nSteps taken:\\nObserved behavior:\\nExpected behavior:\\nDetails:'};
 const msg=document.getElementById('cmsg'), topic=f.elements.topic;
 const hint=()=>{msg.placeholder=HINTS[topic.value]||''};topic.addEventListener('change',hint);hint();
 f.addEventListener('submit',async e=>{e.preventDefault();const d=val();
@@ -484,14 +484,14 @@ f.addEventListener('submit',async e=>{e.preventDefault();const d=val();
 """ % (json.dumps(WEB3FORMS_KEY), json.dumps(EMAIL))
 
 RADIO_BODY = """Radio make and model:
-Firmware version (if the radio shows one):
-How it's connected (USB-C cable, Bluetooth, or which programming cable):
-What I was doing (radio control, programming, scanning, or APRS):
-What happened:
-What I expected:
-Any message Trail Dash showed (attach a screenshot if you can):
-Phone model and Android version:
-Trail Dash version (Settings, About):
+Radio firmware version:
+Connection type (USB-C, Bluetooth, or programming cable):
+Function used (control, programming, scanning, or APRS):
+Expected result:
+Actual result:
+Error message (if any):
+Device model and Android version:
+Trail Dash version (Settings > About):
 """
 from urllib.parse import quote
 RADIO_MAILTO = "mailto:%s?subject=%s&body=%s" % (EMAIL, quote("Radio report: "), quote(RADIO_BODY))

@@ -7,7 +7,7 @@ Site version is in SITE_VERSION; bump it on every change.
 """
 import math, os, html, json
 
-SITE_VERSION = "1.6.7"
+SITE_VERSION = "1.6.8"
 # Set True once rockcatlabs.com is bought and verified in GitHub: writes the CNAME file for the custom domain.
 USE_DOMAIN = True
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -500,7 +500,7 @@ radios = ("""
 <section class="band"><div class="wrap split">
 <div><div class="eyebrow">Trail Dash</div><h1>Radios</h1><p class="lead">Trail Dash controls and programs ham and GMRS radios. A radio keeps a Beta tag in the app until owners confirm it works.</p></div>
 <div><h2>How the Beta tag works</h2><p>Radios show a Beta tag until owners confirm them. Confirmed radios go on the list below, and the tag drops within a day.</p>
-<p>Radio not working? <a href="%s">Email us</a> with, for example, the radio make and model, how it's connected (USB-C, Bluetooth, or which cable), what you were doing, what happened, any message Trail Dash showed, and your phone and Trail Dash versions. Radio fixes go out with the next app update.</p></div>
+<p>Radio not working? <a href="%s">Email us</a> with the radio make and model, how it's connected (USB-C, Bluetooth, or which cable), what you were doing, what happened, any message Trail Dash showed, and your phone and Trail Dash versions. Radio fixes go out with the next app update.</p></div>
 </div></section>
 <section class="band paper" id="list"><div class="wrap split">
 <div><h2>Tested radios</h2><p>Radios on this list have been confirmed by owners and show no Beta tag in Trail Dash.</p>

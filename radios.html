@@ -65,6 +65,7 @@ th{font-size:14px;font-weight:600;color:var(--muted)}
 .cform textarea{resize:vertical}.cform :focus-visible{outline:3px solid var(--accent);outline-offset:1px}
 .row2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:16px}.hp{position:absolute;left:-9999px}
 #cstatus{min-height:22px;margin:0}#cstatus.ok{color:#2F6B3A}#cstatus.err{color:#A3361F}
+.tips{margin:0 0 14px;padding-left:20px;color:var(--ink)}.tips li{margin-bottom:4px}
 .radios{list-style:none;padding:0;margin:0 0 8px;display:grid;gap:10px}
 .radios li{display:flex;gap:12px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 16px}.radios .ic{color:var(--accent);width:22px;height:22px}
 .radios small{color:var(--muted);margin-left:auto;white-space:nowrap}
@@ -93,7 +94,14 @@ table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-bl
 <main>
 <section class="band"><div class="wrap split">
 <div><div class="eyebrow">Trail Dash</div><h1>Radios</h1><p class="lead">Trail Dash controls and programs ham and GMRS radios. A radio keeps a Beta tag in the app until owners confirm it works.</p></div>
-<div><h2>How the Beta tag works</h2><p>Radios that haven't been confirmed yet show a Beta tag. When owners confirm one, it goes on the tested list below. The app reads that list from GitHub once a day and drops the Beta tag, with no app update needed.</p><p>If your radio doesn't work, email us at <a href="mailto:rockcatlabs@gmail.com">rockcatlabs@gmail.com</a> with the model and how you connected it. Radio fixes go out with the next app update.</p></div>
+<div><h2>How the Beta tag works</h2><p>Radios that haven't been confirmed yet show a Beta tag. When owners confirm one, it goes on the tested list below. The app reads that list from GitHub once a day and drops the Beta tag, with no app update needed.</p><p>If your radio doesn't work, email us at <a href="mailto:rockcatlabs@gmail.com">rockcatlabs@gmail.com</a>. These details help us find the problem:</p>
+<ul class="tips"><li>Radio make and model, and its firmware version if it shows one</li>
+<li>How you connected it: USB-C cable, Bluetooth, or a programming cable (which one)</li>
+<li>What you were doing: radio control, programming, scanning, or APRS</li>
+<li>What happened, and what you expected to happen</li>
+<li>Any message Trail Dash showed (a screenshot helps)</li>
+<li>Your phone model, Android version, and Trail Dash version (Settings, About)</li></ul>
+<p>Radio fixes go out with the next app update.</p></div>
 </div></section>
 <section class="band paper" id="list"><div class="wrap split">
 <div><h2>Tested radios</h2><p>Radios on this list have been confirmed by owners and show no Beta tag in Trail Dash.</p>

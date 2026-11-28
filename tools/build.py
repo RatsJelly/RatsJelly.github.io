@@ -7,7 +7,7 @@ Site version is in SITE_VERSION; bump it on every change.
 """
 import math, os, html, json
 
-SITE_VERSION = "1.5.2"
+SITE_VERSION = "1.5.3"
 # Set True once rockcatlabs.com is bought and verified in GitHub: writes the CNAME file for the custom domain.
 USE_DOMAIN = True
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -376,7 +376,6 @@ trail = ("""
 <div><h2>Many vehicles, no fuss</h2><p>Add each vehicle you drive. Trail Dash opens on its own when your car's Bluetooth or your OBD2 adapter connects, and switches to that vehicle's gauges and records.</p>
 <p>Your phone is always the gauge, so there's nothing else to mount or wire for the basics: plug in a Bluetooth OBD2 adapter and go.</p></div>
 <div><h2>What's still Beta</h2><table class="stack"><thead><tr><th>Feature</th><th>Status</th></tr></thead><tbody>
-<tr><td>Kenwood TH-D75 control and programming</td><td>Tested</td></tr>
 <tr><td>Android Auto</td><td>Ready</td></tr>
 <tr><td>Control of other radios</td><td>Beta until owners confirm</td></tr>
 <tr><td>Programming untested radio models</td><td>Beta until owners confirm</td></tr>

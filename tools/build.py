@@ -7,7 +7,7 @@ Site version is in SITE_VERSION; bump it on every change.
 """
 import math, os, html, json
 
-SITE_VERSION = "1.4.2"
+SITE_VERSION = "1.4.3"
 # Set True once rockcatlabs.com is bought and verified in GitHub: writes the CNAME file for the custom domain.
 USE_DOMAIN = True
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -257,7 +257,7 @@ nav a:hover{color:var(--nightink)}nav a[aria-current]{color:var(--nightink);box-
 .split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,5vw,72px);align-items:start}
 .copyrow{display:flex;flex-wrap:wrap;align-items:center;gap:12px;font-size:clamp(19px,2.2vw,24px);font-weight:600}
 .copyrow .ic{color:var(--accent)}.night .copyrow .ic{color:var(--tan)}
-.copyrow .btn{font-size:15px;min-height:44px;padding:0 18px}
+.copied{font-size:13px;font-weight:500;color:var(--muted);margin-left:10px}footer .copied{color:var(--nightmuted)}
 table{border-collapse:collapse;width:100%;font-size:16px}th,td{text-align:left;padding:12px 14px 12px 0;border-bottom:1px solid var(--line);vertical-align:top}
 th{font-size:14px;font-weight:600;color:var(--muted)}
 .cform{display:grid;gap:16px}.cform label{display:grid;gap:6px;font-size:15px;font-weight:600}
@@ -316,14 +316,16 @@ def shell(fname, title, desc, body, extra_js="", base=""):
 <footer class="band"><div class="wrap"><a class="brand" href="index.html">%s Rockcat Labs</a>
 <a href="mailto:%s">%s</a><a href="%s">GitHub</a><a href="privacy.html">Privacy</a><span>© 2026 Rockcat Labs</span></div></footer>
 <script>{
-for(const b of document.querySelectorAll('[data-copy]')){b.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(b.dataset.copy);b.textContent='Copied'}catch(e){b.textContent='Select the address to copy'}setTimeout(()=>{b.textContent='Copy'},2200)})}
+for(const a of document.querySelectorAll('a[href^="mailto:"]')){a.addEventListener('click',()=>{const t=a.href.slice(7).split('?')[0];
+ try{navigator.clipboard.writeText(t).then(()=>{let n=a.nextElementSibling;if(!n||!n.classList.contains('copied')){n=document.createElement('span');n.className='copied';a.after(n)}
+  n.textContent='Address copied';clearTimeout(n._t);n._t=setTimeout(()=>n.remove(),2500)}).catch(()=>{})}catch(e){}})}
 %s
 }</script>
 </body></html>
 """ % (base, html.escape(title), html.escape(desc), meta(fname, title, desc), CSS, MARK, nav, body, MARK, EMAIL, EMAIL, GITHUB, extra_js)
 
 def copyrow(cls=""):
-    return '<div class="copyrow %s">%s<a href="mailto:%s">%s</a><button class="btn" type="button" data-copy="%s">Copy</button></div>' % (cls, ICONS['mail'], EMAIL, EMAIL, EMAIL)
+    return '<div class="copyrow %s">%s<a href="mailto:%s">%s</a></div>' % (cls, ICONS['mail'], EMAIL, EMAIL)
 
 def feats(items):
     return '<div class="grid">' + "".join('<div class="feat">%s<h3>%s</h3><p>%s</p></div>' % (ICONS[i], h, p) for i, h, p in items) + '</div>'

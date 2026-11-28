@@ -7,7 +7,7 @@ Site version is in SITE_VERSION; bump it on every change.
 """
 import math, os, html, json
 
-SITE_VERSION = "1.5.1"
+SITE_VERSION = "1.5.2"
 # Set True once rockcatlabs.com is bought and verified in GitHub: writes the CNAME file for the custom domain.
 USE_DOMAIN = True
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -428,9 +428,8 @@ detector = ("""
        copyrow())
 
 support = ("""
-<section class="band"><div class="wrap split">
-<div><h1>Support</h1><p class="lead">Write to us with the form below or by email. Both reach the developer directly.</p>%s</div>
-<div><h2>Radios</h2><p>Which radios are confirmed, how the Beta tag works, and how to report a radio are on the <a href="radios.html">Radios page</a>.</p></div>
+<section class="band"><div class="wrap">
+<h1>Support</h1><p class="lead">Write to us with the form below or by email. Both reach the developer directly.</p>%s
 </div></section>
 <section class="band paper" id="contact"><div class="wrap split">
 <div><h2>Send us a message</h2><p class="muted">Questions, bug reports, radio reports, partnerships or press. For an app problem, include your phone model, the Trail Dash version (Settings, About), and what you were doing.</p>
@@ -450,7 +449,6 @@ support = ("""
 <details><summary>Do I need an account?</summary><p>No. Trail Dash has no account, no sign-in, and no ads.</p></details>
 <details><summary>Does it work without cell signal?</summary><p>Gauges, pitch and roll, radios, and the Detector all work offline. Maps, weather, and other online data need a connection, or map areas you downloaded before you left.</p></details>
 <details><summary>Which OBD2 adapter should I use?</summary><p>Any Bluetooth OBD2 adapter built on the ELM327 chip. Search for <b>ELM327 Bluetooth OBD2</b> on Amazon or anywhere adapters are sold. Trail Dash works with both Bluetooth LE and classic Bluetooth ELM327 adapters, including OBDLink, Vgate, vLinker, and Konnwei. We drive with an OBDLink CX.</p></details>
-<details><summary>What does the Beta tag mean?</summary><p>That feature or radio hasn't been confirmed in a real vehicle yet. It should work, and your report helps us remove the tag.</p></details>
 <details><summary>How do I delete my data?</summary><p>Uninstalling Trail Dash removes everything it stored on your phone. The only thing we ever hold is email you chose to send; ask and we'll delete it.</p></details>
 <details><summary>Is there an iPhone version?</summary><p>It's in the works. Trail Dash is on Android and Android Auto first.</p></details>
 </div></section>

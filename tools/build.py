@@ -7,7 +7,7 @@ Site version is in SITE_VERSION; bump it on every change.
 """
 import math, os, html, json
 
-SITE_VERSION = "1.4.0"
+SITE_VERSION = "1.4.1"
 # Set True once rockcatlabs.com is bought and verified in GitHub: writes the CNAME file for the custom domain.
 USE_DOMAIN = True
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -439,7 +439,7 @@ support = ("""
 <label>Topic<select name="topic"><option>Question</option><option>Bug report</option><option>Radio report</option><option>Partnership or press</option><option>Other</option></select></label>
 <label>Message<textarea name="message" rows="6" required maxlength="5000"></textarea></label>
 <input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
-<div class="btns" style="margin-top:6px"><button class="btn solid" type="submit" id="csend">Send message</button><button class="btn" type="button" id="cmail">Use my email app instead</button></div>
+<div class="btns" style="margin-top:6px"><button class="btn solid" type="submit" id="csend">Send message</button></div>
 <p class="small" id="cstatus" role="status" aria-live="polite"></p>
 </form>
 </div></section>
@@ -468,8 +468,7 @@ const val=()=>Object.fromEntries(new FormData(f));
 const say=(t,c)=>{st.textContent=t;st.className='small '+(c||'')};
 const mailto=d=>{const b=d.message+'\\n\\n'+d.name+(d.email?' ('+d.email+')':'');
  location.href='mailto:'+TO+'?subject='+encodeURIComponent('Rockcat Labs: '+(d.topic||'Message'))+'&body='+encodeURIComponent(b)};
-document.getElementById('cmail').addEventListener('click',()=>mailto(val()));
-if(!KEY){send.textContent='Open in my email app';document.getElementById('cmail').hidden=true}
+if(!KEY)send.textContent='Open in my email app';
 f.addEventListener('submit',async e=>{e.preventDefault();const d=val();
  if(!d.name.trim()||!d.message.trim()||!/^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$/.test(d.email)){say('Please fill in your name, a valid email and a message.','err');return}
  if(!KEY){mailto(d);return}
@@ -480,7 +479,7 @@ f.addEventListener('submit',async e=>{e.preventDefault();const d=val();
   const j=await r.json().catch(()=>({}));
   if(r.ok&&j.success!==false){f.reset();say('Thanks, your message was sent. We will reply by email.','ok')}
   else throw new Error()}
- catch(e){say('Sending failed. Use the email app button instead, or write to '+TO+'.','err')}
+ catch(e){say('Sending failed. Please try again, or email '+TO+'.','err')}
  finally{send.disabled=false}});
 const CHECK=%s;
 const NAMES={thd75:'Kenwood TH-D75'};

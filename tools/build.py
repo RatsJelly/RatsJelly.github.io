@@ -7,7 +7,7 @@ Site version is in SITE_VERSION; bump it on every change.
 """
 import math, os, html
 
-SITE_VERSION = "1.1.1"
+SITE_VERSION = "1.1.2"
 # Set True once rockcatlabs.com is bought and verified in GitHub: writes the CNAME file for the custom domain.
 USE_DOMAIN = True
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -281,10 +281,10 @@ table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-bl
 
 PAGES = [("trail-dash.html", "Trail Dash"), ("detector.html", "Detector"), ("support.html", "Support"), ("privacy.html", "Privacy")]
 
-def shell(fname, title, desc, body, extra_js=""):
+def shell(fname, title, desc, body, extra_js="", base=""):
     nav = "".join('<a href="%s"%s>%s</a>' % (f, ' aria-current="page"' if f == fname else '', t) for f, t in PAGES)
     return """<!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<html lang="en"><head><meta charset="utf-8">%s<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>%s</title><meta name="description" content="%s"><meta name="theme-color" content="#141110"><meta name="color-scheme" content="light">
 <link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -301,7 +301,7 @@ for(const b of document.querySelectorAll('[data-copy]')){b.addEventListener('cli
 %s
 }</script>
 </body></html>
-""" % (html.escape(title), html.escape(desc), CSS, MARK, nav, body, MARK, EMAIL, EMAIL, GITHUB, extra_js)
+""" % (base, html.escape(title), html.escape(desc), CSS, MARK, nav, body, MARK, EMAIL, EMAIL, GITHUB, extra_js)
 
 def copyrow(cls=""):
     return '<div class="copyrow %s">%s<a href="mailto:%s">%s</a><button class="btn" type="button" data-copy="%s">Copy</button></div>' % (cls, ICONS['mail'], EMAIL, EMAIL, EMAIL)
@@ -525,7 +525,7 @@ def build():
         "detector.html": shell("detector.html", "Trail Dash Detector · Rockcat Labs", "An ESP32 board that warns Trail Dash about trackers, drones, hidden cameras and more.", detector),
         "support.html": shell("support.html", "Support · Rockcat Labs", "Help, radio reports and the tested-radios list for Trail Dash.", support, support_js),
         "privacy.html": shell("privacy.html", "Privacy Policy · Trail Dash", "The Trail Dash privacy policy.", policy()),
-        "404.html": shell("404.html", "Not found · Rockcat Labs", "Page not found.", NOT_FOUND),
+        "404.html": shell("404.html", "Not found · Rockcat Labs", "Page not found.", NOT_FOUND, base='<base href="/">'),
         "favicon.svg": FAVICON,
         ".nojekyll": "",
     }

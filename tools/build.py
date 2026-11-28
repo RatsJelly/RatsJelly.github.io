@@ -7,7 +7,7 @@ Site version is in SITE_VERSION; bump it on every change.
 """
 import math, os, html
 
-SITE_VERSION = "1.3.0"
+SITE_VERSION = "1.3.1"
 # Set True once rockcatlabs.com is bought and verified in GitHub: writes the CNAME file for the custom domain.
 USE_DOMAIN = True
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -148,7 +148,7 @@ PHONE = ('<svg class="scene phone" viewBox="0 0 660 340" role="img" aria-label="
       372 + i * 44, '#F07A52' if i in (0, 3) else '#2E251E', 391 + i * 44, '#141110' if i in (0, 3) else '#BFA175') for i in range(6)) +
   '</g></svg>')
 
-DETECTOR = ('<svg class="scene" viewBox="0 0 600 380" role="img" aria-label="The Trail Dash Detector case with its two antennas, picking up a tracker, a drone and a camera">'
+DETECTOR = ('<svg class="scene" viewBox="0 -28 600 408" role="img" aria-label="The Trail Dash Detector case with its two antennas, picking up a tracker, a drone and a camera">'
   + topo(300, 210, 7, 40, 30, 2.1, '#E8D0A6', .12, 1.3, .8) +
   # radio waves
   ''.join('<path d="M%d,150 A%d,%d 0 0 1 %d,150" fill="none" stroke="#F07A52" stroke-opacity="%.2f" stroke-width="5" stroke-linecap="round"/>' % (

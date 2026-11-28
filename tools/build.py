@@ -7,7 +7,7 @@ Site version is in SITE_VERSION; bump it on every change.
 """
 import math, os, html
 
-SITE_VERSION = "1.1.0"
+SITE_VERSION = "1.1.1"
 # Set True once rockcatlabs.com is bought and verified in GitHub: writes the CNAME file for the custom domain.
 USE_DOMAIN = True
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -316,7 +316,7 @@ home = ("""
 <section class="band hero"><div class="wrap">
 <div class="rise">
 <h1>Vehicle software and hardware for people who drive beyond the pavement.</h1>
-<p class="lead">We build Trail Dash, a dashboard app for daily driving, off-roading and camping, and the Trail Dash Detector, a companion device that watches for wireless threats around the vehicle.</p>
+<p class="lead">We build Trail Dash, a dashboard app for daily driving, off-roading and camping, and the Trail Dash Detector, a companion device that watches for wireless threats around the vehicle, your offline camp security.</p>
 <div class="btns"><a class="btn solid" href="trail-dash.html">Trail Dash</a><a class="btn" href="detector.html">Trail Dash Detector</a></div></div>
 <div class="device">%s</div>
 </div>

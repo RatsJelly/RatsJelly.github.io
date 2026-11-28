@@ -7,7 +7,7 @@ Site version is in SITE_VERSION; bump it on every change.
 """
 import math, os, html, json
 
-SITE_VERSION = "1.7.2"
+SITE_VERSION = "1.7.3"
 # Set True once rockcatlabs.com is bought and verified in GitHub: writes the CNAME file for the custom domain.
 USE_DOMAIN = True
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -543,7 +543,7 @@ def policy():
             ("Nearby APRS stations (off by default)", "APRS-IS", "Your area (about 1 km); your call sign and beacons if you entered one")]
     perms = [("Location", "Speed, maps, track, alerts, and mesh position backup; only while the app is running"),
              ("Bluetooth and nearby Wi-Fi", "Your OBD2 adapter, radios, the Detector, sensors, dash cam, and Starlink"),
-             ("Camera", "Glovebox photos, document scans (processed on the phone), and the hidden-camera finder"),
+             ("Camera", "Glovebox photos and document scans, processed on the phone"),
              ("Microphone", "Decoding radio audio; nothing is recorded or sent"),
              ("Notifications", "Alerts, and (optional) Google Maps' next turn, shown live and never saved"),
              ("Fingerprint or face", "Unlocking the Glovebox; handled by Android"),

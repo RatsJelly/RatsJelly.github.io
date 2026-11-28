@@ -7,7 +7,7 @@ Site version is in SITE_VERSION; bump it on every change.
 """
 import math, os, html, json
 
-SITE_VERSION = "1.6.3"
+SITE_VERSION = "1.6.4"
 # Set True once rockcatlabs.com is bought and verified in GitHub: writes the CNAME file for the custom domain.
 USE_DOMAIN = True
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -265,7 +265,6 @@ th{font-size:14px;font-weight:600;color:var(--muted)}
 .cform textarea{resize:vertical}.cform :focus-visible{outline:3px solid var(--accent);outline-offset:1px}
 .row2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:16px}.hp{position:absolute;left:-9999px}
 #cstatus{min-height:22px;margin:0}#cstatus.ok{color:#2F6B3A}#cstatus.err{color:#A3361F}
-.tips{margin:0 0 14px;padding-left:20px;color:var(--ink)}.tips li{margin-bottom:4px}
 .radios{list-style:none;padding:0;margin:0 0 8px;display:grid;gap:10px}
 .radios li{display:flex;gap:12px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 16px}.radios .ic{color:var(--accent);width:22px;height:22px}
 .radios small{color:var(--muted);margin-left:auto;white-space:nowrap}
@@ -476,17 +475,24 @@ f.addEventListener('submit',async e=>{e.preventDefault();const d=val();
  finally{send.disabled=false}});
 """ % (json.dumps(WEB3FORMS_KEY), json.dumps(EMAIL))
 
+RADIO_BODY = """Radio make and model:
+Firmware version (if the radio shows one):
+How it's connected (USB-C cable, Bluetooth, or which programming cable):
+What I was doing (radio control, programming, scanning, or APRS):
+What happened:
+What I expected:
+Any message Trail Dash showed (attach a screenshot if you can):
+Phone model and Android version:
+Trail Dash version (Settings, About):
+"""
+from urllib.parse import quote
+RADIO_MAILTO = "mailto:%s?subject=%s&body=%s" % (EMAIL, quote("Radio report: "), quote(RADIO_BODY))
+
 radios = ("""
 <section class="band"><div class="wrap split">
 <div><div class="eyebrow">Trail Dash</div><h1>Radios</h1><p class="lead">Trail Dash controls and programs ham and GMRS radios. A radio keeps a Beta tag in the app until owners confirm it works.</p></div>
-<div><h2>How the Beta tag works</h2><p>Radios that haven't been confirmed yet show a Beta tag. When owners confirm one, it goes on the tested list below. The app reads that list from GitHub once a day and drops the Beta tag, with no app update needed.</p><p>If your radio doesn't work, email us at <a href="mailto:%s">%s</a>. These details help us find the problem:</p>
-<ul class="tips"><li>Radio make and model, and its firmware version if it shows one</li>
-<li>How you connected it: USB-C cable, Bluetooth, or a programming cable (which one)</li>
-<li>What you were doing: radio control, programming, scanning, or APRS</li>
-<li>What happened, and what you expected to happen</li>
-<li>Any message Trail Dash showed (a screenshot helps)</li>
-<li>Your phone model, Android version, and Trail Dash version (Settings, About)</li></ul>
-<p>Radio fixes go out with the next app update.</p></div>
+<div><h2>How the Beta tag works</h2><p>Radios show a Beta tag until owners confirm them. Confirmed radios go on the list below, and the tag drops within a day.</p>
+<p>Radio not working? <a href="%s">Email us</a>. The email opens with a short checklist of what helps us find the problem. Radio fixes go out with the next app update.</p></div>
 </div></section>
 <section class="band paper" id="list"><div class="wrap split">
 <div><h2>Tested radios</h2><p>Radios on this list have been confirmed by owners and show no Beta tag in Trail Dash.</p>
@@ -499,7 +505,7 @@ radios = ("""
 <div><h2>Report a radio</h2><p>In Trail Dash, tap <b>Works on my radio</b> or <b>Report a problem</b>: your own email app opens a message with the radio model, how it was connected, and what the app said. Nothing is sent until you press Send, and you can edit anything first.</p></div>
 <div><h2>Radio not listed?</h2><p>Tell us which radio you have and how you connect it. Use the <a href="support.html#contact">message form</a> (topic: Radio report) or write to us.</p>%s</div>
 </div></section>
-""") % (EMAIL, EMAIL, GITHUB + "/blob/HEAD/tested-radios.json", ICONS['check'], ICONS['check'], copyrow())
+""") % (html.escape(RADIO_MAILTO), GITHUB + "/blob/HEAD/tested-radios.json", ICONS['check'], ICONS['check'], copyrow())
 
 radios_js = """
 const CHECK=%s;

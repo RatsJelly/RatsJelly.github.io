@@ -7,7 +7,7 @@ Site version is in SITE_VERSION; bump it on every change.
 """
 import math, os, html, json
 
-SITE_VERSION = "1.5.3"
+SITE_VERSION = "1.6.0"
 # Set True once rockcatlabs.com is bought and verified in GitHub: writes the CNAME file for the custom domain.
 USE_DOMAIN = True
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -512,75 +512,51 @@ fetch('https://raw.githubusercontent.com/RatsJelly/trail-dash/HEAD/tested-radios
 """ % repr(ICONS['check'])
 
 def policy():
-    rows = [("Maps", "OpenFreeMap, USGS The National Map, Mapzen terrain tiles (AWS)", "The map area you're viewing or downloading"),
-            ("Weather and alerts", "weather.gov (U.S.), Environment Canada, MET Norway", "Your approximate location"),
-            ("Trails, public land, camping", "U.S. Forest Service, BLM, USGS PAD-US, NIFC, NRCS SNOTEL, OpenStreetMap (Overpass)", "The map area around you"),
-            ("Federal campgrounds", "Recreation.gov RIDB", "Your approximate location and your own free key"),
-            ("Fire detections", "NASA FIRMS", "The map area around you and your own free key"),
-            ("Stream levels", "USGS Water Data", "The map area around you"),
-            ("Aircraft nearby", "adsb.lol", "Your approximate location"),
-            ("Satellites", "CelesTrak, SatNOGS", "Nothing about you"),
-            ("Repeaters and reflectors", "HearHam, Pi-Star", "Nothing about you (whole lists are downloaded)"),
-            ("Public safety channels", "RadioReference", "Your own RadioReference login and your area"),
-            ("Recalls, complaints, VIN", "NHTSA (api.nhtsa.gov, vPIC)", "The VIN, or the make, model, and year you look up"),
-            ("Vehicle readings", "OBDb (GitHub)", "The make and model being downloaded"),
-            ("APRS stations nearby", "APRS-IS (rotate.aprs2.net)", "Only if you turn it on: your area (about 1 km) and range; your call sign and beacons if you entered one (see below)"),
-            ("Tested-radios list and radio profiles", "GitHub (raw.githubusercontent.com; api.github.com when you tap Refresh)", "Nothing about you (public lists, read once a day, or right away when you tap Refresh)")]
-    perms = [("Location (while the app or its service is running)", "Speed, the map, your track, cell signal marks, the mesh position backup (only with a Meshtastic radio linked to the Detector), nearby conditions, and alerts on the move"),
-             ("Nearby devices (Bluetooth)", "The OBD2 adapter, radios, the Detector, Victron, and other sensors"),
-             ("Nearby Wi-Fi devices", "The dash cam's Wi-Fi and Starlink"),
-             ("Camera", "Glovebox photos, document scans (Trail Dash's own scanner finds the edges and flattens the page on the phone; no picture is sent anywhere), and the hidden-camera finder"),
-             ("Microphone", "Decoding radio audio (APRS, the waterfall, USB radio audio); nothing is recorded or sent"),
-             ("Notifications", "Alerts and the running status"),
-             ("Notification access (optional)", "Google Maps' next turn only"),
-             ("Fingerprint or face", "Unlocking the Glovebox; handled by Android, the app never sees it"),
-             ("Start at boot", "Restarting alerts after the phone restarts"),
-             ("Internet", "The online services listed above")]
+    rows = [("Maps", "OpenFreeMap, USGS, Mapzen terrain (AWS)", "The map area"),
+            ("Weather, trails, public land, fires, streams, aircraft", "weather.gov, Environment Canada, MET Norway, U.S. Forest Service, BLM, USGS, NIFC, NRCS, OpenStreetMap, NASA FIRMS, adsb.lol", "Your area (about 1 km)"),
+            ("Campgrounds, public-safety channels", "Recreation.gov, RadioReference", "Your area and your own key or login"),
+            ("Satellites, repeaters", "CelesTrak, SatNOGS, HearHam, Pi-Star", "Nothing about you"),
+            ("Recalls and VIN", "NHTSA", "The VIN or vehicle you look up"),
+            ("Vehicle readings", "OBDb (GitHub)", "The make and model"),
+            ("Radio lists", "GitHub", "Nothing about you (once a day, and when you tap Refresh)"),
+            ("Nearby APRS stations (off by default)", "APRS-IS", "Your area (about 1 km); your call sign and beacons if you entered one")]
+    perms = [("Location", "Speed, maps, your track, alerts, and the mesh position backup. Only while the app is running, never \"all the time\""),
+             ("Bluetooth and nearby Wi-Fi", "Your OBD2 adapter, radios, the Detector, sensors, dash cam, and Starlink"),
+             ("Camera", "Glovebox photos, document scans (processed on the phone), and the hidden-camera finder"),
+             ("Microphone", "Decoding radio audio; nothing is recorded or sent"),
+             ("Notifications", "Alerts, and (optional) Google Maps' next turn, shown live and never saved"),
+             ("Fingerprint or face", "Unlocking the Glovebox; handled by Android"),
+             ("Start at boot, Internet", "Restarting alerts, and the services above")]
     t1 = "".join("<tr><td>%s</td><td>%s</td><td>%s</td></tr>" % tuple(map(html.escape, r)) for r in rows)
     t2 = "".join("<tr><td>%s</td><td>%s</td></tr>" % tuple(map(html.escape, r)) for r in perms)
     return """
-<section class="band paper"><div class="wrap"><h1>Trail Dash Privacy Policy</h1><p class="lead">Effective November 28, 2026. Covers the Trail Dash app for Android and the Trail Dash Detector, by Rockcat Labs.</p>
-<nav class="toc" aria-label="Sections"><a href="#summary">Summary</a><a href="#phone">On your phone</a><a href="#online">What goes online</a><a href="#public">Made public</a><a href="#devices">Devices</a><a href="#permissions">Permissions</a><a href="#contact">Contact</a></nav></div></section>
+<section class="band paper"><div class="wrap"><h1>Privacy Policy</h1><p class="lead">Trail Dash and the Trail Dash Detector, by Rockcat Labs. Effective November 28, 2026.</p>
+<nav class="toc" aria-label="Sections"><a href="#summary">Short version</a><a href="#phone">On your phone</a><a href="#online">What goes online</a><a href="#public">What you send</a><a href="#permissions">Permissions</a><a href="#contact">Contact</a></nav></div></section>
 <section class="band policy"><div class="wrap">
-<h2 id="summary">Summary</h2>
-<p>Trail Dash keeps your data on your phone. It has no account, no ads, no analytics, and no tracking, and the developer, Rockcat Labs, never sells or shares your data. The developer only receives what you choose to email (see Radio reports).</p>
-<p>The app only goes online to fetch maps and public data, such as weather alerts, trail conditions, and safety recalls, and, if you turn it on, to list nearby stations on the public APRS radio network. Those requests go straight from your phone to the public service named below, and some include your position rounded to about 1 km so the service can answer for where you are.</p>
-<p>This policy covers the Trail Dash app for Android and the Trail Dash Detector by Rockcat Labs, who can be reached at <a href="mailto:%(e)s">%(e)s</a>.</p>
+<h2 id="summary">The short version</h2>
+<ul><li>No account, no ads, no analytics, and no tracking. We never sell or share your data.</li>
+<li>Everything you enter stays on your phone. Uninstalling Trail Dash deletes it.</li>
+<li>The app goes online only for maps and public data. When a service needs your location, it gets it rounded to about 1 km.</li>
+<li>Radio and mesh features send what you choose to send, and only after you set them up.</li>
+<li>We only receive email you choose to send us.</li></ul>
 <h2 id="phone">What stays on your phone</h2>
-<p>Everything you enter or the app records is stored only on your phone. That includes:</p>
-<ul><li>Your vehicles, VINs, gauge readings, trip and fuel records, trouble-code history, and recall checks</li><li>Your GPS track, pins, saved trails, and imported GPX files</li>
-<li>Glovebox documents and photos, incident notes, emergency contacts, and roadside shortcuts</li><li>Radio channels and backups, call signs, contact log, and scan history</li><li>Alerts, the event log, and the crash log</li></ul>
-<p>Glovebox documents and their index are encrypted on the phone. Logins and keys you enter (RadioReference, NASA FIRMS, Recreation.gov) are encrypted with a key that never leaves the phone.</p>
-<p>Android's cloud backup leaves out the Glovebox, VINs, incident details, emergency contacts, logins, and device keys. A direct phone-to-phone transfer can still copy them to your new phone. Uninstalling Trail Dash deletes all of its data.</p>
-<h2 id="online">What goes online, and to whom</h2>
-<p>Trail Dash talks directly to these public services. Each receives only what it needs to answer, along with your phone's IP address, as with any internet request. Where a service needs your position, Trail Dash rounds it to about 1 km (0.01°) before sending; all of these connections are encrypted (HTTPS) except APRS-IS, below. Their own privacy policies apply to what they receive.</p>
-<table class="stack"><thead><tr><th>Feature</th><th>Service</th><th>What it receives</th></tr></thead><tbody>%(t1)s</tbody></table>
-<p>None of these requests carry your name, account, contacts, or documents. Opening a trail in onX, Google Maps, or a website hands that place to that app or site, under its own policy.</p>
-<p><b>Radio list from GitHub.</b> Once a day, and right away when you tap Refresh in Settings &gt; Radio &gt; Online commands, Trail Dash downloads two public files from the developer's GitHub repository: radios.json (radio model settings and the serial commands for radio families the app already supports) and tested-radios.json (which radios users have confirmed work). The daily download uses raw.githubusercontent.com; Refresh uses api.github.com so a fix shows up within a minute, and falls back to raw.githubusercontent.com. The request is a plain download: no account, name, location, radio, or device details are sent, only what any web request carries (your IP address), and GitHub's privacy policy applies to that. The files are data, not code: every command is checked against a built-in list before use (no transmit commands, no settings writes), and a radio that's been verified working keeps its tested settings whatever the files say. The last copy is kept on your phone so the app works offline.</p>
-<h2 id="public">Things you choose to make public</h2>
-<p>Some radio features exist to broadcast, so what they send is public by design. Sending anything needs your call sign, which Trail Dash only has if you enter it (and an amateur radio license to hold one); you can turn each of these off in Settings.</p>
-<ul><li><b>APRS-IS (off unless you turn it on)</b> connects to the public APRS-IS network (rotate.aprs2.net) over the internet. That network is unencrypted by design, like the radio side of APRS. To list stations near you it sends the server your area, rounded to about 1 km, and the range you chose. With your call sign entered, your beacons and the packets your radio hears are also passed to APRS-IS and can be seen on sites like aprs.fi.</li>
-<li><b>APRS beacons</b> send your call sign and position over the air.</li>
-<li><b>APRS messages and Winlink email</b> go out under your call sign, as the amateur service requires.</li>
-<li><b>The rollover beacon (on by default once APRS is set up)</b> sends an emergency APRS position with your call sign after a 30-second countdown you can cancel.</li>
-
-<li><b>Mesh messages and alerts (only with a Detector wired to a Meshtastic radio):</b> messages you send, and the alert kinds you turn on, go out over the LoRa mesh radio (not the internet) to the channel you set. The Meshtastic radio also shares your position with that channel, as its own settings say (how often, and how precise). That position comes from the Meshtastic board's own GPS when it has a fix. While a Meshtastic radio is linked to the Detector, Trail Dash gives the Detector your phone's position (at most every 15 seconds, over Bluetooth or USB) as a backup; the Detector passes it to the Meshtastic radio only when the board has no GPS fix, or when you pick Phone as the position source. Alerts sent to the mesh include where they happened. Mesh positions are not rounded, so your group can find you. Anyone with that channel's key can read them, so use a private channel. In Settings &gt; Trail Dash Detector &gt; Mesh you can pick Meshtastic as the position source (your phone's position is then never passed on) and turn off alerts to the mesh; unplugging the Meshtastic radio stops all of it. Messages you receive are kept on your phone only.</li>
-<li><b>Anything you transmit by radio</b> can be heard by anyone on that frequency.</li></ul>
-<h2 id="devices">Devices you connect, and Google Maps turns</h2>
-<p>Trail Dash talks directly to gear you pair or plug in: an OBD2 adapter, radios, the optional Detector, Victron devices, Starlink, dash cams, switch panels, and fridge, propane, and tire sensors. That happens over Bluetooth, Wi-Fi, or USB, between your phone and the device, and the readings stay on your phone.</p>
-<p>The Detector and the Bluetooth search note nearby wireless devices, such as trackers, cameras, and drones, so they can warn you. That list stays on your phone.</p>
-<p>If you allow notification access, Trail Dash reads only Google Maps' turn-by-turn notification, to show the next turn on the Dash and the trail map. It ignores every other app's notifications, and the turn text is shown live only. It is never saved or sent.</p>
-<p><b>Radio reports.</b> Some radios show a Beta tag until users confirm they work. If you tap "Works on my radio" or "Report a problem", your own email app opens a message to the developer with the radio model, how it was connected, what the app said, the Trail Dash and Android versions, and your phone's model. Nothing is sent unless you press Send, and you can edit or delete anything first. Emails you send are kept only to fix problems and mark radios as tested.</p>
+<p>Your vehicles and VINs, trips, tracks, and pins, Glovebox documents and photos, emergency contacts, radio settings and logs, and alerts. Glovebox documents and the logins you enter are encrypted on the phone. Android's cloud backup leaves out the Glovebox, VINs, incident details, emergency contacts, logins, and device keys.</p>
+<h2 id="online">What goes online</h2>
+<p>Trail Dash talks directly to these public services. Each sees your IP address, like any web request, and its own privacy policy applies. All use HTTPS except APRS-IS.</p>
+<table class="stack"><thead><tr><th>For</th><th>Service</th><th>What it gets</th></tr></thead><tbody>%(t1)s</tbody></table>
+<p style="margin-top:16px">The radio lists are two public files (radios.json and tested-radios.json). They are checked data, not code, and a radio that is confirmed working keeps its tested settings.</p>
+<h2 id="public">What you send on purpose</h2>
+<ul><li><b>APRS and Winlink.</b> With a call sign entered, your call sign and position go out over the air and to the public APRS-IS network (visible on sites like aprs.fi). This includes the rollover beacon, which waits 30 seconds so you can cancel. Each can be turned off in Settings.</li>
+<li><b>Mesh</b> (only with a Detector and a Meshtastic radio). Your messages and the alerts you choose go to your private channel over LoRa radio, not the internet, with your exact position so your group can find you. Use a private channel. In Settings &gt; Trail Dash Detector &gt; Mesh you can turn off alerts and stop sharing your phone's position.</li>
+<li><b>Radio reports.</b> "Works on my radio" and "Report a problem" open your own email app. Nothing is sent until you press Send.</li></ul>
+<p>Gear you pair or plug in (OBD2 adapter, radios, the Detector, power and camp sensors) talks only to your phone. The Detector's list of nearby devices stays on your phone.</p>
 <h2 id="permissions">Permissions</h2>
-<p>Android asks for each permission the first time a feature needs it, and you can change any of them in Android settings.</p>
-<table class="stack"><thead><tr><th>Permission</th><th>Why Trail Dash asks</th></tr></thead><tbody>%(t2)s</tbody></table>
-<p style="margin-top:16px">Trail Dash does not ask for "all the time" background location. It keeps working with the screen off through a visible foreground service, shown as a notification.</p>
-<h2 id="contact">Children, changes and contact</h2>
-<p>Trail Dash is not directed at children under 13 and does not knowingly collect anything from them.</p>
-<p>If this policy changes, the new version will be posted at this address with a new effective date, and big changes will be noted in the app's release notes.</p>
-<p>Trail Dash and the Trail Dash Detector are made by Rockcat Labs (rockcatlabs.com; code on GitHub: <a href="%(g)s">RatsJelly/trail-dash</a>). Questions or requests: <a href="mailto:%(e)s">%(e)s</a>. The developer holds nothing about you except emails you chose to send; ask and they will be deleted. Uninstalling the app removes everything it stored on your phone.</p>
-<p class="small muted">This website itself sets no cookies and runs no analytics. The support form sends what you type to %(e)s through Web3Forms, a form service, only when you press Send. Its font (Inter) loads from Google Fonts.</p>
-</div></section>""" % {'e': EMAIL, 'g': GITHUB, 't1': t1, 't2': t2}
+<p>Android asks the first time a feature needs each one, and you can change them any time.</p>
+<table class="stack"><thead><tr><th>Permission</th><th>Why</th></tr></thead><tbody>%(t2)s</tbody></table>
+<h2 id="contact">Children, changes, and contact</h2>
+<p>Trail Dash is not directed at children under 13. If this policy changes, the new version will be posted here with a new date. Questions or requests: <a href="mailto:%(e)s">%(e)s</a>. Ask and we will delete any email you sent us.</p>
+<p class="small muted">This website sets no cookies and runs no analytics. The support form sends what you type to %(e)s through Web3Forms, only when you press Send. The font (Inter) loads from Google Fonts.</p>
+</div></section>""" % {'e': EMAIL, 't1': t1, 't2': t2}
 
 FAVICON = ('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200"><rect width="200" height="200" rx="44" fill="#141110"/>'
            '<g transform="translate(100 106) scale(.8) translate(-100 -103)" fill="none" stroke="%s" stroke-width="14" '

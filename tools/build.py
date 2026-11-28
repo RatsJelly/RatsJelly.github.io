@@ -7,7 +7,7 @@ Site version is in SITE_VERSION; bump it on every change.
 """
 import math, os, html, json
 
-SITE_VERSION = "1.6.9"
+SITE_VERSION = "1.6.10"
 # Set True once rockcatlabs.com is bought and verified in GitHub: writes the CNAME file for the custom domain.
 USE_DOMAIN = True
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -575,8 +575,9 @@ def policy():
 <h2 id="permissions">Permissions</h2>
 <p>Android asks the first time a feature needs each one, and you can change them any time.</p>
 <table class="stack"><thead><tr><th>Permission</th><th>Why</th></tr></thead><tbody>%(t2)s</tbody></table>
-<h2 id="contact">Children, changes, and contact</h2>
-<p>Trail Dash is not directed at children under 13. If this policy changes, the new version will be posted here with a new date. Questions or requests: <a href="mailto:%(e)s">%(e)s</a>. Ask and we will delete any email you sent us.</p>
+<h2 id="contact">Changes and contact</h2>
+<p>If this policy changes, the new version will be posted here with a new date. Questions or requests: <a href="mailto:%(e)s">%(e)s</a>. Ask and we will delete any email you sent us.</p>
+<p class="small muted">Trail Dash is made for drivers and is not intended for children.</p>
 <p class="small muted">This website sets no cookies and runs no analytics. The support form sends what you type to %(e)s through Web3Forms, only when you press Send. The font (Inter) loads from Google Fonts.</p>
 </div></section>""" % {'e': EMAIL, 't1': t1, 't2': t2}
 

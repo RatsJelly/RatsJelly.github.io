@@ -7,7 +7,7 @@ Site version is in SITE_VERSION; bump it on every change.
 """
 import math, os, html, json
 
-SITE_VERSION = "1.7.0"
+SITE_VERSION = "1.7.1"
 # Set True once rockcatlabs.com is bought and verified in GitHub: writes the CNAME file for the custom domain.
 USE_DOMAIN = True
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -497,23 +497,22 @@ from urllib.parse import quote
 RADIO_MAILTO = "mailto:%s?subject=%s&body=%s" % (EMAIL, quote("Radio report: "), quote(RADIO_BODY))
 
 radios = ("""
-<section class="band"><div class="wrap split">
-<div><div class="eyebrow">Trail Dash</div><h1>Radios</h1><p class="lead">Trail Dash controls and programs ham and GMRS radios.</p></div>
-<div><h2>How the Beta tag works</h2><p>Radios show a Beta tag until owners confirm them. Confirmed radios appear below, and the tag clears within a day.</p>
-<p>Radio not working? <a href="%s">Email us</a> with the radio model, connection type, what happened, any error message, and your phone and Trail Dash versions. Radio fixes go out with the next app update.</p></div>
+<section class="band"><div class="wrap">
+<div class="eyebrow">Trail Dash</div><h1>Radios</h1>
+<p class="lead">Trail Dash controls and programs ham and GMRS radios. A radio shows a Beta tag in the app until an owner confirms it works.</p>
 </div></section>
 <section class="band paper" id="list"><div class="wrap split">
-<div><h2>Tested radios</h2><p>Confirmed by owners; these radios show no Beta tag.</p>
+<div><h2>Tested radios</h2><p>Confirmed by owners. When a radio is added here, its Beta tag clears within a day, with no app update needed.</p>
 <p class="small muted" id="radio-src">Showing the list as of this page's last update.</p>
 <p class="small"><a href="%s">See the list on GitHub</a></p></div>
 <div><h3>Radio control</h3><ul class="radios" id="r-control"><li>%s Kenwood TH-D75<small>control</small></li></ul>
 <h3 style="margin-top:22px">Programming (CHIRP-style)</h3><ul class="radios" id="r-chirp"><li>%s Kenwood TH-D75<small>programming</small></li></ul></div>
 </div></section>
-<section class="band"><div class="wrap split">
-<div><h2>Report a radio</h2><p>In Trail Dash, tap <b>Works on my radio</b> or <b>Report a problem</b>. Your email app opens a pre-filled message; nothing is sent until you press Send.</p></div>
-<div><h2>Radio not listed?</h2><p>Send your radio model and how you connect it through the <a href="support.html#contact">message form</a> or by email.</p>%s</div>
+<section class="band" id="report"><div class="wrap split">
+<div><h2>Report from the app</h2><p>In Trail Dash, tap <b>Works on my radio</b> or <b>Report a problem</b>. Your email app opens a pre-filled message; nothing is sent until you press Send.</p></div>
+<div><h2>Report by email</h2><p>Radio not working, or not listed? <a href="%s">Email us</a> with the radio model, connection type, what happened, and any error message. Radio fixes go out with the next app update.</p>%s</div>
 </div></section>
-""") % (html.escape(RADIO_MAILTO), GITHUB + "/blob/HEAD/tested-radios.json", ICONS['check'], ICONS['check'], copyrow())
+""") % (GITHUB + "/blob/HEAD/tested-radios.json", ICONS['check'], ICONS['check'], html.escape(RADIO_MAILTO), copyrow())
 
 radios_js = """
 const CHECK=%s;

@@ -8,6 +8,8 @@ Site version is in SITE_VERSION; bump it on every change.
 import math, os, html
 
 SITE_VERSION = "1.0.1"
+# Set True once rockcatlabs.com is bought and verified in GitHub: writes the CNAME file for the custom domain.
+USE_DOMAIN = False
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 EMAIL = "rockcatlabs@gmail.com"
 GITHUB = "https://github.com/RatsJelly/trail-dash"
@@ -517,9 +519,10 @@ def build():
         "privacy.html": shell("privacy.html", "Privacy Policy · Trail Dash", "The Trail Dash privacy policy.", policy()),
         "404.html": shell("404.html", "Not found · Rockcat Labs", "Page not found.", NOT_FOUND),
         "favicon.svg": FAVICON,
-        "CNAME": "rockcatlabs.com\n",
         ".nojekyll": "",
     }
+    if USE_DOMAIN:
+        out["CNAME"] = "rockcatlabs.com\n"
     for name, text in out.items():
         with open(os.path.join(ROOT, name), "w", encoding="utf-8") as f:
             f.write(text)

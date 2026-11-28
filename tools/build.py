@@ -1,0 +1,529 @@
+#!/usr/bin/env python3
+"""Builds the rockcatlabs.com site (GitHub Pages) into the repo root.
+
+Each page is self-contained (its CSS is inlined), so it previews anywhere.
+Edit the text here, then run:  python3 tools/build.py
+Site version is in SITE_VERSION; bump it on every change.
+"""
+import math, os, html
+
+SITE_VERSION = "1.0.1"
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+EMAIL = "rockcatlabs@gmail.com"
+GITHUB = "https://github.com/RatsJelly/trail-dash"
+
+# ---------------------------------------------------------------- drawings
+def topo(cx, cy, n, r0, step, seed, stroke, op, sx=1.0, sy=0.62):
+    """Irregular contour rings, like a topo map."""
+    out = []
+    for k in range(n):
+        R = r0 + k * step
+        pts = []
+        for i in range(73):
+            t = i / 72 * 2 * math.pi
+            r = R * (1 + .07 * math.sin(3 * t + seed + k * .35) + .05 * math.sin(5 * t + 2 * seed - k * .2))
+            pts.append("%.1f,%.1f" % (cx + r * math.cos(t) * sx, cy + r * math.sin(t) * sy))
+        out.append('<path d="M%sZ" fill="none" stroke="%s" stroke-opacity="%.2f" stroke-width="1"/>' % (" L".join(pts), stroke, op))
+    return "".join(out)
+
+# Rockcat Labs mark: a boulder with cat ears, its far face in shade, two eyes.
+MARK = ('<svg class="mark" viewBox="0 0 64 64" aria-hidden="true">'
+        '<path d="M7 54 L13 33 L18 11 L28 24 L36 24 L46 11 L51 33 L57 54 Z" fill="var(--rock)"/>'
+        '<path d="M36 24 L46 11 L51 33 L57 54 L40 54 Z" fill="#000" fill-opacity=".22"/>'
+        '<path d="M18 11 L22 22 L26 23 Z M46 11 L42 22 L38 23 Z" fill="#fff" fill-opacity=".18"/>'
+        '<path d="M21.5 37 q4-3.6 8 0 q-4 2.4-8 0Z M34.5 37 q4-3.6 8 0 q-4 2.4-8 0Z" fill="var(--red)"/>'
+        '<path d="M4 54 H60" stroke="var(--rock)" stroke-width="3" stroke-linecap="round"/></svg>')
+
+# Trail Dash app icon, from claude/app-icon-source.md (same paths and colours).
+CREAM = '#F3E6CF'
+GR = {'tan': ('lin', (0, 31, 0, 75), [(0, '#E8D0A6'), (1, '#B7966A')]),
+      'red': ('lin', (0, 48, 0, 74), [(0, '#F07A52'), (1, '#C2462A')]),
+      'mt': ('lin', (0, 64, 0, 79), [(0, '#BFA175'), (1, '#5A4833')]),
+      'hub': ('rad', (52.2, 56.0, 7.4), [(0, '#F4906C'), (1, '#BF4527')])}
+EL = [('s', 'M30.62,71.5 A27,27 0 1 1 77.38,71.5', '#FFFFFF', 5.5, .08),
+      ('s', 'M30.62,71.5 A27,27 0 1 1 80.2,51.47', 'tan', 5.5, 1),
+      ('s', 'M80.74,54.24 A27,27 0 0 1 77.38,71.5', 'red', 5.5, 1),
+      ('s', 'M26.76,50.70 A28.2,28.2 0 0 1 75.60,39.87', '#FFFFFF', .9, .28),
+      ('s', 'M63.95,56.95 A10,10 0 0 1 62.83,62.69', 'red', 3.2, 1),
+      ('s', 'M72.40,56.07 A18.5,18.5 0 0 1 70.33,66.69', 'red', 4.2, 1),
+      ('f', 'M37,79 L46.5,68.5 L50.5,72 L57.5,64 L71,79 Z', 'mt', 0, 1),
+      ('f', 'M57.5,64 L71,79 L61.5,79 Z', '#000000', 0, .22),
+      ('f', 'M46.5,68.5 L50.5,72 L48.6,79 L45.2,79 Z', '#000000', 0, .16),
+      ('f', 'M57.5,64 L62,69 L60.2,68.2 L58.6,69.8 L56.8,68.1 L55,69.3 L53.1,69 Z', CREAM, 0, 1),
+      ('f', 'M57.5,64 L62,69 L60.2,68.2 L59.4,69 Z', '#000000', 0, .12),
+      ('f', 'M46.5,68.5 L49.9,71.5 L48.5,71 L47.3,72.2 L46,71.1 L44.9,71.9 L43.8,71.5 Z', CREAM, 0, 1),
+      ('f', 'M55.69,59.41 L69.43,39.62 L54,58 Z', '#D9C6A4', 0, 1),
+      ('f', 'M52.31,56.59 L69.43,39.62 L54,58 Z', CREAM, 0, 1),
+      ('f', 'M48.4,58 a5.6,5.6 0 1,0 11.2,0 a5.6,5.6 0 1,0 -11.2,0', 'hub', 0, 1),
+      ('f', 'M51.9,58 a2.1,2.1 0 1,0 4.2,0 a2.1,2.1 0 1,0 -4.2,0', '#2A231E', 0, 1),
+      ('f', 'M50.4,55.6 a1.5,0.9 -35 1,0 3.0,0 a1.5,0.9 -35 1,0 -3.0,0', '#FFFFFF', 0, .35)]
+
+def app_icon(cls, uid):
+    d = ''
+    for k, (t, c, st) in GR.items():
+        s = ''.join('<stop offset="%s" stop-color="%s"/>' % (o, col) for o, col in st)
+        if t == 'lin':
+            d += '<linearGradient id="%s%s" x1="%s" y1="%s" x2="%s" y2="%s" gradientUnits="userSpaceOnUse">%s</linearGradient>' % (uid, k, *c, s)
+        else:
+            d += '<radialGradient id="%s%s" cx="%s" cy="%s" r="%s" gradientUnits="userSpaceOnUse">%s</radialGradient>' % (uid, k, *c, s)
+    d += ('<radialGradient id="%sbg" cx="54" cy="41" r="76" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#3A3029"/>'
+          '<stop offset="1" stop-color="#141110"/></radialGradient><clipPath id="%ssq"><rect x="18" y="18" width="72" height="72" rx="17"/></clipPath>') % (uid, uid)
+    b = ''
+    for k, p, paint, w, op in EL:
+        paint = 'url(#%s%s)' % (uid, paint) if paint in GR else paint
+        if k == 's':
+            b += '<path d="%s" fill="none" stroke="%s" stroke-width="%s" stroke-linecap="round" stroke-opacity="%s"/>' % (p, paint, w, op)
+        else:
+            b += '<path d="%s" fill="%s" fill-opacity="%s"/>' % (p, paint, op)
+    return ('<svg class="%s" viewBox="18 18 72 72" role="img" aria-label="Trail Dash app icon"><defs>%s</defs><g clip-path="url(#%ssq)">'
+            '<rect width="108" height="108" fill="url(#%sbg)"/><g transform="translate(54 56) scale(1.06) translate(-54 -56)">%s</g></g></svg>') % (cls, d, uid, uid, b)
+
+def mountains(w, base, peaks, fill, snow=True):
+    """A ridge from (x, height) peaks, with a shaded far face and snow caps."""
+    pts = ["0,%d" % base]
+    for x, h in peaks:
+        pts.append("%d,%d" % (x, base - h))
+    pts.append("%d,%d" % (w, base))
+    s = '<path d="M%sZ" fill="%s"/>' % (" L".join(pts), fill)
+    if snow:
+        for x, h in peaks:
+            if h > 120:
+                y = base - h
+                s += '<path d="M%d,%d L%d,%d L%d,%d L%d,%d L%d,%d Z" fill="#F3E6CF" fill-opacity=".92"/>' % (
+                    x, y, x + 30, y + 34, x + 12, y + 28, x - 4, y + 38, x - 26, y + 30)
+                s += '<path d="M%d,%d L%d,%d L%d,%d Z" fill="#000" fill-opacity=".18"/>' % (x, y, x + 120, base, x + 40, base)
+    return s
+
+HOME_SCENE = ('<svg class="scene" viewBox="0 0 1200 560" preserveAspectRatio="xMidYMax slice" aria-hidden="true">'
+  '<defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#141110"/><stop offset="1" stop-color="#3A3029"/></linearGradient>'
+  '<linearGradient id="fade" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#141110" stop-opacity=".85"/><stop offset=".5" stop-color="#141110" stop-opacity="0"/></linearGradient><linearGradient id="gtan" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E8D0A6"/><stop offset="1" stop-color="#B7966A"/></linearGradient>'
+  '<linearGradient id="gred" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F07A52"/><stop offset="1" stop-color="#C2462A"/></linearGradient></defs>'
+  '<rect width="1200" height="560" fill="url(#sky)"/>'
+  + topo(900, 180, 9, 40, 34, 1.3, '#E8D0A6', .10) +
+  # the gauge, rising over the range like a moon
+  '<g transform="translate(860 360)"><path d="M-205,118 A236,236 0 1 1 205,118" fill="none" stroke="#fff" stroke-opacity=".06" stroke-width="40" stroke-linecap="round"/>'
+  '<path d="M-205,118 A236,236 0 1 1 228,-62" fill="none" stroke="url(#gtan)" stroke-width="40" stroke-linecap="round"/>'
+  '<path d="M232,-38 A236,236 0 0 1 205,118" fill="none" stroke="url(#gred)" stroke-width="40" stroke-linecap="round"/>'
+  '<path d="M96,-6 A100,100 0 0 1 84,52" fill="none" stroke="#F07A52" stroke-width="16" stroke-linecap="round"/>'
+  '<path d="M168,-10 A172,172 0 0 1 150,84" fill="none" stroke="#F07A52" stroke-width="20" stroke-linecap="round" stroke-opacity=".85"/>'
+  '<path d="M-18,8 L150,-170 L10,-14 Z" fill="#F3E6CF"/><circle r="34" fill="url(#gred)"/><circle r="12" fill="#2A231E"/></g>'
+  + mountains(1200, 470, [(90, 80), (250, 110), (430, 95), (610, 250), (760, 160), (980, 230), (1150, 140)], '#5A4833')
+  + mountains(1200, 560, [(60, 50), (300, 70), (520, 90), (720, 190), (940, 110), (1120, 160)], '#2E251E', snow=False) +
+  '<rect width="1200" height="560" fill="url(#fade)"/>'
+  '<path d="M560,560 C600,520 520,500 590,470 S700,440 660,410" fill="none" stroke="#F3E6CF" stroke-width="4" stroke-dasharray="10 12" stroke-opacity=".55"/>'
+  '</svg>')
+
+# Android Auto split screen: the map on the left, Trail Dash on the right.
+def gauge(cx, cy, r, frac, label, val):
+    a0, a1 = math.radians(210), math.radians(-30)
+    a = a0 + (a1 - a0) * frac
+    x0, y0 = cx + r * math.cos(a0), cy - r * math.sin(a0)
+    x1, y1 = cx + r * math.cos(a1), cy - r * math.sin(a1)
+    xa, ya = cx + r * math.cos(a), cy - r * math.sin(a)
+    xr, yr = cx + r * math.cos(math.radians(10)), cy - r * math.sin(math.radians(10))
+    return ('<path d="M%.1f,%.1f A%d,%d 0 1 1 %.1f,%.1f" fill="none" stroke="#3A3029" stroke-width="7" stroke-linecap="round"/>'
+            '<path d="M%.1f,%.1f A%d,%d 0 %d 1 %.1f,%.1f" fill="none" stroke="#E8D0A6" stroke-width="7" stroke-linecap="round"/>'
+            '<path d="M%.1f,%.1f A%d,%d 0 0 1 %.1f,%.1f" fill="none" stroke="#F07A52" stroke-width="7" stroke-linecap="round"/>'
+            '<text x="%d" y="%d" class="gv">%s</text><text x="%d" y="%d" class="gl">%s</text>') % (
+        x0, y0, r, r, x1, y1, x0, y0, r, r, 1 if frac > .75 else 0, xa, ya, xr, yr, r, r, x1, y1,
+        cx, cy + 8, val, cx, cy + r * .62 + 10, label)
+
+PHONE = ('<svg class="scene phone" viewBox="0 0 660 340" role="img" aria-label="Trail Dash beside Google Maps on an Android Auto screen">'
+  '<rect x="4" y="4" width="652" height="332" rx="26" fill="#0B0908" stroke="#5A4833" stroke-width="2"/>'
+  '<rect x="18" y="18" width="624" height="304" rx="14" fill="#1C1612"/>'
+  '<clipPath id="mapc"><rect x="18" y="18" width="330" height="304" rx="14"/></clipPath><g clip-path="url(#mapc)">'
+  '<rect x="18" y="18" width="340" height="304" fill="#2A231E"/>' + topo(180, 170, 10, 18, 20, .6, '#BFA175', .35, 1, .8) +
+  '<path d="M60,330 C90,260 160,270 170,210 S240,150 230,90 S300,40 330,20" fill="none" stroke="#F3E6CF" stroke-width="6" stroke-linecap="round"/>'
+  '<circle cx="170" cy="210" r="9" fill="#F07A52" stroke="#F3E6CF" stroke-width="3"/>'
+  '<rect x="32" y="32" width="190" height="48" rx="10" fill="#141110" fill-opacity=".92"/>'
+  '<path d="M48,66 V50 H60 M54,44 L60,50 L54,56" fill="none" stroke="#F3E6CF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>'
+  '<text x="74" y="52" class="t1">0.4 mi</text><text x="74" y="70" class="t2">Turn right onto the forest road</text></g>'
+  '<g>' + gauge(420, 108, 46, .38, 'pitch', '4°') + gauge(548, 108, 46, .22, 'roll', '2°') +
+  '<text x="372" y="208" class="gl" text-anchor="start">speed</text><text x="372" y="236" class="big">23<tspan class="gl"> mph</tspan></text>'
+  '<text x="478" y="208" class="gl" text-anchor="start">coolant</text><text x="478" y="236" class="big">196<tspan class="gl">°F</tspan></text>'
+  '<text x="572" y="208" class="gl" text-anchor="start">battery</text><text x="572" y="236" class="big">14.1<tspan class="gl">V</tspan></text>'
+  + ''.join('<rect x="%d" y="262" width="38" height="38" rx="9" fill="%s"/><circle cx="%d" cy="281" r="6" fill="none" stroke="%s" stroke-width="2.5"/>' % (
+      372 + i * 44, '#F07A52' if i in (0, 3) else '#2E251E', 391 + i * 44, '#141110' if i in (0, 3) else '#BFA175') for i in range(6)) +
+  '</g></svg>')
+
+DETECTOR = ('<svg class="scene" viewBox="0 0 600 380" role="img" aria-label="The Trail Dash Detector case with its two antennas, picking up a tracker, a drone and a camera">'
+  + topo(300, 210, 7, 40, 30, 2.1, '#E8D0A6', .12, 1.3, .8) +
+  # radio waves
+  ''.join('<path d="M%d,150 A%d,%d 0 0 1 %d,150" fill="none" stroke="#F07A52" stroke-opacity="%.2f" stroke-width="5" stroke-linecap="round"/>' % (
+      300 - r, r, r, 300 + r, .9 - i * .25) for i, r in enumerate((70, 112, 154))) +
+  # antennas
+  '<rect x="234" y="70" width="12" height="104" rx="6" fill="#3A3029"/><rect x="354" y="70" width="12" height="104" rx="6" fill="#3A3029"/>'
+  '<rect x="230" y="160" width="20" height="18" rx="3" fill="#BFA175"/><rect x="350" y="160" width="20" height="18" rx="3" fill="#BFA175"/>'
+  # case: top, front, side
+  '<path d="M196,178 L404,178 L432,160 L224,160 Z" fill="#7A6247"/>'
+  '<rect x="196" y="178" width="208" height="118" rx="10" fill="#5A4833"/>'
+  '<path d="M404,178 L432,160 L432,272 L404,296 Z" fill="#3A2E22"/>'
+  '<rect x="214" y="196" width="122" height="60" rx="6" fill="#0B0908"/>'
+  '<text x="226" y="218" class="oled">TRAIL DASH</text><text x="226" y="236" class="oled">2 alerts</text><text x="226" y="250" class="oled dim">mesh ok</text>'
+  '<circle cx="372" cy="226" r="14" fill="#C2462A"/><text x="372" y="230" class="sos">SOS</text>'
+  '<path d="M206,284 H394" stroke="#000" stroke-opacity=".25" stroke-width="2"/>'
+  # tracker tag
+  '<g transform="translate(80 120)"><rect x="-26" y="-26" width="52" height="52" rx="16" fill="#E8D0A6"/><circle r="9" fill="none" stroke="#2A231E" stroke-width="4"/>'
+  '<text y="52" class="lab">tracker</text></g>'
+  # drone
+  '<g transform="translate(520 92)" fill="none" stroke="#E8D0A6" stroke-width="4"><path d="M-20,-14 L20,14 M20,-14 L-20,14"/><circle cx="-22" cy="-16" r="10"/>'
+  '<circle cx="22" cy="-16" r="10"/><circle cx="-22" cy="16" r="10"/><circle cx="22" cy="16" r="10"/><rect x="-8" y="-6" width="16" height="12" rx="3" fill="#E8D0A6"/>'
+  '<text y="50" class="lab" stroke="none" fill="#E8D0A6">drone</text></g>'
+  # camera
+  '<g transform="translate(518 272)"><rect x="-30" y="-20" width="48" height="40" rx="8" fill="#E8D0A6"/><path d="M18,-10 L34,-20 V20 L18,10 Z" fill="#E8D0A6"/>'
+  '<circle cx="-6" r="10" fill="#2A231E"/><text y="46" class="lab">camera</text></g>'
+  # mesh link
+  '<g transform="translate(78 300)"><path d="M48,-6 C110,-30 140,-10 190,-30" fill="none" stroke="#F3E6CF" stroke-width="3" stroke-dasharray="6 8" stroke-opacity=".6"/>'
+  '<rect x="-24" y="-22" width="48" height="44" rx="8" fill="#3A3029" stroke="#BFA175" stroke-width="2"/><path d="M-10,-8 L0,4 L10,-8" fill="none" stroke="#F07A52" stroke-width="4" stroke-linecap="round"/>'
+  '<text y="44" class="lab">mesh</text></g>'
+  '</svg>')
+
+def ic(paths):
+    return '<svg class="ic" viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">%s</svg>' % paths
+
+ICONS = {
+  'gauge': ic('<path d="M5 22 A11 11 0 1 1 27 22"/><path d="M16 20 L22 11"/><circle cx="16" cy="20" r="2.4"/>'),
+  'tilt': ic('<path d="M4 23 L28 15"/><rect x="9" y="9" width="13" height="7" rx="2" transform="rotate(-18 15 12)"/><path d="M4 27 H28" stroke-dasharray="2 3"/>'),
+  'auto': ic('<rect x="3" y="7" width="26" height="17" rx="3"/><path d="M15 7 V24"/><path d="M7 19 C9 15 11 16 12 12"/><path d="M19 18 A3 3 0 0 1 25 18"/>'),
+  'radio': ic('<rect x="9" y="10" width="12" height="19" rx="2"/><path d="M12 10 V3"/><path d="M12 16 H18 M12 20 H18"/><path d="M24 8 A6 6 0 0 1 24 16 M27 5 A10 10 0 0 1 27 19"/>'),
+  'power': ic('<rect x="4" y="9" width="21" height="15" rx="2"/><path d="M25 14 H28 V19 H25"/><path d="M15 11 L11 17 H16 L13 22"/>'),
+  'map': ic('<path d="M3 26 L11 12 L16 19 L20 13 L29 26 Z"/><path d="M20 3 A4 4 0 0 1 24 7 C24 10 20 13 20 13 C20 13 16 10 16 7 A4 4 0 0 1 20 3"/>'),
+  'glove': ic('<rect x="4" y="9" width="24" height="18" rx="3"/><path d="M4 15 H28"/><rect x="13" y="13" width="6" height="5" rx="1"/><path d="M11 9 V6 H21 V9"/>'),
+  'detector': ic('<rect x="10" y="17" width="12" height="11" rx="2"/><path d="M13 17 V9 M19 17 V9"/><path d="M7 12 A9 9 0 0 1 25 12 M3 9 A14 14 0 0 1 29 9"/>'),
+  'lock': ic('<rect x="7" y="14" width="18" height="13" rx="3"/><path d="M11 14 V10 A5 5 0 0 1 21 10 V14"/>'),
+  'code': ic('<path d="M11 9 L4 16 L11 23 M21 9 L28 16 L21 23 M18 6 L14 26"/>'),
+  'check': ic('<circle cx="16" cy="16" r="12"/><path d="M10 16.5 L14 20.5 L22 12"/>'),
+  'mail': ic('<rect x="4" y="8" width="24" height="17" rx="3"/><path d="M5 10 L16 18 L27 10"/>'),
+  'mesh': ic('<circle cx="7" cy="24" r="3"/><circle cx="25" cy="24" r="3"/><circle cx="16" cy="8" r="3"/><path d="M9 21.5 L14 10.5 M18 10.5 L23 21.5 M10 24 H22"/>'),
+  'sos': ic('<circle cx="16" cy="16" r="12"/><path d="M16 9 V17 M16 22 V22.5"/>'),
+  'chip': ic('<rect x="8" y="8" width="16" height="16" rx="2"/><path d="M12 4 V8 M16 4 V8 M20 4 V8 M12 24 V28 M16 24 V28 M20 24 V28 M4 12 H8 M4 20 H8 M24 12 H28 M24 20 H28"/>'),
+}
+
+# ---------------------------------------------------------------- page shell
+CSS = """
+/* VOICE  rugged, plain-spoken, made by someone who drives the trails
+   IDEA   a trail map and a gauge cluster: topo lines, ridges, one redline
+   PICTURE layered night ridges with the Trail Dash gauge rising over them
+   COLOUR night brown ground, desert sand pages, the icon's redline red
+   TYPE   Barlow Condensed (road-sign lettering) over Barlow */
+:root{color-scheme:light dark;--bg:light-dark(#EFE3CB,#161210);--paper:light-dark(#F8F0E1,#211A16);--ink:light-dark(#231B15,#F3E6CF);
+--muted:light-dark(#5E4F40,#BFAE95);--line:light-dark(#D6C3A1,#3A3029);--red:light-dark(#B23E24,#F07A52);--rock:light-dark(#3A3029,#E8D0A6);
+--night:#141110;--nightink:#F3E6CF;--nightmuted:#CDBB9F}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Barlow,"Segoe UI",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.brand,.btn,.pill{font-family:"Barlow Condensed","Arial Narrow",Barlow,sans-serif;font-weight:700;line-height:1.05;text-wrap:balance}
+h1{font-size:clamp(40px,6vw,64px);margin:0 0 16px}h2{font-size:clamp(30px,3.6vw,42px);margin:0 0 14px}h3{font-size:24px;margin:0 0 6px}
+p{margin:0 0 14px;max-width:68ch}a{color:var(--red);text-underline-offset:3px}a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var(--red);outline-offset:3px;border-radius:6px}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding:clamp(36px,5vw,76px) max(5vw,16px)}
+.paper{background:var(--paper)}
+.night{background:var(--night);color:var(--nightink)}.night p,.night .muted{color:var(--nightmuted)}.night a{color:#F07A52}
+.muted{color:var(--muted)}.small{font-size:14px}
+header.top{position:sticky;top:0;z-index:9;background:var(--night);color:var(--nightink);border-bottom:1px solid #3A3029}
+header.top{padding:0 max(5vw,16px)}header.top .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:6px 22px;padding:10px 0}
+.brand{display:flex;align-items:center;gap:10px;font-size:26px;color:var(--nightink);text-decoration:none;margin-right:auto;--rock:#E8D0A6;--red:#F07A52}
+.mark{width:40px;height:40px}
+nav{display:flex;flex-wrap:wrap;gap:2px 6px}nav a{color:var(--nightink);text-decoration:none;padding:10px 10px;border-radius:8px;font-size:16px}
+nav a:hover{background:#2A231E}nav a[aria-current]{color:#F07A52;box-shadow:inset 0 -3px 0 #F07A52;border-radius:0}
+.hero{position:relative;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(24px,4vw,56px);align-items:center}
+.hero .lead{font-size:clamp(18px,2vw,21px);color:var(--nightmuted)}
+.scene{display:block;width:100%;height:auto}
+.btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border-radius:12px;font-size:20px;text-decoration:none;border:2px solid #F07A52;color:#F3E6CF;cursor:pointer;background:none}
+.btn.solid{background:#F07A52;color:#141110}.btn:hover{filter:brightness(1.1)}
+.pill{display:inline-block;font-size:17px;padding:5px 12px;border-radius:99px;border:1.5px solid currentColor;margin:0 8px 8px 0;font-weight:600}
+.pill.red{color:#F07A52}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:clamp(18px,2.4vw,30px)}
+.feat{display:grid;grid-template-columns:44px minmax(0,1fr);gap:4px 14px;align-content:start}
+.feat .ic{grid-row:span 2;width:40px;height:40px;color:var(--red)}.feat p{margin:0;color:var(--muted);font-size:16px}
+.ic{width:32px;height:32px;flex:none}
+.products{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:clamp(18px,3vw,36px)}
+.product{display:grid;grid-template-columns:120px minmax(0,1fr);gap:20px;align-items:start;background:var(--paper);border-radius:22px;padding:clamp(20px,3vw,32px);text-decoration:none;color:inherit;border:1px solid var(--line)}
+.product:hover{border-color:var(--red)}.product .appicon,.product .ic{width:120px;height:120px;border-radius:26px}
+.product .ic{background:var(--night);color:#F07A52;padding:22px;stroke-width:2}
+.product .go{color:var(--red);font-weight:600}
+.appicon{width:112px;height:112px;border-radius:24px;box-shadow:0 10px 30px rgba(0,0,0,.35)}
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start}
+.copyrow{display:flex;flex-wrap:wrap;align-items:center;gap:12px;font-size:clamp(20px,2.6vw,28px);font-weight:600}
+.copyrow .btn{font-size:17px;min-height:44px;color:var(--red);border-color:var(--red)}
+.night .copyrow .btn{color:#F07A52;border-color:#F07A52}
+table{border-collapse:collapse;width:100%;font-size:16px}th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-family:"Barlow Condensed",sans-serif;font-size:19px}
+.radios{list-style:none;padding:0;margin:0;display:grid;gap:10px}
+.radios li{display:flex;gap:12px;align-items:center;background:var(--bg);border-radius:12px;padding:12px 14px}.radios .ic{color:var(--red)}
+.radios small{color:var(--muted);margin-left:auto;white-space:nowrap}
+details{border-bottom:1px solid var(--line);padding:6px 0}summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center;font-size:18px}
+details p{margin:4px 0 12px}
+.policy h2{margin-top:36px;font-size:32px}.policy li{margin-bottom:8px;max-width:68ch}
+.toc{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px}.toc a{flex:none;padding:8px 12px;border-radius:99px;border:1px solid var(--line);text-decoration:none;color:var(--ink);font-size:15px}
+footer{background:var(--night);color:var(--nightmuted);font-size:15px}footer .wrap{display:flex;flex-wrap:wrap;gap:10px 28px;align-items:center}
+footer a{color:var(--nightink)}footer .brand{font-size:22px;margin-right:auto}footer .mark{width:30px;height:30px}
+.phone text{font-family:Barlow,sans-serif}.t1{fill:#F3E6CF;font-size:16px;font-weight:600}.t2{fill:#BFAE95;font-size:11px}
+.gv{fill:#F3E6CF;font-size:24px;font-weight:600;text-anchor:middle}.gl{fill:#BFAE95;font-size:13px;text-anchor:middle}
+.big{fill:#F3E6CF;font-size:28px;font-weight:600}
+.oled{fill:#9FD3FF;font:600 13px monospace}.oled.dim{fill-opacity:.6}.sos{fill:#F3E6CF;font:700 10px Barlow,sans-serif;text-anchor:middle}
+.lab{fill:#E8D0A6;font:600 15px Barlow,sans-serif;text-anchor:middle}
+.caption{font-size:13px;color:var(--nightmuted);margin-top:8px}
+.home-hero{min-height:min(78vh,640px);display:grid;align-items:end;padding:clamp(40px,8vw,110px) max(5vw,16px) clamp(40px,6vw,80px)}
+.home-hero .scene{position:absolute;inset:0;width:100%;height:100%}
+.home-hero .wrap{position:relative;display:block;width:100%}
+.home-hero h1{font-size:clamp(54px,9vw,104px);margin-bottom:10px}.home-hero .lead{max-width:34ch;color:#E8D9BF}
+.home-hero .wrap>div{max-width:560px;text-shadow:0 2px 18px rgba(0,0,0,.6)}
+@media(max-width:860px){.hero .wrap,.split{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){nav a{padding:10px 8px;font-size:15px}.product{grid-template-columns:minmax(0,1fr)}.product .appicon,.product .ic{width:84px;height:84px}
+.home-hero{min-height:560px}.home-hero .scene{opacity:.55}
+table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em}
+.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;font-weight:600}.stack td:empty{display:none}}
+@media(prefers-reduced-motion:no-preference){.rise{animation:rise .9s ease-out both}@keyframes rise{from{transform:translateY(24px);opacity:0}}}
+"""
+
+PAGES = [("trail-dash.html", "Trail Dash"), ("detector.html", "Detector"), ("support.html", "Support"), ("privacy.html", "Privacy")]
+
+def shell(fname, title, desc, body, extra_js=""):
+    nav = "".join('<a href="%s"%s>%s</a>' % (f, ' aria-current="page"' if f == fname else '', t) for f, t in PAGES)
+    return """<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>%s</title><meta name="description" content="%s"><meta name="theme-color" content="#141110">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;600&display=swap">
+<style>%s</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head><body>
+<header class="top"><div class="wrap"><a class="brand" href="index.html">%s Rockcat Labs</a><nav aria-label="Main">%s</nav></div></header>
+<main>%s</main>
+<footer class="band"><div class="wrap"><a class="brand" href="index.html" style="--rock:#E8D0A6;--red:#F07A52">%s Rockcat Labs</a>
+<a href="mailto:%s">%s</a><a href="%s">GitHub</a><a href="privacy.html">Privacy</a><span>© 2026 Rockcat Labs</span></div></footer>
+<script>{
+for(const b of document.querySelectorAll('[data-copy]')){b.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(b.dataset.copy);b.textContent='Copied'}catch(e){b.textContent='Select the address to copy'}setTimeout(()=>{b.textContent='Copy'},2200)})}
+%s
+}</script>
+</body></html>
+""" % (html.escape(title), html.escape(desc), CSS, MARK, nav, body, MARK, EMAIL, EMAIL, GITHUB, extra_js)
+
+def copyrow(cls=""):
+    return '<div class="copyrow %s">%s<a href="mailto:%s">%s</a><button class="btn" type="button" data-copy="%s">Copy</button></div>' % (cls, ICONS['mail'], EMAIL, EMAIL, EMAIL)
+
+def feats(items):
+    return '<div class="grid">' + "".join('<div class="feat">%s<h3>%s</h3><p>%s</p></div>' % (ICONS[i], h, p) for i, h, p in items) + '</div>'
+
+# ---------------------------------------------------------------- pages
+TAGLINE = "Your one-stop vehicle dashboard for daily driving, off-roading, and camping."
+
+home = ("""
+<section class="hero night home-hero">%s<div class="wrap"><div class="rise">
+<h1>Rockcat Labs</h1>
+<p class="lead">We make Trail Dash, a vehicle dashboard for daily driving, off-roading and camping, and the Trail Dash Detector that rides along with it.</p>
+<div class="btns"><a class="btn solid" href="trail-dash.html">See Trail Dash</a><a class="btn" href="detector.html">Meet the Detector</a></div>
+</div></div></section>
+<section class="band"><div class="wrap">
+<h2>What we make</h2>
+<div class="products">
+<a class="product" href="trail-dash.html">%s<div><h3>Trail Dash</h3><p>%s Gauges, pitch and roll, radios, power and trail maps on one screen, built for Android Auto split screen next to Google Maps.</p>
+<p><span class="pill">Android</span><span class="pill">Android Auto</span><span class="pill red">Coming to Google Play</span></p><span class="go">Read more →</span></div></a>
+<a class="product" href="detector.html">%s<div><h3>Trail Dash Detector</h3><p>A small ESP32 board that watches the airwaves around your vehicle and warns Trail Dash about trackers, drones, hidden cameras and more. It can pass alerts to your group over a Meshtastic mesh.</p>
+<p><span class="pill">Heltec WiFi LoRa 32 V4</span><span class="pill red">Beta</span></p><span class="go">Read more →</span></div></a>
+</div></div></section>
+<section class="band paper"><div class="wrap"><h2>How we build</h2>%s</div></section>
+<section class="band"><div class="wrap split"><div><h2>Talk to us</h2><p>Questions, bug reports, a radio that works (or doesn't): one address reaches the developer.</p></div>
+<div>%s<p class="small" style="margin-top:12px">Or open an issue on <a href="%s">GitHub</a>.</p></div></div></section>
+""") % (HOME_SCENE, app_icon('appicon', 'h'), TAGLINE, ICONS['detector'],
+       feats([('lock', 'Your data stays on your phone', 'No account, no ads, no analytics and no tracking. We never sell or share your data.'),
+              ('code', 'Open on GitHub', 'Code and the tested-radios list live at RatsJelly/trail-dash, so anyone can check them.'),
+              ('check', 'Beta until proven', 'Radios and features stay tagged Beta until owners confirm they work in a real vehicle.')]),
+       copyrow(), GITHUB)
+
+trail = ("""
+<section class="band night hero"><div class="wrap">
+<div class="rise">%s<h1 style="margin-top:22px">Trail Dash</h1><p class="lead">%s</p>
+<p><span class="pill">Android</span><span class="pill">Android Auto</span><span class="pill red">Coming soon to Google Play</span></p>
+<p class="small">A paid app with no ads, no account and no subscriptions. An iPhone version is in the works.</p></div>
+<div>%s<p class="caption">Sample screen: Trail Dash on the right, Google Maps on the left, in Android Auto split screen.</p></div>
+</div></section>
+<section class="band"><div class="wrap"><h2>Everything on one dash</h2>%s</div></section>
+<section class="band paper"><div class="wrap split">
+<div><h2>Many vehicles, no fuss</h2><p>Add each vehicle you drive. Trail Dash opens on its own when your car's Bluetooth or your OBD2 adapter connects, and switches to that vehicle's gauges and records.</p>
+<p>Your phone is always the gauge, so there's nothing else to mount or wire for the basics: plug in a Bluetooth OBD2 adapter and go.</p></div>
+<div><h2>What's still Beta</h2><table class="stack"><thead><tr><th>Feature</th><th>Status</th></tr></thead><tbody>
+<tr><td>Kenwood TH-D75 control and programming</td><td>Tested</td></tr>
+<tr><td>Android Auto</td><td>Ready</td></tr>
+<tr><td>Control of other radios</td><td>Beta until owners confirm</td></tr>
+<tr><td>Programming untested radio models</td><td>Beta until owners confirm</td></tr>
+<tr><td>Trail Dash Detector</td><td>Beta</td></tr></tbody></table>
+<p class="small muted" style="margin-top:12px">Confirmed radios lose their Beta tag right away through the <a href="support.html#radios">tested-radios list</a>, no app update needed.</p></div>
+</div></section>
+<section class="band night"><div class="wrap split"><div><h2>Private by design</h2><p>Trail Dash keeps your vehicles, tracks, documents and radio logs on your phone. It only goes online for maps and public data, and rounds your position to about 1 km when a service needs to know where you are.</p>
+<a class="btn" href="privacy.html">Read the privacy policy</a></div>
+<div><h2>Questions?</h2><p>Write to us any time. The app's own "Report a problem" button fills in the details for you.</p>%s</div></div></section>
+""") % (app_icon('appicon', 't'), TAGLINE, PHONE,
+       feats([('gauge', 'Gauges and OBD2', 'Live engine readings from a Bluetooth OBD2 adapter, trouble codes with plain titles, trip and fuel records, for many makes.'),
+              ('tilt', 'Pitch and roll', 'An inclinometer with warnings before things get steep, plus an optional rollover beacon with a 30-second countdown you can cancel.'),
+              ('auto', 'Made for Android Auto', 'Sits next to Google Maps in split screen, and can show Maps\' next turn on the Dash.'),
+              ('radio', 'Ham radio', 'Control and CHIRP-style programming over USB-C, APRS, Winlink email and a map of the repeaters you can actually reach.'),
+              ('power', 'Power and camp', 'Victron batteries and solar, Starlink Mini, up to 12 Switch-Pros switches, fridge, propane and tire sensors, dash cams.'),
+              ('map', 'Trails and conditions', 'Maps you can download, trails, public land and camping, weather alerts, fires, stream levels, aircraft overhead.'),
+              ('glove', 'Glovebox', 'Encrypted documents and photos, emergency contacts, incident notes and recall checks for your VIN.'),
+              ('detector', 'Pairs with the Detector', 'Add the Trail Dash Detector and its warnings show up right on your dash.')]),
+       copyrow('night'))
+
+detector = ("""
+<section class="band night hero"><div class="wrap">
+<div class="rise"><h1>Trail Dash Detector</h1><p class="lead">A small ESP32 board that rides in your vehicle, listens to the wireless gear around you, and warns Trail Dash when something looks wrong.</p>
+<p><span class="pill red">Beta</span><span class="pill">Heltec WiFi LoRa 32 V4</span><span class="pill">Meshtastic link</span></p>
+<p class="small">Open-source firmware. A browser installer is on the way.</p></div>
+<div>%s</div></div></section>
+<section class="band"><div class="wrap"><h2>What it watches for</h2>%s</div></section>
+<section class="band paper"><div class="wrap split">
+<div><h2>Alerts for your whole group</h2>%s</div>
+<div><h2>Hardware</h2><table class="stack"><thead><tr><th>Part</th><th>Details</th></tr></thead><tbody>
+<tr><td>Detector board</td><td>Heltec WiFi LoRa 32 V4, the standard version (ESP32-S3R2). The V4-R8 has a different pinout and isn't supported.</td></tr>
+<tr><td>Mesh board (optional)</td><td>A second Heltec V4 running stock Meshtastic, joined by 4 wires.</td></tr>
+<tr><td>GPS (optional)</td><td>A GPS module on the Meshtastic board; the Detector takes its position from there, with your phone as backup.</td></tr>
+<tr><td>Power</td><td>One USB port runs both boards.</td></tr>
+<tr><td>Screen</td><td>The board's own OLED shows status and alerts, and dims itself when nothing is happening.</td></tr></tbody></table></div>
+</div></section>
+<section class="band night"><div class="wrap split"><div><h2>Credits</h2><p>The Detector's detection work builds on <a href="https://squachwatch.com/">SquachWatch</a>. Thank you.</p></div>
+<div><h2>Build one</h2><p>The firmware is on <a href="%s">GitHub</a>. We'll post a one-click browser installer here when it's ready. Until then, questions go to:</p>%s</div></div></section>
+""") % (DETECTOR,
+       feats([('detector', 'Trackers that follow you', 'Bluetooth tags that keep showing up wherever you go, not just ones passing by.'),
+              ('radio', 'Wi-Fi attacks and jamming', 'Signs that someone is knocking devices off Wi-Fi or faking networks, such as a WiFi Pineapple.'),
+              ('map', 'Drones and hidden cameras', 'Drones overhead and wireless cameras nearby.'),
+              ('lock', 'Card skimmers', 'Bluetooth (BLE) skimmers hidden in pumps and card readers.'),
+              ('gauge', 'Police and surveillance gear', 'Known wireless signatures of patrol equipment and surveillance devices.'),
+              ('check', 'Stays on your phone', 'Everything it sees goes to Trail Dash over Bluetooth and stays on your phone.')]),
+       feats([('mesh', 'Meshtastic mesh', 'Wire it to a stock Meshtastic board and chosen alerts go out to your private group channel, no cell signal needed.'),
+              ('sos', 'SOS button', 'Press SOS and the group gets an emergency message with your position.'),
+              ('chip', 'Messages both ways', 'Read and send mesh messages from Trail Dash, with a link check that tells you in plain words if a wire is wrong.')]),
+       GITHUB, copyrow('night'))
+
+support = ("""
+<section class="band night"><div class="wrap split">
+<div><h1>Support</h1><p class="lead">Email reaches the developer directly. Include your phone model, the Trail Dash version (Settings, About) and what you were doing.</p>%s</div>
+<div><h2>Radio reports</h2><p>Some radios show a Beta tag until owners confirm they work. In Trail Dash, tap <b>Works on my radio</b> or <b>Report a problem</b>: your own email app opens a message with the radio model, how it was connected and what the app said. Nothing is sent until you press Send, and you can edit anything first.</p></div>
+</div></section>
+<section class="band paper" id="radios"><div class="wrap split">
+<div><h2>Tested radios</h2><p>Radios on this list have been confirmed by owners. The app reads the same list from GitHub once a day and drops the Beta tag, with no update needed.</p>
+<p class="small muted" id="radio-src">Showing the list as of this page's last update.</p>
+<p class="small"><a href="%s">See the list on GitHub</a></p></div>
+<div><h3>Radio control</h3><ul class="radios" id="r-control"><li>%s Kenwood TH-D75<small>control</small></li></ul>
+<h3 style="margin-top:22px">Programming (CHIRP-style)</h3><ul class="radios" id="r-chirp"><li>%s Kenwood TH-D75<small>programming</small></li></ul></div>
+</div></section>
+<section class="band"><div class="wrap"><h2>Common questions</h2>
+<details><summary>Do I need an account?</summary><p>No. Trail Dash has no account, no sign-in and no ads.</p></details>
+<details><summary>Does it work without cell signal?</summary><p>Gauges, pitch and roll, radios and the Detector all work offline. Maps, weather and other online data need a connection, or map areas you downloaded before you left.</p></details>
+<details><summary>Which OBD2 adapter should I use?</summary><p>Any good Bluetooth OBD2 adapter for your vehicle. We drive with an OBDLink CX.</p></details>
+<details><summary>What does the Beta tag mean?</summary><p>That feature or radio hasn't been confirmed in a real vehicle yet. It should work, and your report helps us remove the tag.</p></details>
+<details><summary>How do I delete my data?</summary><p>Uninstalling Trail Dash removes everything it stored on your phone. The only thing we ever hold is email you chose to send; ask and we'll delete it.</p></details>
+<details><summary>Is there an iPhone version?</summary><p>It's in the works. Trail Dash is on Android and Android Auto first.</p></details>
+</div></section>
+""") % (copyrow('night'), GITHUB + "/blob/HEAD/tested-radios.json", ICONS['check'], ICONS['check'])
+
+support_js = """
+const CHECK=%s;
+const NAMES={thd75:'Kenwood TH-D75'};
+const fill=(id,items,kind)=>{const ul=document.getElementById(id);ul.textContent='';
+ if(!items.length){const li=document.createElement('li');li.textContent='None confirmed yet';ul.append(li);return}
+ for(const name of items){const li=document.createElement('li');li.insertAdjacentHTML('afterbegin',CHECK);
+  li.append(document.createTextNode(' '+name));const s=document.createElement('small');s.textContent=kind;li.append(s);ul.append(li)}};
+fetch('https://raw.githubusercontent.com/RatsJelly/trail-dash/HEAD/tested-radios.json',{cache:'no-store'}).then(r=>r.ok?r.json():Promise.reject())
+.then(j=>{const c=(j.control||[]).map(x=>NAMES[String(x)]||String(x));
+ const p=(j.chirp||[]).map(x=>{const a=String(x).split('|');return [a[1],a[2],a[3]].filter(Boolean).join(' ')||a[0]});
+ fill('r-control',c,'control');fill('r-chirp',p,'programming');
+ document.getElementById('radio-src').textContent='Live from GitHub just now.'}).catch(()=>{});
+""" % repr(ICONS['check'])
+
+def policy():
+    rows = [("Maps", "OpenFreeMap, USGS The National Map, Mapzen terrain tiles (AWS)", "The map area you're viewing or downloading"),
+            ("Weather and alerts", "weather.gov (U.S.), Environment Canada, MET Norway", "Your approximate location"),
+            ("Trails, public land, camping", "U.S. Forest Service, BLM, USGS PAD-US, NIFC, NRCS SNOTEL, OpenStreetMap (Overpass)", "The map area around you"),
+            ("Federal campgrounds", "Recreation.gov RIDB", "Your approximate location and your own free key"),
+            ("Fire detections", "NASA FIRMS", "The map area around you and your own free key"),
+            ("Stream levels", "USGS Water Data", "The map area around you"),
+            ("Aircraft nearby", "adsb.lol", "Your approximate location"),
+            ("Satellites", "CelesTrak, SatNOGS", "Nothing about you"),
+            ("Repeaters and reflectors", "HearHam, Pi-Star", "Nothing about you (whole lists are downloaded)"),
+            ("Public safety channels", "RadioReference", "Your own RadioReference login and your area"),
+            ("Recalls, complaints, VIN", "NHTSA (api.nhtsa.gov, vPIC)", "The VIN, or the make, model and year you look up"),
+            ("Vehicle readings and code titles", "OBDb and OBDex (GitHub)", "The make and model being downloaded"),
+            ("APRS stations nearby", "APRS-IS (rotate.aprs2.net)", "Only if you turn it on: your area (about 1 km) and range; your call sign and beacons if you entered one (see below)"),
+            ("Tested-radios list and radio profiles", "GitHub (raw.githubusercontent.com; api.github.com when you tap Refresh)", "Nothing about you (public lists, read once a day)")]
+    perms = [("Location (while the app or its service is running)", "Speed, the map, your track, cell signal marks, nearby conditions and alerts on the move"),
+             ("Nearby devices (Bluetooth)", "The OBD2 adapter, radios, the Detector, Victron and other sensors"),
+             ("Nearby Wi-Fi devices", "The dash cam's Wi-Fi and Starlink"),
+             ("Camera", "Glovebox photos and the hidden-camera finder"),
+             ("Microphone", "Decoding radio audio (APRS, the waterfall, USB radio audio); nothing is recorded or sent"),
+             ("Notifications", "Alerts and the running status"),
+             ("Notification access (optional)", "Google Maps' next turn only"),
+             ("Fingerprint or face", "Unlocking the Glovebox; handled by Android, the app never sees it"),
+             ("Start at boot", "Restarting alerts after the phone restarts"),
+             ("Internet", "The online services listed above")]
+    t1 = "".join("<tr><td>%s</td><td>%s</td><td>%s</td></tr>" % tuple(map(html.escape, r)) for r in rows)
+    t2 = "".join("<tr><td>%s</td><td>%s</td></tr>" % tuple(map(html.escape, r)) for r in perms)
+    return """
+<section class="band night"><div class="wrap"><h1>Trail Dash Privacy Policy</h1><p class="lead">Effective November 28, 2026. Covers the Trail Dash app for Android and the Trail Dash Detector, by Rockcat Labs.</p>
+<nav class="toc" aria-label="Sections"><a href="#summary">Summary</a><a href="#phone">On your phone</a><a href="#online">What goes online</a><a href="#public">Made public</a><a href="#devices">Devices</a><a href="#permissions">Permissions</a><a href="#contact">Contact</a></nav></div></section>
+<section class="band policy"><div class="wrap">
+<h2 id="summary">Summary</h2>
+<p>Trail Dash keeps your data on your phone. It has no account, no ads, no analytics and no tracking, and the developer, Rockcat Labs, never sells or shares your data. The developer only receives what you choose to email (see Radio reports).</p>
+<p>The app only goes online to fetch maps and public data, such as weather alerts, trail conditions and safety recalls, and, if you turn it on, to list nearby stations on the public APRS radio network. Those requests go straight from your phone to the public service named below, and some include your position rounded to about 1 km so the service can answer for where you are.</p>
+<p>This policy covers the Trail Dash app for Android by Rockcat Labs, who can be reached at <a href="mailto:%(e)s">%(e)s</a>.</p>
+<h2 id="phone">What stays on your phone</h2>
+<p>Everything you enter or the app records is stored only on your phone. That includes:</p>
+<ul><li>Your vehicles, VINs, gauge readings, trip and fuel records, trouble-code history and recall checks</li><li>Your GPS track, pins, saved trails and imported GPX files</li>
+<li>Glovebox documents and photos, incident notes, emergency contacts and roadside shortcuts</li><li>Radio channels and backups, call signs, contact log and scan history</li><li>Alerts, the event log and the crash log</li></ul>
+<p>Glovebox documents and their index are encrypted on the phone. Logins and keys you enter (RadioReference, NASA FIRMS, Recreation.gov) are encrypted with a key that never leaves the phone.</p>
+<p>Android's cloud backup leaves out the Glovebox, VINs, incident details, emergency contacts, logins and device keys. A direct phone-to-phone transfer can still copy them to your new phone. Uninstalling Trail Dash deletes all of its data.</p>
+<h2 id="online">What goes online, and to whom</h2>
+<p>Trail Dash talks directly to these public services. Each receives only what it needs to answer, along with your phone's IP address, as with any internet request. Where a service needs your position, Trail Dash rounds it to about 1 km (0.01°) before sending; all of these connections are encrypted (HTTPS) except APRS-IS, below. Their own privacy policies apply to what they receive.</p>
+<table class="stack"><thead><tr><th>Feature</th><th>Service</th><th>What it receives</th></tr></thead><tbody>%(t1)s</tbody></table>
+<p style="margin-top:16px">None of these requests carry your name, account, contacts or documents. Opening a trail in onX, Google Maps or a website hands that place to that app or site, under its own policy.</p>
+<h2 id="public">Things you choose to make public</h2>
+<p>Some radio features exist to broadcast, so what they send is public by design. Sending anything needs your call sign, which Trail Dash only has if you enter it (and an amateur radio license to hold one); you can turn each of these off in Settings.</p>
+<ul><li><b>APRS-IS (off unless you turn it on)</b> connects to the public APRS-IS network (rotate.aprs2.net) over the internet. That network is unencrypted by design, like the radio side of APRS. To list stations near you it sends the server your area, rounded to about 1 km, and the range you chose. With your call sign entered, your beacons and the packets your radio hears are also passed to APRS-IS and can be seen on sites like aprs.fi.</li>
+<li><b>APRS beacons</b> send your call sign and position over the air.</li>
+<li><b>APRS messages and Winlink email</b> go out under your call sign, as the amateur service requires.</li>
+<li><b>The rollover beacon (on by default once APRS is set up)</b> sends an emergency APRS position with your call sign after a 30-second countdown you can cancel.</li>
+<li><b>Mesh messages and alerts (only with a Detector wired to a Meshtastic radio)</b>: messages you send, and the alert kinds you turn on, go out over the LoRa mesh to the channel you set, and alerts include your position. Your phone can also give its position to the Meshtastic radio, which shares it on the mesh as Meshtastic is set up to. Anyone with that channel's key can read them, so use a private channel.</li>
+<li><b>Anything you transmit by radio</b> can be heard by anyone on that frequency.</li></ul>
+<h2 id="devices">Devices you connect, and Google Maps turns</h2>
+<p>Trail Dash talks directly to gear you pair or plug in: an OBD2 adapter, radios, the optional Detector, Victron devices, Starlink, dash cams, switch panels, and fridge, propane and tire sensors. That happens over Bluetooth, Wi-Fi or USB, between your phone and the device, and the readings stay on your phone.</p>
+<p>The Detector and the Bluetooth search note nearby wireless devices, such as trackers, cameras and drones, so they can warn you. That list stays on your phone.</p>
+<p>If you allow notification access, Trail Dash reads only Google Maps' turn-by-turn notification, to show the next turn on the Dash and the trail map. It ignores every other app's notifications, and the turn text is shown live only. It is never saved or sent.</p>
+<p><b>Radio reports.</b> Some radios show a Beta tag until users confirm they work. If you tap "Works on my radio" or "Report a problem", your own email app opens a message to the developer with the radio model, how it was connected, what the app said, the Trail Dash and Android versions and your phone's model. Nothing is sent unless you press Send, and you can edit or delete anything first. Emails you send are kept only to fix problems and mark radios as tested.</p>
+<h2 id="permissions">Permissions</h2>
+<p>Android asks for each permission the first time a feature needs it, and you can change any of them in Android settings.</p>
+<table class="stack"><thead><tr><th>Permission</th><th>Why Trail Dash asks</th></tr></thead><tbody>%(t2)s</tbody></table>
+<p style="margin-top:16px">Trail Dash does not ask for "all the time" background location. It keeps working with the screen off through a visible foreground service, shown as a notification.</p>
+<h2 id="contact">Children, changes and contact</h2>
+<p>Trail Dash is not directed at children under 13 and does not knowingly collect anything from them.</p>
+<p>If this policy changes, the new version will be posted at this address with a new effective date, and big changes will be noted in the app's release notes.</p>
+<p>Trail Dash and the Trail Dash Detector are made by Rockcat Labs (rockcatlabs.com; code on GitHub: <a href="%(g)s">RatsJelly/trail-dash</a>). Questions or requests: <a href="mailto:%(e)s">%(e)s</a>. The developer holds nothing about you except emails you chose to send; ask and they will be deleted. Uninstalling the app removes everything it stored on your phone.</p>
+<p class="small muted">This website itself sets no cookies and runs no analytics. Its fonts load from Google Fonts.</p>
+</div></section>""" % {'e': EMAIL, 'g': GITHUB, 't1': t1, 't2': t2}
+
+FAVICON = MARK.replace('class="mark" ', 'xmlns="http://www.w3.org/2000/svg" ').replace('var(--rock)', '#3A3029').replace('var(--red)', '#C2462A')
+
+NOT_FOUND = """<section class="band night" style="min-height:50vh"><div class="wrap"><h1>Off the map</h1>
+<p class="lead">That page isn't here. Try the <a href="index.html">home page</a> or <a href="support.html">support</a>.</p></div></section>"""
+
+def build():
+    out = {
+        "index.html": shell("index.html", "Rockcat Labs", "Rockcat Labs makes Trail Dash, a vehicle dashboard for daily driving, off-roading and camping, and the Trail Dash Detector.", home),
+        "trail-dash.html": shell("trail-dash.html", "Trail Dash · Rockcat Labs", TAGLINE, trail),
+        "detector.html": shell("detector.html", "Trail Dash Detector · Rockcat Labs", "An ESP32 board that warns Trail Dash about trackers, drones, hidden cameras and more.", detector),
+        "support.html": shell("support.html", "Support · Rockcat Labs", "Help, radio reports and the tested-radios list for Trail Dash.", support, support_js),
+        "privacy.html": shell("privacy.html", "Privacy Policy · Trail Dash", "The Trail Dash privacy policy.", policy()),
+        "404.html": shell("404.html", "Not found · Rockcat Labs", "Page not found.", NOT_FOUND),
+        "favicon.svg": FAVICON,
+        "CNAME": "rockcatlabs.com\n",
+        ".nojekyll": "",
+    }
+    for name, text in out.items():
+        with open(os.path.join(ROOT, name), "w", encoding="utf-8") as f:
+            f.write(text)
+    print("built site v%s: %d files" % (SITE_VERSION, len(out)))
+
+if __name__ == "__main__":
+    build()

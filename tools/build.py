@@ -7,7 +7,7 @@ Site version is in SITE_VERSION; bump it on every change.
 """
 import math, os, html, json
 
-SITE_VERSION = "1.6.1"
+SITE_VERSION = "1.6.2"
 # Set True once rockcatlabs.com is bought and verified in GitHub: writes the CNAME file for the custom domain.
 USE_DOMAIN = True
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -478,7 +478,7 @@ f.addEventListener('submit',async e=>{e.preventDefault();const d=val();
 radios = ("""
 <section class="band"><div class="wrap split">
 <div><div class="eyebrow">Trail Dash</div><h1>Radios</h1><p class="lead">Trail Dash controls and programs ham and GMRS radios. A radio keeps a Beta tag in the app until owners confirm it works.</p></div>
-<div><h2>How the Beta tag works</h2><p>Radios that haven't been confirmed yet show a Beta tag. When owners confirm one, it goes on the tested list below. The app reads that list from GitHub once a day and drops the Beta tag, with no app update needed.</p></div>
+<div><h2>How the Beta tag works</h2><p>Radios that haven't been confirmed yet show a Beta tag. When owners confirm one, it goes on the tested list below. The app reads that list from GitHub once a day and drops the Beta tag, with no app update needed.</p><p>If your radio doesn't work, email us at <a href="mailto:%s">%s</a> with the model and how you connected it. Radio fixes go out with the next app update.</p></div>
 </div></section>
 <section class="band paper" id="list"><div class="wrap split">
 <div><h2>Tested radios</h2><p>Radios on this list have been confirmed by owners and show no Beta tag in Trail Dash.</p>
@@ -491,7 +491,7 @@ radios = ("""
 <div><h2>Report a radio</h2><p>In Trail Dash, tap <b>Works on my radio</b> or <b>Report a problem</b>: your own email app opens a message with the radio model, how it was connected, and what the app said. Nothing is sent until you press Send, and you can edit anything first.</p></div>
 <div><h2>Radio not listed?</h2><p>Tell us which radio you have and how you connect it. Use the <a href="support.html#contact">message form</a> (topic: Radio report) or write to us.</p>%s</div>
 </div></section>
-""") % (GITHUB + "/blob/HEAD/tested-radios.json", ICONS['check'], ICONS['check'], copyrow())
+""") % (EMAIL, EMAIL, GITHUB + "/blob/HEAD/tested-radios.json", ICONS['check'], ICONS['check'], copyrow())
 
 radios_js = """
 const CHECK=%s;

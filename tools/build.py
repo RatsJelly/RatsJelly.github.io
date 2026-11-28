@@ -7,7 +7,7 @@ Site version is in SITE_VERSION; bump it on every change.
 """
 import math, os, html, json
 
-SITE_VERSION = "1.5.0"
+SITE_VERSION = "1.5.1"
 # Set True once rockcatlabs.com is bought and verified in GitHub: writes the CNAME file for the custom domain.
 USE_DOMAIN = True
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -528,11 +528,11 @@ def policy():
             ("Recalls, complaints, VIN", "NHTSA (api.nhtsa.gov, vPIC)", "The VIN, or the make, model, and year you look up"),
             ("Vehicle readings", "OBDb (GitHub)", "The make and model being downloaded"),
             ("APRS stations nearby", "APRS-IS (rotate.aprs2.net)", "Only if you turn it on: your area (about 1 km) and range; your call sign and beacons if you entered one (see below)"),
-            ("Tested-radios list and radio profiles", "GitHub (raw.githubusercontent.com; api.github.com when you tap Refresh)", "Nothing about you (public lists, read once a day)")]
-    perms = [("Location (while the app or its service is running)", "Speed, the map, your track, cell signal marks, nearby conditions, and alerts on the move"),
+            ("Tested-radios list and radio profiles", "GitHub (raw.githubusercontent.com; api.github.com when you tap Refresh)", "Nothing about you (public lists, read once a day, or right away when you tap Refresh)")]
+    perms = [("Location (while the app or its service is running)", "Speed, the map, your track, cell signal marks, the mesh position backup (only with a Meshtastic radio linked to the Detector), nearby conditions, and alerts on the move"),
              ("Nearby devices (Bluetooth)", "The OBD2 adapter, radios, the Detector, Victron, and other sensors"),
              ("Nearby Wi-Fi devices", "The dash cam's Wi-Fi and Starlink"),
-             ("Camera", "Glovebox photos and the hidden-camera finder"),
+             ("Camera", "Glovebox photos, document scans (Trail Dash's own scanner finds the edges and flattens the page on the phone; no picture is sent anywhere), and the hidden-camera finder"),
              ("Microphone", "Decoding radio audio (APRS, the waterfall, USB radio audio); nothing is recorded or sent"),
              ("Notifications", "Alerts and the running status"),
              ("Notification access (optional)", "Google Maps' next turn only"),
@@ -558,14 +558,16 @@ def policy():
 <h2 id="online">What goes online, and to whom</h2>
 <p>Trail Dash talks directly to these public services. Each receives only what it needs to answer, along with your phone's IP address, as with any internet request. Where a service needs your position, Trail Dash rounds it to about 1 km (0.01°) before sending; all of these connections are encrypted (HTTPS) except APRS-IS, below. Their own privacy policies apply to what they receive.</p>
 <table class="stack"><thead><tr><th>Feature</th><th>Service</th><th>What it receives</th></tr></thead><tbody>%(t1)s</tbody></table>
-<p style="margin-top:16px">None of these requests carry your name, account, contacts, or documents. Opening a trail in onX, Google Maps, or a website hands that place to that app or site, under its own policy.</p>
+<p>None of these requests carry your name, account, contacts, or documents. Opening a trail in onX, Google Maps, or a website hands that place to that app or site, under its own policy.</p>
+<p><b>Radio list from GitHub.</b> Once a day, and right away when you tap Refresh in Settings &gt; Radio &gt; Online commands, Trail Dash downloads two public files from the developer's GitHub repository: radios.json (radio model settings and the serial commands for radio families the app already supports) and tested-radios.json (which radios users have confirmed work). The daily download uses raw.githubusercontent.com; Refresh uses api.github.com so a fix shows up within a minute, and falls back to raw.githubusercontent.com. The request is a plain download: no account, name, location, radio, or device details are sent, only what any web request carries (your IP address), and GitHub's privacy policy applies to that. The files are data, not code: every command is checked against a built-in list before use (no transmit commands, no settings writes), and a radio that's been verified working keeps its tested settings whatever the files say. The last copy is kept on your phone so the app works offline.</p>
 <h2 id="public">Things you choose to make public</h2>
 <p>Some radio features exist to broadcast, so what they send is public by design. Sending anything needs your call sign, which Trail Dash only has if you enter it (and an amateur radio license to hold one); you can turn each of these off in Settings.</p>
 <ul><li><b>APRS-IS (off unless you turn it on)</b> connects to the public APRS-IS network (rotate.aprs2.net) over the internet. That network is unencrypted by design, like the radio side of APRS. To list stations near you it sends the server your area, rounded to about 1 km, and the range you chose. With your call sign entered, your beacons and the packets your radio hears are also passed to APRS-IS and can be seen on sites like aprs.fi.</li>
 <li><b>APRS beacons</b> send your call sign and position over the air.</li>
 <li><b>APRS messages and Winlink email</b> go out under your call sign, as the amateur service requires.</li>
 <li><b>The rollover beacon (on by default once APRS is set up)</b> sends an emergency APRS position with your call sign after a 30-second countdown you can cancel.</li>
-<li><b>Mesh messages and alerts (only with a Detector wired to a Meshtastic radio)</b>: messages you send, and the alert kinds you turn on, go out over the LoRa mesh to the channel you set, and alerts include your position. Your phone can also give its position to the Meshtastic radio, which shares it on the mesh as Meshtastic is set up to. Anyone with that channel's key can read them, so use a private channel.</li>
+
+<li><b>Mesh messages and alerts (only with a Detector wired to a Meshtastic radio):</b> messages you send, and the alert kinds you turn on, go out over the LoRa mesh radio (not the internet) to the channel you set. The Meshtastic radio also shares your position with that channel, as its own settings say (how often, and how precise). That position comes from the Meshtastic board's own GPS when it has a fix. While a Meshtastic radio is linked to the Detector, Trail Dash gives the Detector your phone's position (at most every 15 seconds, over Bluetooth or USB) as a backup; the Detector passes it to the Meshtastic radio only when the board has no GPS fix, or when you pick Phone as the position source. Alerts sent to the mesh include where they happened. Mesh positions are not rounded, so your group can find you. Anyone with that channel's key can read them, so use a private channel. In Settings &gt; Trail Dash Detector &gt; Mesh you can pick Meshtastic as the position source (your phone's position is then never passed on) and turn off alerts to the mesh; unplugging the Meshtastic radio stops all of it. Messages you receive are kept on your phone only.</li>
 <li><b>Anything you transmit by radio</b> can be heard by anyone on that frequency.</li></ul>
 <h2 id="devices">Devices you connect, and Google Maps turns</h2>
 <p>Trail Dash talks directly to gear you pair or plug in: an OBD2 adapter, radios, the optional Detector, Victron devices, Starlink, dash cams, switch panels, and fridge, propane, and tire sensors. That happens over Bluetooth, Wi-Fi, or USB, between your phone and the device, and the readings stay on your phone.</p>

@@ -60,6 +60,11 @@ nav a:hover{color:var(--nightink)}nav a[aria-current]{color:var(--nightink);box-
 .copyrow .btn{font-size:15px;min-height:44px;padding:0 18px}
 table{border-collapse:collapse;width:100%;font-size:16px}th,td{text-align:left;padding:12px 14px 12px 0;border-bottom:1px solid var(--line);vertical-align:top}
 th{font-size:14px;font-weight:600;color:var(--muted)}
+.cform{display:grid;gap:16px}.cform label{display:grid;gap:6px;font-size:15px;font-weight:600}
+.cform input,.cform select,.cform textarea{font:16px/1.5 Inter,system-ui,sans-serif;padding:11px 14px;border:1px solid #CFC6B8;border-radius:10px;background:#fff;color:var(--ink);min-height:46px;width:100%}
+.cform textarea{resize:vertical}.cform :focus-visible{outline:3px solid var(--accent);outline-offset:1px}
+.row2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:16px}.hp{position:absolute;left:-9999px}
+#cstatus{min-height:22px;margin:0}#cstatus.ok{color:#2F6B3A}#cstatus.err{color:#A3361F}
 .radios{list-style:none;padding:0;margin:0 0 8px;display:grid;gap:10px}
 .radios li{display:flex;gap:12px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 16px}.radios .ic{color:var(--accent);width:22px;height:22px}
 .radios small{color:var(--muted);margin-left:auto;white-space:nowrap}
@@ -124,7 +129,7 @@ table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-bl
 <p>Trail Dash is not directed at children under 13 and does not knowingly collect anything from them.</p>
 <p>If this policy changes, the new version will be posted at this address with a new effective date, and big changes will be noted in the app's release notes.</p>
 <p>Trail Dash and the Trail Dash Detector are made by Rockcat Labs (rockcatlabs.com; code on GitHub: <a href="https://github.com/RatsJelly/trail-dash">RatsJelly/trail-dash</a>). Questions or requests: <a href="mailto:rockcatlabs@gmail.com">rockcatlabs@gmail.com</a>. The developer holds nothing about you except emails you chose to send; ask and they will be deleted. Uninstalling the app removes everything it stored on your phone.</p>
-<p class="small muted">This website itself sets no cookies and runs no analytics. Its font (Inter) loads from Google Fonts.</p>
+<p class="small muted">This website itself sets no cookies and runs no analytics. The support form sends what you type to rockcatlabs@gmail.com through Web3Forms, a form service, only when you press Send. Its font (Inter) loads from Google Fonts.</p>
 </div></section></main>
 <footer class="band"><div class="wrap"><a class="brand" href="index.html"><svg class="mark" viewBox="0 0 200 200" aria-hidden="true" fill="none" stroke="#E8D0A6" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"><path d="M22,170 L40,104 L56,36 L88,76 L112,76 L144,36 L160,104 L178,170 Z"/><path d="M70,114 L90,120 M130,114 L110,120"/></svg> Rockcat Labs</a>
 <a href="mailto:rockcatlabs@gmail.com">rockcatlabs@gmail.com</a><a href="https://github.com/RatsJelly/trail-dash">GitHub</a><a href="privacy.html">Privacy</a><span>© 2026 Rockcat Labs</span></div></footer>

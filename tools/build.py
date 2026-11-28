@@ -5,13 +5,15 @@ Each page is self-contained (its CSS is inlined), so it previews anywhere.
 Edit the text here, then run:  python3 tools/build.py
 Site version is in SITE_VERSION; bump it on every change.
 """
-import math, os, html
+import math, os, html, json
 
-SITE_VERSION = "1.3.1"
+SITE_VERSION = "1.4.0"
 # Set True once rockcatlabs.com is bought and verified in GitHub: writes the CNAME file for the custom domain.
 USE_DOMAIN = True
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 EMAIL = "rockcatlabs@gmail.com"
+# Web3Forms access key for the support form (public by design; messages go to EMAIL). Empty = the form opens the visitor's email app instead.
+WEB3FORMS_KEY = ""
 GITHUB = "https://github.com/RatsJelly/trail-dash"
 
 # ---------------------------------------------------------------- drawings
@@ -258,6 +260,11 @@ nav a:hover{color:var(--nightink)}nav a[aria-current]{color:var(--nightink);box-
 .copyrow .btn{font-size:15px;min-height:44px;padding:0 18px}
 table{border-collapse:collapse;width:100%;font-size:16px}th,td{text-align:left;padding:12px 14px 12px 0;border-bottom:1px solid var(--line);vertical-align:top}
 th{font-size:14px;font-weight:600;color:var(--muted)}
+.cform{display:grid;gap:16px}.cform label{display:grid;gap:6px;font-size:15px;font-weight:600}
+.cform input,.cform select,.cform textarea{font:16px/1.5 Inter,system-ui,sans-serif;padding:11px 14px;border:1px solid #CFC6B8;border-radius:10px;background:#fff;color:var(--ink);min-height:46px;width:100%}
+.cform textarea{resize:vertical}.cform :focus-visible{outline:3px solid var(--accent);outline-offset:1px}
+.row2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:16px}.hp{position:absolute;left:-9999px}
+#cstatus{min-height:22px;margin:0}#cstatus.ok{color:#2F6B3A}#cstatus.err{color:#A3361F}
 .radios{list-style:none;padding:0;margin:0 0 8px;display:grid;gap:10px}
 .radios li{display:flex;gap:12px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 16px}.radios .ic{color:var(--accent);width:22px;height:22px}
 .radios small{color:var(--muted);margin-left:auto;white-space:nowrap}
@@ -420,10 +427,23 @@ detector = ("""
 
 support = ("""
 <section class="band"><div class="wrap split">
-<div><h1>Support</h1><p class="lead">Email reaches the developer directly. Include your phone model, the Trail Dash version (Settings, About), and what you were doing.</p>%s</div>
+<div><h1>Support</h1><p class="lead">Write to us with the form below or by email. Both reach the developer directly.</p>%s</div>
 <div><h2>Radio reports</h2><p>Some radios show a Beta tag until owners confirm they work. In Trail Dash, tap <b>Works on my radio</b> or <b>Report a problem</b>: your own email app opens a message with the radio model, how it was connected, and what the app said. Nothing is sent until you press Send, and you can edit anything first.</p></div>
 </div></section>
-<section class="band paper" id="radios"><div class="wrap split">
+<section class="band paper" id="contact"><div class="wrap split">
+<div><h2>Send us a message</h2><p class="muted">Questions, bug reports, radio reports, partnerships or press. For an app problem, include your phone model, the Trail Dash version (Settings, About), and what you were doing.</p>
+<p class="small muted">Messages go to %s. We only use what you send to answer you.</p></div>
+<form class="cform" id="cform" novalidate>
+<div class="row2"><label>Name<input name="name" autocomplete="name" required maxlength="100"></label>
+<label>Email<input name="email" type="email" autocomplete="email" required maxlength="200"></label></div>
+<label>Topic<select name="topic"><option>Question</option><option>Bug report</option><option>Radio report</option><option>Partnership or press</option><option>Other</option></select></label>
+<label>Message<textarea name="message" rows="6" required maxlength="5000"></textarea></label>
+<input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+<div class="btns" style="margin-top:6px"><button class="btn solid" type="submit" id="csend">Send message</button><button class="btn" type="button" id="cmail">Use my email app instead</button></div>
+<p class="small" id="cstatus" role="status" aria-live="polite"></p>
+</form>
+</div></section>
+<section class="band" id="radios"><div class="wrap split">
 <div><h2>Tested radios</h2><p>Radios on this list have been confirmed by owners. The app reads the same list from GitHub once a day and drops the Beta tag, with no update needed.</p>
 <p class="small muted" id="radio-src">Showing the list as of this page's last update.</p>
 <p class="small"><a href="%s">See the list on GitHub</a></p></div>
@@ -439,9 +459,29 @@ support = ("""
 <details><summary>How do I delete my data?</summary><p>Uninstalling Trail Dash removes everything it stored on your phone. The only thing we ever hold is email you chose to send; ask and we'll delete it.</p></details>
 <details><summary>Is there an iPhone version?</summary><p>It's in the works. Trail Dash is on Android and Android Auto first.</p></details>
 </div></section>
-""") % (copyrow(), GITHUB + "/blob/HEAD/tested-radios.json", ICONS['check'], ICONS['check'])
+""") % (copyrow(), EMAIL, GITHUB + "/blob/HEAD/tested-radios.json", ICONS['check'], ICONS['check'])
 
 support_js = """
+const KEY=%s, TO=%s;
+const f=document.getElementById('cform'), st=document.getElementById('cstatus'), send=document.getElementById('csend');
+const val=()=>Object.fromEntries(new FormData(f));
+const say=(t,c)=>{st.textContent=t;st.className='small '+(c||'')};
+const mailto=d=>{const b=d.message+'\\n\\n'+d.name+(d.email?' ('+d.email+')':'');
+ location.href='mailto:'+TO+'?subject='+encodeURIComponent('Rockcat Labs: '+(d.topic||'Message'))+'&body='+encodeURIComponent(b)};
+document.getElementById('cmail').addEventListener('click',()=>mailto(val()));
+if(!KEY){send.textContent='Open in my email app';document.getElementById('cmail').hidden=true}
+f.addEventListener('submit',async e=>{e.preventDefault();const d=val();
+ if(!d.name.trim()||!d.message.trim()||!/^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$/.test(d.email)){say('Please fill in your name, a valid email and a message.','err');return}
+ if(!KEY){mailto(d);return}
+ if(d.botcheck)return;
+ send.disabled=true;say('Sending…');
+ try{const r=await fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},
+   body:JSON.stringify({access_key:KEY,subject:'Rockcat Labs: '+d.topic,from_name:'rockcatlabs.com',name:d.name,email:d.email,replyto:d.email,topic:d.topic,message:d.message})});
+  const j=await r.json().catch(()=>({}));
+  if(r.ok&&j.success!==false){f.reset();say('Thanks, your message was sent. We will reply by email.','ok')}
+  else throw new Error()}
+ catch(e){say('Sending failed. Use the email app button instead, or write to '+TO+'.','err')}
+ finally{send.disabled=false}});
 const CHECK=%s;
 const NAMES={thd75:'Kenwood TH-D75'};
 const tidy=x=>String(x).replace(/[_-]+/g,' ').toUpperCase();
@@ -457,7 +497,7 @@ fetch('https://raw.githubusercontent.com/RatsJelly/trail-dash/HEAD/tested-radios
  const p=(j.chirp||[]).map(x=>{const a=String(x).split('|');return [a[1],a[2],a[3]].filter(Boolean).join(' ')||a[0]});
  fill('r-control',c,'control');fill('r-chirp',p,'programming');
  document.getElementById('radio-src').textContent='Live from GitHub just now.'}).catch(()=>{});
-""" % repr(ICONS['check'])
+""" % (json.dumps(WEB3FORMS_KEY), json.dumps(EMAIL), repr(ICONS['check']))
 
 def policy():
     rows = [("Maps", "OpenFreeMap, USGS The National Map, Mapzen terrain tiles (AWS)", "The map area you're viewing or downloading"),
@@ -525,7 +565,7 @@ def policy():
 <p>Trail Dash is not directed at children under 13 and does not knowingly collect anything from them.</p>
 <p>If this policy changes, the new version will be posted at this address with a new effective date, and big changes will be noted in the app's release notes.</p>
 <p>Trail Dash and the Trail Dash Detector are made by Rockcat Labs (rockcatlabs.com; code on GitHub: <a href="%(g)s">RatsJelly/trail-dash</a>). Questions or requests: <a href="mailto:%(e)s">%(e)s</a>. The developer holds nothing about you except emails you chose to send; ask and they will be deleted. Uninstalling the app removes everything it stored on your phone.</p>
-<p class="small muted">This website itself sets no cookies and runs no analytics. Its font (Inter) loads from Google Fonts.</p>
+<p class="small muted">This website itself sets no cookies and runs no analytics. The support form sends what you type to %(e)s through Web3Forms, a form service, only when you press Send. Its font (Inter) loads from Google Fonts.</p>
 </div></section>""" % {'e': EMAIL, 'g': GITHUB, 't1': t1, 't2': t2}
 
 FAVICON = ('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200"><rect width="200" height="200" rx="44" fill="#141110"/>'

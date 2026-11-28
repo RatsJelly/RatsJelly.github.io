@@ -60,6 +60,11 @@ nav a:hover{color:var(--nightink)}nav a[aria-current]{color:var(--nightink);box-
 .copyrow .btn{font-size:15px;min-height:44px;padding:0 18px}
 table{border-collapse:collapse;width:100%;font-size:16px}th,td{text-align:left;padding:12px 14px 12px 0;border-bottom:1px solid var(--line);vertical-align:top}
 th{font-size:14px;font-weight:600;color:var(--muted)}
+.cform{display:grid;gap:16px}.cform label{display:grid;gap:6px;font-size:15px;font-weight:600}
+.cform input,.cform select,.cform textarea{font:16px/1.5 Inter,system-ui,sans-serif;padding:11px 14px;border:1px solid #CFC6B8;border-radius:10px;background:#fff;color:var(--ink);min-height:46px;width:100%}
+.cform textarea{resize:vertical}.cform :focus-visible{outline:3px solid var(--accent);outline-offset:1px}
+.row2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:16px}.hp{position:absolute;left:-9999px}
+#cstatus{min-height:22px;margin:0}#cstatus.ok{color:#2F6B3A}#cstatus.err{color:#A3361F}
 .radios{list-style:none;padding:0;margin:0 0 8px;display:grid;gap:10px}
 .radios li{display:flex;gap:12px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 16px}.radios .ic{color:var(--accent);width:22px;height:22px}
 .radios small{color:var(--muted);margin-left:auto;white-space:nowrap}

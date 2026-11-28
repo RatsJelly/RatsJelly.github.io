@@ -60,6 +60,11 @@ nav a:hover{color:var(--nightink)}nav a[aria-current]{color:var(--nightink);box-
 .copyrow .btn{font-size:15px;min-height:44px;padding:0 18px}
 table{border-collapse:collapse;width:100%;font-size:16px}th,td{text-align:left;padding:12px 14px 12px 0;border-bottom:1px solid var(--line);vertical-align:top}
 th{font-size:14px;font-weight:600;color:var(--muted)}
+.cform{display:grid;gap:16px}.cform label{display:grid;gap:6px;font-size:15px;font-weight:600}
+.cform input,.cform select,.cform textarea{font:16px/1.5 Inter,system-ui,sans-serif;padding:11px 14px;border:1px solid #CFC6B8;border-radius:10px;background:#fff;color:var(--ink);min-height:46px;width:100%}
+.cform textarea{resize:vertical}.cform :focus-visible{outline:3px solid var(--accent);outline-offset:1px}
+.row2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:16px}.hp{position:absolute;left:-9999px}
+#cstatus{min-height:22px;margin:0}#cstatus.ok{color:#2F6B3A}#cstatus.err{color:#A3361F}
 .radios{list-style:none;padding:0;margin:0 0 8px;display:grid;gap:10px}
 .radios li{display:flex;gap:12px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 16px}.radios .ic{color:var(--accent);width:22px;height:22px}
 .radios small{color:var(--muted);margin-left:auto;white-space:nowrap}
@@ -87,10 +92,23 @@ table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-bl
 <div class="notice" role="note"><div class="wrap"><b>Coming soon.</b> Trail Dash and the Trail Dash Detector are not available yet. Trail Dash is headed to Google Play first.</div></div>
 <main>
 <section class="band"><div class="wrap split">
-<div><h1>Support</h1><p class="lead">Email reaches the developer directly. Include your phone model, the Trail Dash version (Settings, About), and what you were doing.</p><div class="copyrow "><svg class="ic" viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="8" width="24" height="17" rx="3"/><path d="M5 10 L16 18 L27 10"/></svg><a href="mailto:rockcatlabs@gmail.com">rockcatlabs@gmail.com</a><button class="btn" type="button" data-copy="rockcatlabs@gmail.com">Copy</button></div></div>
+<div><h1>Support</h1><p class="lead">Write to us with the form below or by email. Both reach the developer directly.</p><div class="copyrow "><svg class="ic" viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="8" width="24" height="17" rx="3"/><path d="M5 10 L16 18 L27 10"/></svg><a href="mailto:rockcatlabs@gmail.com">rockcatlabs@gmail.com</a><button class="btn" type="button" data-copy="rockcatlabs@gmail.com">Copy</button></div></div>
 <div><h2>Radio reports</h2><p>Some radios show a Beta tag until owners confirm they work. In Trail Dash, tap <b>Works on my radio</b> or <b>Report a problem</b>: your own email app opens a message with the radio model, how it was connected, and what the app said. Nothing is sent until you press Send, and you can edit anything first.</p></div>
 </div></section>
-<section class="band paper" id="radios"><div class="wrap split">
+<section class="band paper" id="contact"><div class="wrap split">
+<div><h2>Send us a message</h2><p class="muted">Questions, bug reports, radio reports, partnerships or press. For an app problem, include your phone model, the Trail Dash version (Settings, About), and what you were doing.</p>
+<p class="small muted">Messages go to rockcatlabs@gmail.com. We only use what you send to answer you.</p></div>
+<form class="cform" id="cform" novalidate>
+<div class="row2"><label>Name<input name="name" autocomplete="name" required maxlength="100"></label>
+<label>Email<input name="email" type="email" autocomplete="email" required maxlength="200"></label></div>
+<label>Topic<select name="topic"><option>Question</option><option>Bug report</option><option>Radio report</option><option>Partnership or press</option><option>Other</option></select></label>
+<label>Message<textarea name="message" rows="6" required maxlength="5000"></textarea></label>
+<input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+<div class="btns" style="margin-top:6px"><button class="btn solid" type="submit" id="csend">Send message</button><button class="btn" type="button" id="cmail">Use my email app instead</button></div>
+<p class="small" id="cstatus" role="status" aria-live="polite"></p>
+</form>
+</div></section>
+<section class="band" id="radios"><div class="wrap split">
 <div><h2>Tested radios</h2><p>Radios on this list have been confirmed by owners. The app reads the same list from GitHub once a day and drops the Beta tag, with no update needed.</p>
 <p class="small muted" id="radio-src">Showing the list as of this page's last update.</p>
 <p class="small"><a href="https://github.com/RatsJelly/trail-dash/blob/HEAD/tested-radios.json">See the list on GitHub</a></p></div>
@@ -112,6 +130,26 @@ table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-bl
 <script>{
 for(const b of document.querySelectorAll('[data-copy]')){b.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(b.dataset.copy);b.textContent='Copied'}catch(e){b.textContent='Select the address to copy'}setTimeout(()=>{b.textContent='Copy'},2200)})}
 
+const KEY="", TO="rockcatlabs@gmail.com";
+const f=document.getElementById('cform'), st=document.getElementById('cstatus'), send=document.getElementById('csend');
+const val=()=>Object.fromEntries(new FormData(f));
+const say=(t,c)=>{st.textContent=t;st.className='small '+(c||'')};
+const mailto=d=>{const b=d.message+'\n\n'+d.name+(d.email?' ('+d.email+')':'');
+ location.href='mailto:'+TO+'?subject='+encodeURIComponent('Rockcat Labs: '+(d.topic||'Message'))+'&body='+encodeURIComponent(b)};
+document.getElementById('cmail').addEventListener('click',()=>mailto(val()));
+if(!KEY){send.textContent='Open in my email app';document.getElementById('cmail').hidden=true}
+f.addEventListener('submit',async e=>{e.preventDefault();const d=val();
+ if(!d.name.trim()||!d.message.trim()||!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(d.email)){say('Please fill in your name, a valid email and a message.','err');return}
+ if(!KEY){mailto(d);return}
+ if(d.botcheck)return;
+ send.disabled=true;say('Sending…');
+ try{const r=await fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},
+   body:JSON.stringify({access_key:KEY,subject:'Rockcat Labs: '+d.topic,from_name:'rockcatlabs.com',name:d.name,email:d.email,replyto:d.email,topic:d.topic,message:d.message})});
+  const j=await r.json().catch(()=>({}));
+  if(r.ok&&j.success!==false){f.reset();say('Thanks, your message was sent. We will reply by email.','ok')}
+  else throw new Error()}
+ catch(e){say('Sending failed. Use the email app button instead, or write to '+TO+'.','err')}
+ finally{send.disabled=false}});
 const CHECK='<svg class="ic" viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="16" cy="16" r="12"/><path d="M10 16.5 L14 20.5 L22 12"/></svg>';
 const NAMES={thd75:'Kenwood TH-D75'};
 const tidy=x=>String(x).replace(/[_-]+/g,' ').toUpperCase();

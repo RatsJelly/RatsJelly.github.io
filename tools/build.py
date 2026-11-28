@@ -7,7 +7,7 @@ Site version is in SITE_VERSION; bump it on every change.
 """
 import math, os, html, json
 
-SITE_VERSION = "1.7.1"
+SITE_VERSION = "1.7.2"
 # Set True once rockcatlabs.com is bought and verified in GitHub: writes the CNAME file for the custom domain.
 USE_DOMAIN = True
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -539,7 +539,7 @@ def policy():
             ("Satellites, repeaters", "CelesTrak, SatNOGS, HearHam, Pi-Star", "Nothing about you"),
             ("Recalls and VIN", "NHTSA", "The VIN or vehicle you look up"),
             ("Vehicle readings", "OBDb (GitHub)", "The make and model"),
-            ("Radio lists", "GitHub", "Nothing about you (once a day, and when you tap Refresh)"),
+            ("Radio lists", "GitHub (public RatsJelly/trail-dash repository)", "Nothing about you (once a day, and when you tap Refresh)"),
             ("Nearby APRS stations (off by default)", "APRS-IS", "Your area (about 1 km); your call sign and beacons if you entered one")]
     perms = [("Location", "Speed, maps, track, alerts, and mesh position backup; only while the app is running"),
              ("Bluetooth and nearby Wi-Fi", "Your OBD2 adapter, radios, the Detector, sensors, dash cam, and Starlink"),
@@ -568,7 +568,7 @@ def policy():
 <p style="margin-top:16px">The radio lists are public data files, checked before use. Confirmed radios keep their tested settings.</p>
 <h2 id="public">What you send on purpose</h2>
 <ul><li><b>APRS and Winlink.</b> With a call sign entered, your call sign and position are broadcast over the air and to APRS-IS (visible on sites like aprs.fi), including the cancelable rollover beacon. Each can be turned off in Settings.</li>
-<li><b>Mesh</b> (Detector with Meshtastic only). Messages and chosen alerts go to your private channel over LoRa radio, not the internet, with your exact position so your group can find you. Turn off alerts or phone position sharing in Settings &gt; Trail Dash Detector &gt; Mesh.</li>
+<li><b>Mesh</b> (Detector with Meshtastic only). Your messages and chosen alerts go over LoRa radio, not the internet, to your private Meshtastic channel. They are encrypted with the channel key, reach only people on that channel, and never come to us. They include your exact position so your group can find you; your phone's position is used only as a backup to the Meshtastic board's GPS. Turn off alerts or phone position sharing in Settings &gt; Trail Dash Detector &gt; Mesh.</li>
 <li><b>Radio reports.</b> "Works on my radio" and "Report a problem" open your own email app. Nothing is sent until you press Send.</li></ul>
 <p>Paired gear (OBD2 adapter, radios, the Detector, sensors) talks only to your phone, and the Detector's device list stays there.</p>
 <h2 id="permissions">Permissions</h2>

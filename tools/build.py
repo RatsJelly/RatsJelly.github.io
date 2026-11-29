@@ -8,7 +8,7 @@ Site version is in SITE_VERSION; bump it on every change.
 import math, os, html, json
 import versions_page
 
-SITE_VERSION = "1.10.14"
+SITE_VERSION = "1.10.15"
 # Set True once rockcatlabs.com is bought and verified in GitHub: writes the CNAME file for the custom domain.
 USE_DOMAIN = True
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -212,7 +212,7 @@ ICONS = {
   'tower': ic('<path d="M16 9 L11 29 M16 9 L21 29 M13 21 H19 M12 25 H20"/><circle cx="16" cy="7" r="1.6"/><path d="M10 3 A8 8 0 0 0 10 11 M22 3 A8 8 0 0 1 22 11"/>'),
   'aprs': ic('<path d="M14 29 C14 29 6 21 6 15 A8 8 0 0 1 22 15 C22 21 14 29 14 29 Z"/><circle cx="14" cy="15" r="2.6"/><path d="M23 4 A7 7 0 0 1 28 10 M21 7.5 A3.5 3.5 0 0 1 24.5 11"/>'),
   'trigger': ic('<circle cx="6.5" cy="16" r="3.5"/><path d="M10 16 H18.5"/><path d="M24.5 5 L18.5 16 L26 17.5 L20 28"/>'),
-  'campwatch': ic('<path d="M12.5 1.8 L30 28.2 M19.5 1.8 L2 28.2 M1.2 28.8 H30.8" stroke-width="2"/><path d="M16 13.2 L20.4 14.9 V20 C20.4 23.6 18.6 26 16 27.4 C13.4 26 11.6 23.6 11.6 20 V14.9 Z" stroke-width="1.5"/><path d="M13.6 19 C15 17.8 17 17.8 18.4 19 M14.7 20.7 C15.5 20.1 16.5 20.1 17.3 20.7" stroke-width="1.5"/><circle cx="16" cy="22.8" r="0.9" fill="currentColor" stroke="none"/>'),
+  'campwatch': ic('<path d="M12.5 5 L27 28.2 M19.5 5 L5 28.2 M3 28.8 H29" stroke-width="2.2"/><path d="M16 17.8 L18.5 18.8 V22.2 C18.5 24.4 17.5 25.9 16 26.8 C14.5 25.9 13.5 24.4 13.5 22.2 V18.8 Z" stroke-width="1.5"/><path d="M3.6 10.5 A9 9 0 0 0 3.6 20.5 M6.6 12.7 A5 5 0 0 0 6.6 18.3 M28.4 10.5 A9 9 0 0 1 28.4 20.5 M25.4 12.7 A5 5 0 0 1 25.4 18.3" stroke-width="2"/>'),
   'chip': ic('<rect x="8" y="8" width="16" height="16" rx="2"/><path d="M12 4 V8 M16 4 V8 M20 4 V8 M12 24 V28 M16 24 V28 M20 24 V28 M4 12 H8 M4 20 H8 M24 12 H28 M24 20 H28"/>'),
 }
 

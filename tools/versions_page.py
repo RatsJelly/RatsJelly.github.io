@@ -21,7 +21,20 @@ CSS = """
 .vstats div{background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px 18px}
 .vstats b{display:block;font-size:clamp(24px,3vw,30px);font-weight:650;letter-spacing:-.01em;color:var(--ink)}
 .vstats span{font-size:14px;color:var(--muted)}
-.story{max-width:68ch}.story p{font-size:17px;color:#3A332D;margin:0 0 18px}
+.story p{font-size:18px;line-height:1.7;color:#3A332D;margin:0 0 20px;max-width:62ch}
+.story p.now{font-weight:600;color:var(--ink);border-left:3px solid var(--accent);padding-left:16px}
+.story-grid{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:clamp(32px,5vw,72px);align-items:start}
+.miles{background:#fff;border:1px solid var(--line);border-radius:16px;padding:24px 26px;position:sticky;top:96px}
+.miles h2{font-size:20px;margin:0 0 16px}
+.miles ol{list-style:none;margin:0;padding:0;position:relative}
+.miles ol::before{content:"";position:absolute;left:5px;top:8px;bottom:8px;width:2px;background:var(--line)}
+.miles li{position:relative;padding:0 0 18px 26px}.miles li:last-child{padding-bottom:0}
+.miles li::before{content:"";position:absolute;left:0;top:6px;width:12px;height:12px;border-radius:50%;background:#fff;border:2px solid var(--accent)}
+.miles time{display:block;font-size:13px;font-weight:600;color:var(--accent);letter-spacing:.02em}
+.miles b{display:block;font-size:16px;font-weight:600;color:var(--ink)}
+.miles span{font-size:14px;color:var(--muted)}
+@media(max-width:860px){.story-grid{grid-template-columns:minmax(0,1fr)}.miles{position:static}}
+@media(max-width:600px){.vstats{grid-template-columns:1fr 1fr}.vstats div:first-child{grid-column:1/-1}.story p{font-size:17px}}
 """
 
 def page():
@@ -65,6 +78,18 @@ def page():
         "Trail Dash is now at %s and getting ready for Google Play." % last[0],
     ]
 
+    by = {r[0]: r[1] for r in rows}
+    miles = [("v0.1", "First design", "Gauges, pitch and roll, power, and alerts on one page"),
+             ("v1.0", "Version 1.0", "First code, Android Auto map, and Glovebox scanner"),
+             ("v1.5.21", "Radio programming", "Program ham and GMRS radios from the phone"),
+             ("v1.9.19", "APRS and Winlink", "Position beacons and email over the radio"),
+             ("v2.0.0", "Trail Dash, version 2", "A new name and a new radio scanner"),
+             ("v2.1.45", "Trail Dash Detector", "First firmware for the companion device"),
+             ("v2.2.88", "Meshtastic messaging", "Group messages through the Detector"),
+             (last[0], "Today", "Getting ready for Google Play")]
+    miles_html = "".join('<li><time datetime="%s">%s · %s</time><b>%s</b><span>%s</span></li>'
+                         % (by[v], nice_date(by[v]), html.escape(v), html.escape(t), html.escape(d)) for v, t, d in miles)
+
     body = """
 <section class="band"><div class="wrap">
 <div class="eyebrow">About</div><h1>The story so far</h1>
@@ -77,11 +102,13 @@ def page():
 <div><b>%d</b><span>fixes</span></div>
 </div>
 </div></section>
-<section class="band paper"><div class="wrap"><div class="story">
+<section class="band paper"><div class="wrap story-grid"><div class="story">
 %s
-</div></div></section>
+</div>
+<aside class="miles" aria-label="Milestones"><h2>Milestones</h2><ol>%s</ol></aside>
+</div></section>
 """ % ("{:,}".format(n), span, nice_date(first[1]), nice_date(last[1]), types["Feature"], types["Design"], types["Fix"],
-       "\n".join("<p>%s</p>" % html.escape(p) for p in story))
+       "\n".join(('<p class="now">%s</p>' if i == len(story) - 1 else "<p>%s</p>") % html.escape(p) for i, p in enumerate(story)), miles_html)
 
     js = ""
     return body, CSS, js, n

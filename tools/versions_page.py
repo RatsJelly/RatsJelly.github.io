@@ -79,17 +79,22 @@ def page():
 
     ]
 
-    by = {r[0]: r[1] for r in rows}
-    miles = [("v0.1", "First design", "Gauges, pitch and roll, power, and alerts on one page"),
-             ("v1.0", "Version 1.0", "First code, Android Auto map, and Glovebox scanner"),
-             ("v1.5.21", "Radio programming", "Program ham and GMRS radios from the phone"),
-             ("v1.9.19", "APRS and Winlink", "Position beacons and email over the radio"),
-             ("v2.0.0", "Trail Dash, version 2", "A new name and a new radio scanner"),
-             ("v2.1.45", "Trail Dash Detector", "First firmware for the companion device"),
-             ("v2.2.88", "Meshtastic messaging", "Group messages through the Detector"),
-             (last[0], "Today", "Getting ready for Google Play")]
-    miles_html = "".join('<li><time datetime="%s">%s · %s</time><b>%s</b><span>%s</span></li>'
-                         % (by[v], nice_date(by[v]), html.escape(v), html.escape(t), html.escape(d)) for v, t, d in miles)
+    def period(start, end, title, desc):
+        vs = [r for r in rows if start <= r[1] <= end]
+        a, z = vs[0], vs[-1]
+        when = nice_date(a[1]) if a[1] == z[1] else "%s to %s" % (nice_date(a[1]), nice_date(z[1]).split(" ")[-1] if a[1][:7] == z[1][:7] else nice_date(z[1]))
+        return '<li><time datetime="%s">%s · %s to %s</time><b>%s</b><span>%s</span></li>' % (
+            a[1], when, html.escape(a[0]), html.escape(z[0]), html.escape(title), html.escape(desc))
+    miles_html = "".join([
+        period("2026-11-14", "2026-11-14", "The first day",
+               "First design, first code, an Android Auto trail map, the Glovebox scanner, and version 1.0"),
+        period("2026-11-15", "2026-11-20", "Glovebox and radios",
+               "Documents, safety recalls, and an accident checklist; radio programming, APRS, and Winlink; the phone becomes the gauge"),
+        period("2026-11-21", "2026-11-25", "Trail Dash, version 2",
+               "A new name, a live-waterfall radio scanner, satellites, convoy tracking, and the first Detector firmware"),
+        period("2026-11-26", last[1], "Detector and release prep",
+               "Trail map layers, Meshtastic messaging, our own document scanner, and getting ready for Google Play"),
+    ])
 
     body = """
 <section class="band"><div class="wrap">

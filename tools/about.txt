@@ -19,7 +19,7 @@ The story so far
 If you want it, build it.
 
 == Paragraph 1 (stays the same: how it began)
-Trail Dash began on November 14 as a one-page design covering OBD2 engine gauges, pitch and roll, Victron power monitoring, and at-a-glance alerts. By the end of that day, 25 versions had delivered the first code, a trail map for Android Auto, a Glovebox document scanner, and version 1.0.
+Trail Dash began on November 14 as a one-page design covering OBD2 engine gauges, pitch and roll, and at-a-glance alerts. By the end of that day, 25 versions had delivered the first code, a trail map for Android Auto, a Glovebox document scanner, and version 1.0.
 
 == Paragraph 2 (the numbers: always filled from the version log, matches the tiles above)
 # Keep this paragraph to the numbers only. Every {placeholder} updates automatically each night.

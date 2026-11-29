@@ -4906,5 +4906,155 @@
 "2026-11-28",
 "Feature",
 "Easier Victron device setup"
+],
+[
+"v2.3.5",
+"2026-11-28",
+"Design",
+"· About' + 'Privacy policy' with the open-in-browser arrow), each a FitLabel that shrinks slightly on a narrow phone…"
+],
+[
+"v2.3.6",
+"2026-11-28",
+"Design",
+"· About and credits' (FitLabel)"
+],
+[
+"v2.3.7",
+"2026-11-28",
+"Feature",
+"On: the Radio tab leaves the bottom bar and the switch is the only thing under Radio (card clue 'Hidden · open to bring…"
+],
+[
+"v2.3.8",
+"2026-11-28",
+"Feature",
+"Feature Suggestion 203 a quiet 'No radio? Hide this tab' line at the very bottom of the Radio tab hides the tab and its…"
+],
+[
+"v2.3.9",
+"2026-11-28",
+"Fix",
+"with Hide and Keep it, so a stray tap can't hide the radio"
+],
+[
+"v2.3.10",
+"2026-11-28",
+"Design",
+"'No radio? Hide this tab' removed from the bottom of the Radio tab (hiding stays in Settings > Radio > Hide the radio,…"
+],
+[
+"v2.3.11",
+"2026-11-28",
+"Feature",
+"WI-FI TOO (Beta, needs Detector fw 2.15): phones' Wi-Fi probe requests are reported as NEARBY 'R/w/<hash>'"
+],
+[
+"v2.3.12",
+"2026-11-28",
+"Design",
+"every camera pin on the Trail map, Wi-Fi cameras and Flock licence plate readers alike, now uses that design in Trail…"
+],
+[
+"v2.3.13",
+"2026-11-28",
+"Design",
+", then asked: purple, with the '!' in red"
+],
+[
+"v2.3.14",
+"2026-11-28",
+"Design",
+""
+],
+[
+"v2.3.15",
+"2026-11-28",
+"Feature",
+"ICONS REFINED app icons via tools/icons/td_icons.py, every line 2 units, axis-aligned lines snapped to whole grid units…"
+],
+[
+"v2.3.16",
+"2026-11-28",
+"Feature",
+"Nearest repeater (2 m / 70 cm, refreshed each ~1 km"
+],
+[
+"v2.3.17",
+"2026-11-28",
+"Feature",
+"(1) GearCommandReceiver logs failed Tasker commands to EventLog (ALERT, each reason at most once per 10 min)"
+],
+[
+"v2.3.18",
+"2026-11-28",
+"Feature",
+"DetectorLink.forget passes over the forgotten address in discovery for 2 minutes (so a second detector nearby is…"
+],
+[
+"v2.3.19",
+"2026-11-28",
+"Feature",
+"and start Learn mode from the app"
+],
+[
+"v2.3.20",
+"2026-11-28",
+"Build",
+"BUILD FIX . The Camp watch Dash button's message (added v2.3.11) used DetectorName inside a ${...} string template…"
+],
+[
+"v2.3.21",
+"2026-11-28",
+"Feature",
+"Carries Trail Dash Detector fw 2.16"
+],
+[
+"v2.3.22",
+"2026-11-28",
+"Fix",
+"open(a, d, auto) does a direct first connect (autoConnect false) after Pair, Connect, app start or a finished pairing"
+],
+[
+"v2.3.23",
+"2026-11-28",
+"Design",
+"STREETS IS THE DEFAULT MAP: MapStore.DEFAULT_STYLE = STREETS (was TOPO since v1.9.54)"
+],
+[
+"v2.3.24",
+"2026-11-28",
+"Design",
+"and DetectorScreenSection removed"
+],
+[
+"v2.3.25",
+"2026-11-28",
+"Fix",
+"CRASH FIX . The unlocked Glovebox quick row (License / Insurance / Registration) is a Row with…"
+],
+[
+"v2.3.26",
+"2026-11-28",
+"Feature",
+"TAGS STAYING CLOSE shared Detector.Linger / lingerStep (LINGER_MIN 30, LINGER_M 150, LINGER_RSSI -70, LINGER_GAP_MIN 10"
+],
+[
+"v2.3.27",
+"2026-11-28",
+"Design",
+"DETECTOR = SHIELD WITH WI-FI everywhere: new td_icons 'DetectorShield'"
+],
+[
+"v2.3.28",
+"2026-11-28",
+"Fix",
+"(1) markKnown / unmarkKnown reset lingering and linger"
+],
+[
+"v2.3.29",
+"2026-11-28",
+"Feature",
+"NO ONGOING NOTIFICATION ('This phone is the gauge | looking for OBD'): GaugeService CH_SERVICE moved to new channel…"
 ]
 ]

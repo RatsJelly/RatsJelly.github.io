@@ -84,8 +84,10 @@ def page():
     miles_html = "".join([
         period("2026-11-14", "2026-11-14", "The first day",
                "First design, first code, an Android Auto trail map, the Glovebox scanner, and version 1.0"),
-        period("2026-11-15", "2026-11-20", "Glovebox and radios",
-               "Documents, safety recalls, and an accident checklist; radio programming, APRS, and Winlink; the phone becomes the gauge"),
+        period("2026-11-15", "2026-11-16", "The Glovebox",
+               "Documents, safety recalls, an accident checklist, roadside help, and groundwork for iPhone"),
+        period("2026-11-17", "2026-11-20", "Radios",
+               "Radio programming, APRS, and Winlink email; the phone becomes the gauge"),
         period("2026-11-21", "2026-11-25", "Trail Dash, version 2",
                "A new name, a live-waterfall radio scanner, satellites, convoy tracking, and the first Detector firmware"),
         period("2026-11-26", last[1], "Detector and release prep",

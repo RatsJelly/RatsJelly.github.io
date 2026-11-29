@@ -1,0 +1,44 @@
+# About page (rockcatlabs.com/versions.html)
+#
+# Edit the text under each heading, then rebuild (python3 tools/build.py).
+# Lines starting with # are notes and never appear on the page.
+#
+# Words in {braces} fill in automatically from the version log:
+#   {versions}       total versions            {days}         days from first to latest
+#   {per_day}        versions per day          {features}     new features
+#   {design}         design refinements        {fixes}        fixes
+#   {first_date}     e.g. November 14          {latest_date}  e.g. November 28
+#   {first_day}      versions on the first day {latest}       latest version, e.g. v2.3.4
+#   {busiest_date}   busiest day               {busiest_count} versions that day
+# Links: [GitHub](https://github.com/RatsJelly/trail-dash)
+
+== Heading
+The story so far
+
+== Tagline
+If you want it, build it.
+
+== Paragraph 1 (stays the same)
+Trail Dash began on November 14 as a one-page design: OBD2 engine gauges, pitch and roll, Victron power, and alerts you can read at a glance. By midnight it had its first code, a trail map in Android Auto, a Glovebox document scanner, and version 1.0: 25 versions on its first day.
+
+== Paragraph 2 (the numbers)
+In {days} days it reached {versions} versions, about {per_day} a day: {features} new features, {design} design refinements, and {fixes} fixes, plus releases and the build work that keeps everything compiling. The busiest day, {busiest_date}, brought {busiest_count} versions, radio programming, and the jump from version 1.5 to 1.8.
+
+== Paragraph 3 (how it grew)
+The app grew in layers. The Glovebox came first, with documents, safety recalls, and an accident checklist. Radios followed: programming for more than 560 models, APRS, Winlink email, a live-waterfall scanner, satellites, and convoy tracking. The phone itself became the gauge, so there is nothing extra to mount. On November 23 the app became Trail Dash, and version 2 followed the same day. The last week added the Trail Dash Detector, Meshtastic messaging, home-screen widgets, and our own document scanner, so nothing leaves the phone.
+
+== Paragraph 4 (from the road)
+Many changes came straight from the road: a screenshot from the trail, a radio that wouldn't answer, a label too small to read. Some ideas were built, tried, and removed because they didn't earn their place.
+
+== Paragraph 5 (open source)
+Trail Dash is built on open-source projects, including CHIRP for radio programming, SquachWatch-CYD for the Detector firmware, OBDb for vehicle data, and MapLibre for maps. Following suit, Trail Dash is open source under the GNU GPL 3, and its source code will be available on [GitHub](https://github.com/RatsJelly/trail-dash).
+
+== Milestones
+# One per line: first date | last date | title | description
+# Dates are YYYY-MM-DD. Use "latest" as the last date to run up to the newest version.
+# The dates and version range shown on the page are filled in from the version log.
+2026-11-14 | 2026-11-14 | The first day | First design, first code, an Android Auto trail map, the Glovebox scanner, and version 1.0
+2026-11-15 | 2026-11-16 | The Glovebox | Documents, safety recalls, an accident checklist, roadside help, and groundwork for iPhone
+2026-11-17 | 2026-11-20 | Radios | Radio programming, APRS, and Winlink email; the phone becomes the gauge
+2026-11-21 | 2026-11-25 | Trail Dash, version 2 | A new name, a live-waterfall radio scanner, satellites, convoy tracking, and the first Detector firmware
+2026-11-26 | latest | Detector and release prep | Trail map layers, Meshtastic messaging, our own document scanner, and getting ready for Google Play

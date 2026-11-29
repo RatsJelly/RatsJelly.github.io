@@ -2,15 +2,30 @@
 
 Data: tools/versions.json, a list of [version, date, type, summary], oldest first.
 The page shows totals and the story; the per-version rows stay in the JSON for the counts.
+The About text (heading, tagline, paragraphs, milestones) lives in tools/about.txt.
 Rewritten in plain language from the internal Version Log (Android app rows only).
 """
-import json, os, html, collections, datetime
+import json, os, re, html, collections, datetime
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 
 def load():
     with open(os.path.join(HERE, "versions.json"), encoding="utf-8") as f:
         return json.load(f)
+
+def about():
+    """Read tools/about.txt into {section key: text}; keys like 'paragraph 1', 'milestones'."""
+    out, key, buf = {}, None, []
+    for line in open(os.path.join(HERE, "about.txt"), encoding="utf-8").read().splitlines():
+        if line.startswith("== "):
+            if key: out[key] = "\n".join(buf).strip()
+            key = re.sub(r"\s*\(.*\)\s*$", "", line[3:]).strip().lower(); buf = []
+        elif key and not line.startswith("#"):
+            buf.append(line)
+    if key: out[key] = "\n".join(buf).strip()
+    for k in list(out):
+        if k != "milestones": out[k] = " ".join(out[k].split())
+    return out
 
 def nice_date(d):
     dt = datetime.date.fromisoformat(d)
@@ -51,53 +66,32 @@ def page():
 
     day = lambda d: d.strftime("%B ") + str(d.day)
     bday = datetime.date.fromisoformat(busiest)
-    story = [
-        "Trail Dash began on %s as a one-page design: OBD2 engine gauges, pitch and roll, Victron power, "
-        "and alerts you can read at a glance. By midnight it had its first code, a trail map in Android Auto, "
-        "a Glovebox document scanner, and version 1.0: %d versions on its first day."
-        % (day(d0), days[first[1]]),
-
-        "In %d days it reached %s versions, about %d a day: %d new features, %d design refinements, and %d fixes, "
-        "plus releases and the build work that keeps everything compiling. The busiest day, %s, brought %d "
-        "versions%s."
-        % (span, "{:,}".format(n), round(n / span), types["Feature"], types["Design"], types["Fix"], day(bday), bcount,
-           ", radio programming, and the jump from version 1.5 to 1.8" if busiest == "2026-11-17" else ""),
-
-        "The app grew in layers. The Glovebox came first, with documents, safety recalls, and an accident "
-        "checklist. Radios followed: programming for more than 560 models, APRS, Winlink email, a live-waterfall "
-        "scanner, satellites, and convoy tracking. The phone itself became the gauge, so there is nothing extra "
-        "to mount. On November 23 the app became Trail Dash, and version 2 followed the same day. The last week "
-        "added the Trail Dash Detector, Meshtastic messaging, home-screen widgets, and our own document scanner, "
-        "so nothing leaves the phone.",
-
-        "Many changes came straight from the road: a screenshot from the trail, a radio that wouldn't answer, "
-        "a label too small to read. Some ideas were built, tried, and removed because they didn't earn their place.",
-
-    ]
+    fill = {"versions": "{:,}".format(n), "days": span, "per_day": round(n / span),
+            "features": types["Feature"], "design": types["Design"], "fixes": types["Fix"],
+            "first_date": day(d0), "latest_date": day(d1), "first_day": days[first[1]],
+            "latest": last[0], "busiest_date": day(bday), "busiest_count": bcount}
+    sec = about()
+    def render(text):
+        out = html.escape(text.format(**fill))
+        return re.sub(r"\[([^\]]+)\]\((https?://[^)\s]+)\)", r'<a href="\2">\1</a>', out)
+    paras = [render(sec[k]) for k in sorted(sec) if k.startswith("paragraph")]
 
     def period(start, end, title, desc):
+        end = last[1] if end == "latest" else end
         vs = [r for r in rows if start <= r[1] <= end]
+        if not vs:
+            return ""
         a, z = vs[0], vs[-1]
         when = nice_date(a[1]) if a[1] == z[1] else "%s to %s" % (nice_date(a[1]), nice_date(z[1]).split(" ")[-1] if a[1][:7] == z[1][:7] else nice_date(z[1]))
         return '<li><time datetime="%s">%s · %s to %s</time><b>%s</b><span>%s</span></li>' % (
             a[1], when, html.escape(a[0]), html.escape(z[0]), html.escape(title), html.escape(desc))
-    miles_html = "".join([
-        period("2026-11-14", "2026-11-14", "The first day",
-               "First design, first code, an Android Auto trail map, the Glovebox scanner, and version 1.0"),
-        period("2026-11-15", "2026-11-16", "The Glovebox",
-               "Documents, safety recalls, an accident checklist, roadside help, and groundwork for iPhone"),
-        period("2026-11-17", "2026-11-20", "Radios",
-               "Radio programming, APRS, and Winlink email; the phone becomes the gauge"),
-        period("2026-11-21", "2026-11-25", "Trail Dash, version 2",
-               "A new name, a live-waterfall radio scanner, satellites, convoy tracking, and the first Detector firmware"),
-        period("2026-11-26", last[1], "Detector and release prep",
-               "Trail map layers, Meshtastic messaging, our own document scanner, and getting ready for Google Play"),
-    ])
+    miles_html = "".join(period(*[x.strip() for x in line.split("|", 3)])
+                         for line in sec["milestones"].splitlines() if line.count("|") >= 3)
 
     body = """
 <section class="band"><div class="wrap">
-<div class="eyebrow">About</div><h1>The story so far</h1>
-<p class="lead">If you want it, build it.</p>
+<div class="eyebrow">About</div><h1>%s</h1>
+<p class="lead">%s</p>
 <div class="vstats">
 <div><b>%s</b><span>versions</span></div>
 <div><b>%d</b><span>days, %s to %s</span></div>
@@ -108,12 +102,11 @@ def page():
 </div></section>
 <section class="band paper"><div class="wrap story-grid"><div class="story">
 %s
-<p>Trail Dash is built on open-source projects, including CHIRP for radio programming, SquachWatch-CYD for the Detector firmware, OBDb for vehicle data, and MapLibre for maps. Following suit, Trail Dash is open source under the GNU GPL 3, and its source code will be available on <a href="https://github.com/RatsJelly/trail-dash">GitHub</a>.</p>
 </div>
 <aside class="miles" aria-label="Milestones"><h2>Milestones</h2><ol>%s</ol></aside>
 </div></section>
-""" % ("{:,}".format(n), span, nice_date(first[1]), nice_date(last[1]), types["Feature"], types["Design"], types["Fix"],
-       "\n".join("<p>%s</p>" % html.escape(p) for p in story), miles_html)
+""" % (html.escape(sec["heading"]), html.escape(sec["tagline"]), "{:,}".format(n), span, nice_date(first[1]), nice_date(last[1]), types["Feature"], types["Design"], types["Fix"],
+       "\n".join("<p>%s</p>" % p for p in paras), miles_html)
 
     js = ""
     return body, CSS, js, n

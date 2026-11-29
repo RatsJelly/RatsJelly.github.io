@@ -8,7 +8,7 @@ Site version is in SITE_VERSION; bump it on every change.
 import math, os, html, json
 import versions_page
 
-SITE_VERSION = "1.10.4"
+SITE_VERSION = "1.10.5"
 # Set True once rockcatlabs.com is bought and verified in GitHub: writes the CNAME file for the custom domain.
 USE_DOMAIN = True
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -373,7 +373,7 @@ home = ("""
 """) % (PHONE, app_icon('appicon', 'h'), ICONS['detector'],
        feats([('lock', 'Privacy first', 'No account, no ads, no analytics, and no tracking. User data stays on the phone and is never sold or shared.'),
               ('code', 'Open and checkable', 'The list of tested radios is public on GitHub, so anyone can see what has been confirmed.'),
-              ('check', 'Verified before release', 'Radios and features stay marked Beta until owners confirm them.')]),
+              ('check', 'Verified before release', 'Radios and features stay marked Beta until users confirm them.')]),
        copyrow(), GITHUB)
 
 trail = ("""

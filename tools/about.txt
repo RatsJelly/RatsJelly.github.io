@@ -19,7 +19,7 @@ The story so far
 If you want it, build it.
 
 == Paragraph 1 (stays the same: how it began)
-Trail Dash began as a one-page design covering OBD2 engine gauges, pitch and roll, and at-a-glance alerts. By the end of its first day, {first_day} versions had delivered the first code, a trail map for Android Auto, a Glovebox document scanner, and the first full release.
+Rockcat Labs began as a hands-on Arduino project for learning and grew into the full Trail Dash app. Trail Dash started as a one-page design for an Arduino-based monitor covering OBD2 engine gauges, pitch and roll, and at-a-glance alerts. The project quickly snowballed: by the end of the first day, it had gone through {first_day} versions, and the vision for the app took shape as development continued.
 
 == Paragraph 2 (the numbers: always filled from the version log, matches the tiles above)
 # Keep this paragraph to the numbers only. Every {placeholder} updates automatically each night.
@@ -35,8 +35,8 @@ Trail Dash builds on established open-source projects, including CHIRP for radio
 # One per line: first date | last date | title | description
 # Dates are YYYY-MM-DD. Use "latest" as the last date to run up to the newest version.
 # The dates only decide the order; the page shows just the title and description (no dates, days or version numbers).
-2026-11-14 | 2026-11-14 | Foundations | Initial design, first code, an Android Auto trail map, the Glovebox scanner, and the first full release
-2026-11-15 | 2026-11-16 | The Glovebox | Documents, safety recalls, an accident checklist, roadside help, and groundwork for iPhone
-2026-11-17 | 2026-11-20 | Radios | Radio programming, APRS, and Winlink email; the phone becomes the gauge
-2026-11-21 | 2026-11-25 | The Detector | The first Trail Dash Detector firmware, along with the Trail Dash name, a live-waterfall radio scanner, satellites, and convoy tracking
+2026-11-14 | 2026-11-14 | Foundations | Initial design, first code, an ESP32-based OBD2 scanner, and the first release
+2026-11-15 | 2026-11-16 | Glovebox | Documents, safety recalls, an accident checklist, roadside help, and groundwork for iPhone
+2026-11-17 | 2026-11-20 | Radios | Radio programming, APRS, Winlink email, a live-waterfall radio scanner, satellite tracking, and convoy tracking; the phone becomes the gauge
+2026-11-21 | 2026-11-25 | Detector | The first Trail Dash Detector firmware and the app's new name, Trail Dash
 2026-11-26 | latest | Release preparation | Trail map layers, Meshtastic messaging, an in-house document scanner, and preparation for Google Play

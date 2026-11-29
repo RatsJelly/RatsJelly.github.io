@@ -72,8 +72,8 @@ def page():
         "Many changes came straight from the road: a screenshot from the trail, a radio that wouldn't answer, "
         "a label too small to read. Some ideas were built, tried, and removed because they didn't earn their place.",
 
-        "Trail Dash is open source under the GNU GPL-3.0, which gives everyone the right to read, change, and "
-        "share its code. Every version is logged, built, and run through automated checks and an independent "
+        "We build Trail Dash as open source under the GNU GPL-3.0, which gives everyone the right to read, "
+        "change, and share its code, and the full source code will be published on GitHub. Every version is logged, built, and run through automated checks and an independent "
         "code review before the next one begins. Trail Dash builds on open source, too: its radio programming is a full port of CHIRP, and the Detector "
         "firmware is based on SquachWatch-CYD.",
 
@@ -109,7 +109,7 @@ def page():
 <aside class="miles" aria-label="Milestones"><h2>Milestones</h2><ol>%s</ol></aside>
 </div></section>
 """ % ("{:,}".format(n), span, nice_date(first[1]), nice_date(last[1]), types["Feature"], types["Design"], types["Fix"],
-       "\n".join("<p>%s</p>" % html.escape(p) for p in story), miles_html)
+       "\n".join("<p>%s</p>" % html.escape(p).replace("published on GitHub", 'published on <a href="https://github.com/RatsJelly/trail-dash">GitHub</a>') for p in story), miles_html)
 
     js = ""
     return body, CSS, js, n

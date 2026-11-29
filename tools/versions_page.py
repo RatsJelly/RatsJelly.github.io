@@ -93,8 +93,8 @@ def page():
 <div class="eyebrow">About</div><h1>%s</h1>
 <p class="lead">%s</p>
 <div class="vstats">
-<div><b>%s</b><span>versions</span></div>
 <div><b>%d</b><span>days</span></div>
+<div><b>%s</b><span>versions</span></div>
 <div><b>%d</b><span>new features</span></div>
 <div><b>%d</b><span>design refinements</span></div>
 <div><b>%d</b><span>fixes</span></div>
@@ -105,7 +105,7 @@ def page():
 </div>
 <aside class="miles" aria-label="Milestones"><h2>Milestones</h2><ol>%s</ol></aside>
 </div></section>
-""" % (html.escape(sec["heading"]), html.escape(sec["tagline"]), "{:,}".format(n), span, types["Feature"], types["Design"], types["Fix"],
+""" % (html.escape(sec["heading"]), html.escape(sec["tagline"]), span, "{:,}".format(n), types["Feature"], types["Design"], types["Fix"],
        "\n".join("<p>%s</p>" % p for p in paras), miles_html)
 
     js = ""

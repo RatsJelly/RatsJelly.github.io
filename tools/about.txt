@@ -23,7 +23,7 @@ Rockcat Labs began as a hands-on Arduino project for learning and grew into the 
 
 == Paragraph 2 (the numbers: always filled from the version log, matches the tiles above)
 # Keep this paragraph to the numbers only. Every {placeholder} updates automatically each night.
-Trail Dash has reached {versions} versions in {days} days, an average of {per_day} per day. These include {features} new features, {design} design refinements, and {fixes} fixes, with the remainder covering releases and build maintenance. The busiest single period produced {busiest_count} incremental versions in 24 hours.
+Trail Dash has reached {versions} versions. These include {features} new features, {design} design refinements, and {fixes} fixes, with the remainder covering releases and build maintenance. The busiest single stretch produced {busiest_count} incremental versions.
 
 == Paragraph 3 (how it grew)
 The Glovebox came first, with document storage, safety recall checks, and an accident checklist. Radio support followed: programming for more than 560 models, APRS, Winlink email, a live-waterfall scanner, satellite tracking, and convoy tracking. Along the way, the phone itself became the gauge, removing the need for additional hardware. Midway through, the app was renamed Trail Dash. The most recent updates added radio controls on the dash, camp watch alerts, smarter tracker alerts, and direct Bluetooth connections to standard Meshtastic radios.

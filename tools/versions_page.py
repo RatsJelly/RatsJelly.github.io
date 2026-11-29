@@ -108,9 +108,9 @@ def page():
 %s
 <h3 class="oss-h">Open source</h3>
 <ul class="oss">
-<li>Trail Dash is built as open source under the GNU GPL 3. The full source code will be published on <a href="https://github.com/RatsJelly/trail-dash">GitHub</a>.</li>
+<li>Trail Dash is built on open-source projects, including CHIRP for radio programming, SquachWatch-CYD for the Detector firmware, OBDb for vehicle data, and MapLibre for maps.</li>
+<li>Following suit, Trail Dash is open source under the GNU GPL 3, and its source code will be available on <a href="https://github.com/RatsJelly/trail-dash">GitHub</a>.</li>
 <li>Every version is logged, built, and checked, then gets an independent code review before the next one begins.</li>
-<li>It builds on open source, too: radio programming is a full port of CHIRP, and the Detector firmware is based on SquachWatch-CYD.</li>
 </ul>
 </div>
 <aside class="miles" aria-label="Milestones"><h2>Milestones</h2><ol>%s</ol></aside>

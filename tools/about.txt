@@ -23,7 +23,7 @@ Trail Dash began as a one-page design covering OBD2 engine gauges, pitch and rol
 
 == Paragraph 2 (the numbers: always filled from the version log, matches the tiles above)
 # Keep this paragraph to the numbers only. Every {placeholder} updates automatically each night.
-As the figures above show, Trail Dash has reached {versions} versions in {days} days, an average of {per_day} per day. These include {features} new features, {design} design refinements, and {fixes} fixes, with the remainder covering releases and build maintenance. The busiest single day produced {busiest_count} versions.
+Trail Dash has reached {versions} versions in {days} days, an average of {per_day} per day. These include {features} new features, {design} design refinements, and {fixes} fixes, with the remainder covering releases and build maintenance. The busiest single day produced {busiest_count} versions.
 
 == Paragraph 3 (how it grew)
 Development progressed in stages. The Glovebox came first, with document storage, safety recall checks, and an accident checklist. Radio support followed: programming for more than 560 models, APRS, Winlink email, a live-waterfall scanner, satellite tracking, and convoy tracking. Along the way, the phone itself became the gauge, removing the need for additional hardware. Midway through, the app was renamed Trail Dash, and version 2 followed the same day. The final week added the Trail Dash Detector, Meshtastic messaging, home-screen widgets, and an in-house document scanner that keeps every scan on the device.

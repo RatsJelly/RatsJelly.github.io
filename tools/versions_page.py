@@ -48,7 +48,7 @@ CSS = """
 .miles b{display:block;font-size:16px;font-weight:600;color:var(--ink)}
 .miles span{font-size:14px;color:var(--muted)}
 @media(max-width:860px){.story-grid{grid-template-columns:minmax(0,1fr)}.miles{position:static}}
-@media(max-width:600px){.vstats{grid-template-columns:1fr 1fr}.vstats div:first-child{grid-column:1/-1}.story p{font-size:17px}}
+@media(max-width:600px){.vstats{grid-template-columns:1fr 1fr}.story p{font-size:17px}}
 """
 
 def page():
@@ -84,7 +84,7 @@ def page():
         da = (datetime.date.fromisoformat(vs[0][1]) - d0).days + 1
         dz = (datetime.date.fromisoformat(vs[-1][1]) - d0).days + 1
         when = "Day %d" % da if da == dz else "Days %d to %d" % (da, dz)
-        return '<li><span class="when">%s</span><b>%s</b><span>%s</span></li>' % (when, html.escape(title), html.escape(desc))
+        return '<li><b>%s</b><span>%s</span></li>' % (html.escape(title), html.escape(desc))
     miles_html = "".join(period(*[x.strip() for x in line.split("|", 3)])
                          for line in sec["milestones"].splitlines() if line.count("|") >= 3)
 
@@ -93,7 +93,6 @@ def page():
 <div class="eyebrow">About</div><h1>%s</h1>
 <p class="lead">%s</p>
 <div class="vstats">
-<div><b>%d</b><span>days</span></div>
 <div><b>%s</b><span>versions</span></div>
 <div><b>%d</b><span>new features</span></div>
 <div><b>%d</b><span>design refinements</span></div>
@@ -105,7 +104,7 @@ def page():
 </div>
 <aside class="miles" aria-label="Milestones"><h2>Milestones</h2><ol>%s</ol></aside>
 </div></section>
-""" % (html.escape(sec["heading"]), html.escape(sec["tagline"]), span, "{:,}".format(n), types["Feature"], types["Design"], types["Fix"],
+""" % (html.escape(sec["heading"]), html.escape(sec["tagline"]), "{:,}".format(n), types["Feature"], types["Design"], types["Fix"],
        "\n".join("<p>%s</p>" % p for p in paras), miles_html)
 
     js = ""

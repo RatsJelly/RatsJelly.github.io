@@ -34,9 +34,8 @@ Trail Dash builds on established open-source projects, including CHIRP for radio
 == Milestones
 # One per line: first date | last date | title | description
 # Dates are YYYY-MM-DD. Use "latest" as the last date to run up to the newest version.
-# The page shows each period as "Day 1", "Days 2 to 3" and so on, counted from the first day in the version log.
-# No dates or version numbers appear on the page.
-2026-11-14 | 2026-11-14 | The first day | Initial design, first code, an Android Auto trail map, the Glovebox scanner, and the first full release
+# The dates only decide the order; the page shows just the title and description (no dates, days or version numbers).
+2026-11-14 | 2026-11-14 | Foundations | Initial design, first code, an Android Auto trail map, the Glovebox scanner, and the first full release
 2026-11-15 | 2026-11-16 | The Glovebox | Documents, safety recalls, an accident checklist, roadside help, and groundwork for iPhone
 2026-11-17 | 2026-11-20 | Radios | Radio programming, APRS, and Winlink email; the phone becomes the gauge
 2026-11-21 | 2026-11-25 | A new name | Renamed Trail Dash, a major new release, a live-waterfall radio scanner, satellites, convoy tracking, and the first Detector firmware

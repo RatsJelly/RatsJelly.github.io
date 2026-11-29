@@ -74,8 +74,7 @@ def page():
 
         "Trail Dash is open source under the GNU GPL-3.0, which gives everyone the right to read, change, and "
         "share its code. Every version is logged, built, and run through automated checks and an independent "
-        "code review before the next one begins; more than 500 review notes have been answered so far. Trail "
-        "Dash builds on open source, too: its radio programming is a full port of CHIRP, and the Detector "
+        "code review before the next one begins. Trail Dash builds on open source, too: its radio programming is a full port of CHIRP, and the Detector "
         "firmware is based on SquachWatch-CYD.",
 
     ]

@@ -8,7 +8,7 @@ Site version is in SITE_VERSION; bump it on every change.
 import math, os, html, json
 import versions_page
 
-SITE_VERSION = "1.10.5"
+SITE_VERSION = "1.10.6"
 # Set True once rockcatlabs.com is bought and verified in GitHub: writes the CNAME file for the custom domain.
 USE_DOMAIN = True
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -625,6 +625,11 @@ def build():
         "404.html": shell("404.html", "Not found · Rockcat Labs", "Page not found.", NOT_FOUND, base='<base href="/">'),
         "favicon.svg": FAVICON,
         ".nojekyll": "",
+        "sitemap.xml": '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+            + "".join("  <url><loc>https://rockcatlabs.com/%s</loc></url>\n" % ("" if n == "index.html" else n)
+                      for n in ["index.html"] + [p for p, _ in PAGES])
+            + "</urlset>\n",
+        "robots.txt": "User-agent: *\nAllow: /\n\nSitemap: https://rockcatlabs.com/sitemap.xml\n",
     }
     if USE_DOMAIN:
         out["CNAME"] = "rockcatlabs.com\n"

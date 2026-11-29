@@ -8,7 +8,7 @@ Site version is in SITE_VERSION; bump it on every change.
 import math, os, html, json
 import versions_page
 
-SITE_VERSION = "1.8.2"
+SITE_VERSION = "1.8.3"
 # Set True once rockcatlabs.com is bought and verified in GitHub: writes the CNAME file for the custom domain.
 USE_DOMAIN = True
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -598,7 +598,7 @@ def build():
         "radios.html": shell("radios.html", "Radios · Trail Dash", "Ham and GMRS radios confirmed to work with Trail Dash, and how to report yours.", radios, radios_js),
         "support.html": shell("support.html", "Support · Rockcat Labs", "Help and contact for Trail Dash and the Trail Dash Detector.", support, support_js),
         "privacy.html": shell("privacy.html", "Privacy Policy · Trail Dash", "The Trail Dash privacy policy.", policy()),
-        "versions.html": shell("versions.html", "Version history · Trail Dash", "Every Trail Dash version, from the first design to today.", vbody, vjs),
+        "versions.html": shell("versions.html", "About · Rockcat Labs", "The story so far: how Trail Dash was built, version by version.", vbody, vjs),
         "404.html": shell("404.html", "Not found · Rockcat Labs", "Page not found.", NOT_FOUND, base='<base href="/">'),
         "favicon.svg": FAVICON,
         ".nojekyll": "",

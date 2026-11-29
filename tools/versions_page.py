@@ -37,43 +37,38 @@ def page():
     housekeeping = types["Build"] - build_fixes
     small = types["Wording"] + types["Improvement"] + types["Removal"]
 
+    day = lambda d: d.strftime("%B ") + str(d.day)
+    bday = datetime.date.fromisoformat(busiest)
     story = [
-        "Trail Dash started on %s as a one-page design: engine gauges from an OBD2 adapter, pitch and roll, "
-        "Victron power readings, and alerts you could read at a glance. By the end of that first day it had its "
-        "first code, a trail map in Android Auto, a document scanner for the Glovebox, and version 1.0. Twenty-five "
-        "versions shipped before midnight, and the pace never really let up." % (d0.strftime("%B ") + str(d0.day)),
+        "Trail Dash began on %s as a one-page design: OBD2 engine gauges, pitch and roll, Victron power, "
+        "and alerts you can read at a glance. By midnight it had its first code, a trail map in Android Auto, "
+        "a Glovebox document scanner, and version 1.0: %d versions on its first day."
+        % (day(d0), days[first[1]]),
 
-        "In the %d days from %s to %s, Trail Dash for Android went through %s versions, about %d a day. "
-        "Of those, %d added something new, %d refined how the app looks and feels, and %d fixed a problem. "
-        "The rest were releases, wording, and the unglamorous work of keeping every build compiling. The busiest "
-        "day was %s, with %d versions: radio programming arrived, and the app went from version 1.5 "
-        "to 1.8 in a single day."
-        % (span, d0.strftime("%B ") + str(d0.day), d1.strftime("%B ") + str(d1.day), "{:,}".format(n), round(n / span),
-           types["Feature"], types["Design"], types["Fix"],
-           datetime.date.fromisoformat(busiest).strftime("%B ") + str(datetime.date.fromisoformat(busiest).day), bcount),
+        "In %d days it reached %s versions, about %d a day: %d new features, %d design refinements, and %d fixes, "
+        "plus releases and the build work that keeps everything compiling. The busiest day, %s, brought %d "
+        "versions, radio programming, and the jump from version 1.5 to 1.8."
+        % (span, "{:,}".format(n), round(n / span), types["Feature"], types["Design"], types["Fix"], day(bday), bcount),
 
         "The app grew in layers. The Glovebox came first, with documents, safety recalls, and an accident "
-        "checklist. Then came radios: programming for more than 560 models over USB and Bluetooth, followed by "
-        "APRS, Winlink email, a scanner with a live waterfall, satellites, and convoy tracking. Along the way "
-        "the phone itself became the gauge, so there's no extra screen to mount. On November 23 the app took "
-        "the name Trail Dash, and version 2 followed the same day. The last week brought the Trail Dash "
-        "Detector, Meshtastic messaging, home-screen widgets, and our own document scanner, so nothing leaves "
-        "the phone.",
+        "checklist. Radios followed: programming for more than 560 models, APRS, Winlink email, a live-waterfall "
+        "scanner, satellites, and convoy tracking. The phone itself became the gauge, so there is nothing extra "
+        "to mount. On November 23 the app became Trail Dash, and version 2 followed the same day. The last week "
+        "added the Trail Dash Detector, Meshtastic messaging, home-screen widgets, and our own document scanner, "
+        "so nothing leaves the phone.",
 
-        "Every one of those versions is logged, built, and checked before the next one starts. Each build "
-        "goes through an independent code review, and more than 500 review notes have been answered so far. "
-        "Many changes came straight from the road: a screenshot taken on a trail, a radio that wouldn't "
-        "answer, a label too small to read at a glance. Some ideas were built, tried, and taken out again "
-        "because they didn't earn their place. That's part of the work too.",
+        "Every version is logged, built, and checked before the next one begins, and each build gets an "
+        "independent code review; more than 500 review notes have been answered so far. Many changes came "
+        "straight from the road: a screenshot from the trail, a radio that wouldn't answer, a label too small "
+        "to read. Some ideas were built, tried, and removed because they didn't earn their place.",
 
-        "Trail Dash is now at %s and getting ready for Google Play, and the count keeps growing as testing "
-        "continues." % last[0],
+        "Trail Dash is now at %s and getting ready for Google Play." % last[0],
     ]
 
     body = """
 <section class="band"><div class="wrap">
-<div class="eyebrow">Trail Dash for Android</div><h1>Version history</h1>
-<p class="lead">How Trail Dash for Android got here, from the first design to today.</p>
+<div class="eyebrow">About</div><h1>The story so far</h1>
+<p class="lead">If you want it, build it.</p>
 <div class="vstats">
 <div><b>%s</b><span>versions</span></div>
 <div><b>%d</b><span>days, %s to %s</span></div>
@@ -83,7 +78,6 @@ def page():
 </div>
 </div></section>
 <section class="band paper"><div class="wrap"><div class="story">
-<h2>The story so far</h2>
 %s
 </div></div></section>
 """ % ("{:,}".format(n), span, nice_date(first[1]), nice_date(last[1]), types["Feature"], types["Design"], types["Fix"],

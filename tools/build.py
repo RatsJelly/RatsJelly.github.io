@@ -8,7 +8,7 @@ Site version is in SITE_VERSION; bump it on every change.
 import math, os, html, json
 import versions_page
 
-SITE_VERSION = "1.9.18"
+SITE_VERSION = "1.9.19"
 # Set True once rockcatlabs.com is bought and verified in GitHub: writes the CNAME file for the custom domain.
 USE_DOMAIN = True
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -567,7 +567,7 @@ def policy():
 <li>Everything you enter stays on your phone. Uninstalling Trail Dash deletes it.</li>
 <li>The app goes online only for maps and public data. When a service needs your location, it gets it rounded to about 1 km.</li>
 <li>Radio and mesh features send what you choose to send, and only after you set them up.</li>
-<li>We only receive email you choose to send us.</li></ul>
+<li>The app sends us nothing; we only hear from you when you choose to email us.</li></ul>
 <h2 id="phone">What stays on your phone</h2>
 <p>Vehicles, VINs, trips, tracks, Glovebox documents, emergency contacts, radio settings, and alerts. Glovebox documents and saved logins are encrypted, and sensitive items are excluded from Android cloud backup.</p>
 <h2 id="online">What goes online</h2>

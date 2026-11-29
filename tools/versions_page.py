@@ -22,7 +22,6 @@ CSS = """
 .vstats b{display:block;font-size:clamp(24px,3vw,30px);font-weight:650;letter-spacing:-.01em;color:var(--ink)}
 .vstats span{font-size:14px;color:var(--muted)}
 .story p{font-size:18px;line-height:1.7;color:#3A332D;margin:0 0 20px;max-width:62ch}
-.story p.now{font-weight:600;color:var(--ink);border-left:3px solid var(--accent);padding-left:16px}
 .story-grid{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:clamp(32px,5vw,72px);align-items:start}
 .miles{background:#fff;border:1px solid var(--line);border-radius:16px;padding:24px 26px;position:sticky;top:96px}
 .miles h2{font-size:20px;margin:0 0 16px}
@@ -75,7 +74,6 @@ def page():
         "straight from the road: a screenshot from the trail, a radio that wouldn't answer, a label too small "
         "to read. Some ideas were built, tried, and removed because they didn't earn their place.",
 
-        "Trail Dash is now at %s and getting ready for Google Play." % last[0],
     ]
 
     by = {r[0]: r[1] for r in rows}
@@ -108,7 +106,7 @@ def page():
 <aside class="miles" aria-label="Milestones"><h2>Milestones</h2><ol>%s</ol></aside>
 </div></section>
 """ % ("{:,}".format(n), span, nice_date(first[1]), nice_date(last[1]), types["Feature"], types["Design"], types["Fix"],
-       "\n".join(('<p class="now">%s</p>' if i == len(story) - 1 else "<p>%s</p>") % html.escape(p) for i, p in enumerate(story)), miles_html)
+       "\n".join("<p>%s</p>" % html.escape(p) for p in story), miles_html)
 
     js = ""
     return body, CSS, js, n

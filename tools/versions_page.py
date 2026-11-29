@@ -107,7 +107,7 @@ def page():
 </div></section>
 <section class="band paper"><div class="wrap story-grid"><div class="story">
 %s
-<p>Trail Dash is built on open-source projects, including CHIRP for radio programming, SquachWatch-CYD for the Detector firmware, OBDb for vehicle data, and MapLibre for maps. Following suit, Trail Dash is open source under the GNU GPL 3, and its source code will be available on <a href="https://github.com/RatsJelly/trail-dash">GitHub</a>. Every version is logged, built, and checked, then gets an independent code review before the next one begins.</p>
+<p>Trail Dash is built on open-source projects, including CHIRP for radio programming, SquachWatch-CYD for the Detector firmware, OBDb for vehicle data, and MapLibre for maps. Following suit, Trail Dash is open source under the GNU GPL 3, and its source code will be available on <a href="https://github.com/RatsJelly/trail-dash">GitHub</a>.</p>
 </div>
 <aside class="miles" aria-label="Milestones"><h2>Milestones</h2><ol>%s</ol></aside>
 </div></section>

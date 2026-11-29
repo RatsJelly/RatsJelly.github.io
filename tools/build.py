@@ -8,7 +8,7 @@ Site version is in SITE_VERSION; bump it on every change.
 import math, os, html, json
 import versions_page
 
-SITE_VERSION = "1.9.6"
+SITE_VERSION = "1.9.7"
 # Set True once rockcatlabs.com is bought and verified in GitHub: writes the CNAME file for the custom domain.
 USE_DOMAIN = True
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -423,7 +423,7 @@ detector = ("""
               ('map', 'Drones and hidden cameras', 'Drones overhead and wireless cameras nearby.'),
               ('lock', 'Card skimmers', 'Bluetooth (BLE) skimmers hidden in pumps and card readers.'),
               ('gauge', 'Police and surveillance gear', 'Known wireless signatures of patrol equipment and surveillance devices.'),
-              ('people', 'Visitors near camp', 'Phones that come near your camp and aren\'t part of your group, so you know when someone approaches.')]),
+              ('people', 'Camp watch', 'Alerts you when a phone that isn\'t part of your group comes near camp.')]),
        feats([('mesh', 'Meshtastic mesh', 'Connect a Meshtastic board to send alerts to your private group channel, no cell signal needed.'),
               ('sos', 'SOS button', 'Press SOS and the group gets an emergency message with your position.'),
               ('chip', 'Messages both ways', 'Send and read mesh messages in Trail Dash, with a built-in connection check.')]),

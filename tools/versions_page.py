@@ -22,7 +22,6 @@ CSS = """
 .vstats b{display:block;font-size:clamp(24px,3vw,30px);font-weight:650;letter-spacing:-.01em;color:var(--ink)}
 .vstats span{font-size:14px;color:var(--muted)}
 .story p{font-size:18px;line-height:1.7;color:#3A332D;margin:0 0 20px;max-width:62ch}
-.oss-h{font-size:20px;margin:32px 0 12px}.oss{margin:0;padding:0 0 0 20px;max-width:62ch}.oss li{font-size:17px;line-height:1.6;color:#3A332D;margin-bottom:10px;padding-left:4px}.oss li::marker{color:var(--accent)}
 .story-grid{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:clamp(32px,5vw,72px);align-items:start}
 .miles{background:#fff;border:1px solid var(--line);border-radius:16px;padding:24px 26px;position:sticky;top:96px}
 .miles h2{font-size:20px;margin:0 0 16px}
@@ -108,12 +107,7 @@ def page():
 </div></section>
 <section class="band paper"><div class="wrap story-grid"><div class="story">
 %s
-<h3 class="oss-h">Open source</h3>
-<ul class="oss">
-<li>Trail Dash is built on open-source projects, including CHIRP for radio programming, SquachWatch-CYD for the Detector firmware, OBDb for vehicle data, and MapLibre for maps.</li>
-<li>Following suit, Trail Dash is open source under the GNU GPL 3, and its source code will be available on <a href="https://github.com/RatsJelly/trail-dash">GitHub</a>.</li>
-<li>Every version is logged, built, and checked, then gets an independent code review before the next one begins.</li>
-</ul>
+<p>Trail Dash is built on open-source projects, including CHIRP for radio programming, SquachWatch-CYD for the Detector firmware, OBDb for vehicle data, and MapLibre for maps. Following suit, Trail Dash is open source under the GNU GPL 3, and its source code will be available on <a href="https://github.com/RatsJelly/trail-dash">GitHub</a>. Every version is logged, built, and checked, then gets an independent code review before the next one begins.</p>
 </div>
 <aside class="miles" aria-label="Milestones"><h2>Milestones</h2><ol>%s</ol></aside>
 </div></section>

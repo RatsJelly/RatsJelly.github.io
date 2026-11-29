@@ -8,7 +8,7 @@ Site version is in SITE_VERSION; bump it on every change.
 import math, os, html, json
 import versions_page
 
-SITE_VERSION = "1.10.7"
+SITE_VERSION = "1.10.8"
 # Set True once rockcatlabs.com is bought and verified in GitHub: writes the CNAME file for the custom domain.
 USE_DOMAIN = True
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -386,8 +386,9 @@ trail = ("""
 </div></section>
 <section class="band paper"><div class="wrap"><h2>Everything on one dash</h2>%s</div></section>
 <section class="band"><div class="wrap split">
-<div><h2>Many vehicles, no fuss</h2><p>Trail Dash opens automatically when a vehicle's Bluetooth or OBD2 adapter connects, and switches to that vehicle's gauges and records.</p>
-<p>No extra hardware to mount: plug in a Bluetooth OBD2 adapter and go.</p></div>
+<div><h2>Many vehicles, no fuss</h2><p>Set up each of your vehicles once. From then on, Trail Dash recognizes which one you're in when its Bluetooth or OBD2 adapter connects, and switches to that vehicle's gauges, trips and records.</p>
+<p>No screens to mount and no wiring: just your phone and a small Bluetooth OBD2 adapter. Trail Dash is compatible with the most common adapters sold by online retailers, including ELM327-based adapters.</p>
+<p class="small muted">Standard Bluetooth OBD2 adapters work with most cars and light trucks from these model years: United States 1996 and newer, Canada 1998 and newer, and Europe 2001 and newer (gasoline) or 2004 and newer (diesel).</p></div>
 <div><h2>What's still Beta</h2><table class="stack"><thead><tr><th>Feature</th><th>Status</th></tr></thead><tbody>
 <tr><td>Android Auto</td><td>Ready</td></tr>
 <tr><td>Control of other radios</td><td>Beta until owners confirm</td></tr>

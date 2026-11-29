@@ -21,8 +21,9 @@ If you want it, build it.
 == Paragraph 1 (stays the same)
 Trail Dash began on November 14 as a one-page design: OBD2 engine gauges, pitch and roll, Victron power, and alerts you can read at a glance. By midnight it had its first code, a trail map in Android Auto, a Glovebox document scanner, and version 1.0: 25 versions on its first day.
 
-== Paragraph 2 (the numbers)
-In {days} days it reached {versions} versions, about {per_day} a day: {features} new features, {design} design refinements, and {fixes} fixes, plus releases and the build work that keeps everything compiling. The busiest day, {busiest_date}, brought {busiest_count} versions, radio programming, and the jump from version 1.5 to 1.8.
+== Paragraph 2 (the numbers: always filled from the version log, matches the tiles above)
+# Keep this paragraph to the numbers only. Every {placeholder} updates automatically each night.
+The numbers above add up to {versions} versions in {days} days, about {per_day} a day. Of those, {features} added new features, {design} refined the design, and {fixes} fixed problems; the rest were releases and build work. The busiest day so far was {busiest_date}, with {busiest_count} versions.
 
 == Paragraph 3 (how it grew)
 The app grew in layers. The Glovebox came first, with documents, safety recalls, and an accident checklist. Radios followed: programming for more than 560 models, APRS, Winlink email, a live-waterfall scanner, satellites, and convoy tracking. The phone itself became the gauge, so there is nothing extra to mount. On November 23 the app became Trail Dash, and version 2 followed the same day. The last week added the Trail Dash Detector, Meshtastic messaging, home-screen widgets, and our own document scanner, so nothing leaves the phone.

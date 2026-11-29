@@ -8,7 +8,7 @@ Site version is in SITE_VERSION; bump it on every change.
 import math, os, html, json
 import versions_page
 
-SITE_VERSION = "1.10.15"
+SITE_VERSION = "1.11.0"
 # Set True once rockcatlabs.com is bought and verified in GitHub: writes the CNAME file for the custom domain.
 USE_DOMAIN = True
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -300,6 +300,19 @@ table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-bl
 @media(prefers-reduced-motion:no-preference){.rise{animation:rise .4s ease-out both}@keyframes rise{from{transform:translateY(14px);opacity:0}}}
 """
 
+NOTICE = '<div class="notice" role="note"><div class="wrap"><b>Coming soon.</b> Trail Dash and the Trail Dash Detector are not yet available.</div></div>'
+
+# OFFLINE: the owner took the site offline (Nov 29 2026). Every page shows a
+# "coming soon" placeholder except privacy.html, which Google Play needs.
+# Set to False and rebuild to bring the full site back.
+OFFLINE = True
+OFFLINE_BODY = """<section class="band"><div class="wrap" style="text-align:center;padding:88px 0 96px">
+<h1>Rockcat Labs</h1>
+<p class="lead" style="margin:14px auto 0;max-width:560px">Trail Dash and the Trail Dash Detector are coming soon. The full website will return closer to launch.</p>
+<p style="margin:22px auto 0">Questions? <a href="mailto:%s">%s</a></p>
+<div class="btns" style="justify-content:center;margin-top:24px"><a class="btn" href="privacy.html">Privacy policy</a></div>
+</div></section>"""
+
 PAGES = [("trail-dash.html", "Trail Dash"), ("detector.html", "Detector"), ("radios.html", "Radios"), ("support.html", "Support"), ("privacy.html", "Privacy"), ("versions.html", "About")]
 
 SITE = "https://rockcatlabs.com/"
@@ -313,7 +326,8 @@ def meta(fname, title, desc):
             '<meta name="twitter:card" content="summary_large_image">') % (t, d, url, SITE)
 
 def shell(fname, title, desc, body, extra_js="", base=""):
-    nav = "".join('<a href="%s"%s>%s</a>' % (f, ' aria-current="page"' if f == fname else '', t) for f, t in PAGES)
+    pages = [("privacy.html", "Privacy")] if OFFLINE else PAGES
+    nav = "".join('<a href="%s"%s>%s</a>' % (f, ' aria-current="page"' if f == fname else '', t) for f, t in pages)
     return """<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">%s<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>%s</title><meta name="description" content="%s"><meta name="theme-color" content="#141110"><meta name="color-scheme" content="light">
@@ -324,7 +338,7 @@ def shell(fname, title, desc, body, extra_js="", base=""):
 <script>document.addEventListener('DOMContentLoaded',()=>{for(const c of document.querySelectorAll('.stack td')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}})</script>
 </head><body>
 <header class="top"><div class="wrap"><a class="brand" href="index.html">%s Rockcat Labs</a><nav aria-label="Main">%s</nav></div></header>
-<div class="notice" role="note"><div class="wrap"><b>Coming soon.</b> Trail Dash and the Trail Dash Detector are not yet available.</div></div>
+%s
 <main>%s</main>
 <footer class="band"><div class="wrap"><a class="brand" href="index.html">%s Rockcat Labs</a>
 <a href="mailto:%s">%s</a><a href="%s">GitHub</a><a href="privacy.html">Privacy</a><span>© 2026 Rockcat Labs</span></div></footer>
@@ -335,7 +349,7 @@ for(const a of document.querySelectorAll('a[href^="mailto:"]')){a.addEventListen
 %s
 }</script>
 </body></html>
-""" % (base, html.escape(title), html.escape(desc), meta(fname, title, desc), CSS, MARK, nav, body, MARK, EMAIL, EMAIL, GITHUB, extra_js)
+""" % (base, html.escape(title), html.escape(desc), meta(fname, title, desc), CSS, MARK, nav, "" if (OFFLINE and fname != "privacy.html") else NOTICE, body, MARK, EMAIL, EMAIL, GITHUB, extra_js)
 
 def copyrow(cls=""):
     return '<div class="copyrow %s">%s<a href="mailto:%s">%s</a></div>' % (cls, ICONS['mail'], EMAIL, EMAIL)
@@ -633,6 +647,15 @@ def build():
             + "</urlset>\n",
         "robots.txt": "User-agent: *\nAllow: /\n\nSitemap: https://rockcatlabs.com/sitemap.xml\n",
     }
+    if OFFLINE:
+        ph = OFFLINE_BODY % (EMAIL, EMAIL)
+        for n in ["index.html", "trail-dash.html", "detector.html", "radios.html", "support.html", "versions.html"]:
+            page = shell(n, "Rockcat Labs", "Trail Dash and the Trail Dash Detector are coming soon.", ph)
+            if n != "index.html":
+                page = page.replace('<meta charset="utf-8">', '<meta charset="utf-8"><meta name="robots" content="noindex">', 1)
+            out[n] = page
+        out["sitemap.xml"] = ('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+            "  <url><loc>https://rockcatlabs.com/</loc></url>\n  <url><loc>https://rockcatlabs.com/privacy.html</loc></url>\n</urlset>\n")
     if USE_DOMAIN:
         out["CNAME"] = "rockcatlabs.com\n"
     for name, text in out.items():

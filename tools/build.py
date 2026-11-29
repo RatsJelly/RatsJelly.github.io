@@ -8,7 +8,7 @@ Site version is in SITE_VERSION; bump it on every change.
 import math, os, html, json
 import versions_page
 
-SITE_VERSION = "1.9.4"
+SITE_VERSION = "1.9.5"
 # Set True once rockcatlabs.com is bought and verified in GitHub: writes the CNAME file for the custom domain.
 USE_DOMAIN = True
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -332,7 +332,7 @@ def feats(items):
     return '<div class="grid">' + "".join('<div class="feat">%s<h3>%s</h3><p>%s</p></div>' % (ICONS[i], h, p) for i, h, p in items) + '</div>'
 
 # ---------------------------------------------------------------- pages
-TAGLINE = "Your one-stop vehicle dashboard for daily driving, off-roading, and camping. More than a display, it allows you to turn vehicle readings, radio traffic, and Bluetooth or Wi-Fi gear into triggers for home-style automation on the road."
+TAGLINE = "Your one-stop vehicle dashboard for daily driving, off-roading, and camping. More than a display, it allows you to turn vehicle readings, radio traffic, and Bluetooth or Wi-Fi gear into triggers for home-style automation on the road and off-grid."
 
 home = ("""
 <section class="band hero"><div class="wrap">

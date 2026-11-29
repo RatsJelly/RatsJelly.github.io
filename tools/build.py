@@ -8,7 +8,7 @@ Site version is in SITE_VERSION; bump it on every change.
 import math, os, html, json
 import versions_page
 
-SITE_VERSION = "1.8.28"
+SITE_VERSION = "1.8.29"
 # Set True once rockcatlabs.com is bought and verified in GitHub: writes the CNAME file for the custom domain.
 USE_DOMAIN = True
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -503,7 +503,7 @@ radios = ("""
 <p class="lead">Trail Dash controls and programs ham and GMRS radios. Radios show a Beta tag in the app until an owner confirms they work.</p>
 </div></section>
 <section class="band paper" id="list"><div class="wrap split">
-<div><h2>Tested radios</h2><p>Confirmed by owners. When a radio is added here, its Beta tag clears within a day, with no app update needed.</p>
+<div><h2>Tested radios</h2><p>Confirmed by users. Once a radio is confirmed to work, it appears here and its Beta tag clears within a day, with no app update needed.</p>
 <p class="small muted" id="radio-src">Showing the list as of this page's last update.</p>
 <p class="small"><a href="%s">See the list on GitHub</a></p></div>
 <div><h3>Radio control</h3><ul class="radios" id="r-control"><li>%s Kenwood TH-D75<small>control</small></li></ul>

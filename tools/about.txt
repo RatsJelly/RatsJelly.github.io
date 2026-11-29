@@ -38,5 +38,5 @@ Trail Dash builds on established open-source projects, including CHIRP for radio
 2026-11-14 | 2026-11-14 | Foundations | Initial design, first code, an Android Auto trail map, the Glovebox scanner, and the first full release
 2026-11-15 | 2026-11-16 | The Glovebox | Documents, safety recalls, an accident checklist, roadside help, and groundwork for iPhone
 2026-11-17 | 2026-11-20 | Radios | Radio programming, APRS, and Winlink email; the phone becomes the gauge
-2026-11-21 | 2026-11-25 | A new name | Renamed Trail Dash, a live-waterfall radio scanner, satellites, convoy tracking, and the first Detector firmware
-2026-11-26 | latest | Detector and release preparation | Trail map layers, Meshtastic messaging, an in-house document scanner, and preparation for Google Play
+2026-11-21 | 2026-11-25 | The Detector | The first Trail Dash Detector firmware, along with the Trail Dash name, a live-waterfall radio scanner, satellites, and convoy tracking
+2026-11-26 | latest | Release preparation | Trail map layers, Meshtastic messaging, an in-house document scanner, and preparation for Google Play

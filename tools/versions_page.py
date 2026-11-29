@@ -69,10 +69,14 @@ def page():
         "added the Trail Dash Detector, Meshtastic messaging, home-screen widgets, and our own document scanner, "
         "so nothing leaves the phone.",
 
-        "Every version is logged, built, and checked before the next one begins, and each build gets an "
-        "independent code review; more than 500 review notes have been answered so far. Many changes came "
-        "straight from the road: a screenshot from the trail, a radio that wouldn't answer, a label too small "
-        "to read. Some ideas were built, tried, and removed because they didn't earn their place.",
+        "Many changes came straight from the road: a screenshot from the trail, a radio that wouldn't answer, "
+        "a label too small to read. Some ideas were built, tried, and removed because they didn't earn their place.",
+
+        "Trail Dash is open source under the GNU GPL-3.0, which gives everyone the right to read, change, and "
+        "share its code. Every version is logged, built, and run through automated checks and an independent "
+        "code review before the next one begins; more than 500 review notes have been answered so far. Trail "
+        "Dash builds on open source, too: its radio programming is a full port of CHIRP, and the Detector "
+        "firmware is based on SquachWatch-CYD.",
 
     ]
 

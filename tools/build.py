@@ -8,7 +8,7 @@ Site version is in SITE_VERSION; bump it on every change.
 import math, os, html, json
 import versions_page
 
-SITE_VERSION = "1.9.0"
+SITE_VERSION = "1.9.1"
 # Set True once rockcatlabs.com is bought and verified in GitHub: writes the CNAME file for the custom domain.
 USE_DOMAIN = True
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -353,7 +353,7 @@ home = ("""
 <div class="products" style="margin-top:28px">
 <a class="product" href="trail-dash.html">%s<div><h3>Trail Dash</h3><p>Engine gauges, pitch and roll, radios, power, and trail maps on one screen, built for Android Auto beside Google Maps.</p>
 <p><span class="pill">Android</span><span class="pill">Android Auto</span><span class="pill red">Coming soon to Google Play</span></p></div><span class="go">Product overview →</span></a>
-<a class="product" href="detector.html">%s<div><h3>Trail Dash Detector <span class="pill" style="margin:0 0 0 6px;vertical-align:middle">DIY Edition</span></h3><p>A compact device that detects trackers, drones, hidden cameras, and other wireless threats, and relays alerts to your group over Meshtastic.</p>
+<a class="product" href="detector.html">%s<div><h3>Trail Dash Detector <span class="pill" style="margin:0 0 0 6px;vertical-align:middle">DIY Add-on</span></h3><p>A compact device that detects trackers, drones, hidden cameras, and other wireless threats, and relays alerts to your group over Meshtastic.</p>
 <p><span class="pill">Heltec WiFi LoRa 32 V4</span><span class="pill red">Coming soon</span></p></div><span class="go">Product overview →</span></a>
 </div></div></section>
 <section class="band"><div class="wrap"><div class="eyebrow">Principles</div><h2>How we build</h2><div style="margin-top:32px">%s</div></div></section>
@@ -399,15 +399,15 @@ trail = ("""
 
 detector = ("""
 <section class="band hero"><div class="wrap">
-<div class="rise"><div class="eyebrow">Companion hardware · DIY Edition</div><h1>Trail Dash Detector</h1><p class="lead">A compact device that monitors wireless signals around your vehicle and alerts Trail Dash to threats.</p>
-<p class="small">The DIY Edition: you build it from off-the-shelf boards and install the firmware from your browser.</p>
-<p><span class="pill red">Coming soon</span><span class="pill">DIY Edition</span><span class="pill">Heltec WiFi LoRa 32 V4</span><span class="pill">Meshtastic link</span></p>
-<p class="small">Not yet available. The DIY Edition firmware and a browser installer will be published here.</p></div>
+<div class="rise"><div class="eyebrow">Companion hardware · DIY Add-on</div><h1>Trail Dash Detector</h1><p class="lead">A compact device that monitors wireless signals around your vehicle and alerts Trail Dash to threats.</p>
+<p class="small">The DIY Add-on: you build it from off-the-shelf boards and install the firmware from your browser.</p>
+<p><span class="pill red">Coming soon</span><span class="pill">DIY Add-on</span><span class="pill">Heltec WiFi LoRa 32 V4</span><span class="pill">Meshtastic link</span></p>
+<p class="small">Not yet available. The DIY Add-on firmware and a browser installer will be published here.</p></div>
 <div class="device">%s</div></div></section>
 <section class="band paper"><div class="wrap"><h2>What it watches for</h2>%s</div></section>
 <section class="band"><div class="wrap split">
 <div><h2>Alerts for your whole group</h2>%s</div>
-<div><h2>What you need (DIY Edition)</h2><table class="stack"><thead><tr><th>Part</th><th>Details</th></tr></thead><tbody>
+<div><h2>What you need (DIY Add-on)</h2><table class="stack"><thead><tr><th>Part</th><th>Details</th></tr></thead><tbody>
 <tr><td>Detector board</td><td>Heltec WiFi LoRa 32 V4, standard version (ESP32-S3R2). The V4-R8 is not supported.</td></tr>
 <tr><td>Mesh board (optional)</td><td>A second Heltec V4 running stock Meshtastic, joined by 4 wires.</td></tr>
 <tr><td>GPS (optional)</td><td>A GPS module on the Meshtastic board; the Detector takes its position from there, with your phone as backup.</td></tr>
@@ -415,7 +415,7 @@ detector = ("""
 <tr><td>Screen</td><td>The board's own OLED shows status and alerts, and dims itself when nothing is happening.</td></tr></tbody></table></div>
 </div></section>
 <section class="band paper"><div class="wrap split"><div><h2>Credits</h2><p>The Detector's detection work builds on <a href="https://squachwatch.com/">SquachWatch</a>. Thank you.</p></div>
-<div><h2>Availability</h2><p>Not yet available. The DIY Edition firmware and a one-click browser installer will be published here. Questions in the meantime:</p>%s</div></div></section>
+<div><h2>Availability</h2><p>Not yet available. The DIY Add-on firmware and a one-click browser installer will be published here. Questions in the meantime:</p>%s</div></div></section>
 """) % (DETECTOR,
        feats([('detector', 'Trackers that follow you', 'Bluetooth tags that keep showing up wherever you go, not just ones passing by.'),
               ('radio', 'Wi-Fi attacks and jamming', 'Signs that someone is knocking devices off Wi-Fi or faking networks, such as a WiFi Pineapple.'),

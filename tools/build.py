@@ -8,7 +8,7 @@ Site version is in SITE_VERSION; bump it on every change.
 import math, os, html, json
 import versions_page
 
-SITE_VERSION = "1.9.17"
+SITE_VERSION = "1.9.18"
 # Set True once rockcatlabs.com is bought and verified in GitHub: writes the CNAME file for the custom domain.
 USE_DOMAIN = True
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -205,6 +205,7 @@ ICONS = {
   'cardsig': ic('<rect x="3" y="8" width="20" height="14" rx="2"/><path d="M3 12 H23"/><path d="M7 18 H12"/><path d="M26 10 C28 12 28 16 26 18"/><path d="M29 7 C32 11 32 17 29 21"/>'),
   'camsig': ic('<path d="M4 9 L22 9 L24 15 L6 15 Z"/><path d="M8 15 L8 20 L4 22"/><path d="M4 26 V18"/><circle cx="20" cy="12" r="1.2" fill="currentColor"/><path d="M26 6 C28 8 28 11 27 13"/><path d="M28.5 3.5 C31.5 7 31.5 12 29.5 15"/>'),
   'pin': ic('<path d="M16 29 C16 29 7 20 7 13 A9 9 0 0 1 25 13 C25 20 16 29 16 29 Z"/><path d="M16 8.5 V14"/><path d="M16 18 V18.01"/><path d="M4 6 L7 8 M28 6 L25 8"/>'),
+  'chat2': ic('<path d="M3 5 H17 A2 2 0 0 1 19 7 V14 A2 2 0 0 1 17 16 H9 L5 19 V16 H5 A2 2 0 0 1 3 14 V7 A2 2 0 0 1 5 5 Z"/><path d="M29 13 H15 A2 2 0 0 0 13 15 V22 A2 2 0 0 0 15 24 H23 L27 27 V24 A2 2 0 0 0 29 22 V15 A2 2 0 0 0 27 13 Z"/>'),
   'people': ic('<circle cx="12" cy="10" r="4"/><path d="M4 27 C4 20 8 17 12 17 C16 17 20 20 20 27"/><circle cx="23" cy="12" r="3"/><path d="M20 18.5 C21 18 22 18 23 18 C26 18 28 21 28 26"/>'),
   'chip': ic('<rect x="8" y="8" width="16" height="16" rx="2"/><path d="M12 4 V8 M16 4 V8 M20 4 V8 M12 24 V28 M16 24 V28 M20 24 V28 M4 12 H8 M4 20 H8 M24 12 H28 M24 20 H28"/>'),
 }
@@ -430,7 +431,7 @@ detector = ("""
               ('people', 'Camp watch', 'Alerts you when a phone or other device that isn\'t part of your group comes near camp.')]),
        feats([('mesh', 'Meshtastic mesh', 'Connect a Meshtastic board to send alerts to your private group channel, no cell signal needed.'),
               ('sos', 'SOS button', 'Press SOS and the group gets an emergency message with your position.'),
-              ('chip', 'Messages both ways', 'Send and read mesh messages in Trail Dash, with a built-in connection check.')]),
+              ('chat2', 'Messages both ways', 'Send and read mesh messages in Trail Dash, with a built-in connection check.')]),
        copyrow())
 
 support = ("""

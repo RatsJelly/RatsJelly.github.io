@@ -8,7 +8,7 @@ Site version is in SITE_VERSION; bump it on every change.
 import math, os, html, json
 import versions_page
 
-SITE_VERSION = "1.9.5"
+SITE_VERSION = "1.9.6"
 # Set True once rockcatlabs.com is bought and verified in GitHub: writes the CNAME file for the custom domain.
 USE_DOMAIN = True
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -201,6 +201,7 @@ ICONS = {
   'mail': ic('<rect x="4" y="8" width="24" height="17" rx="3"/><path d="M5 10 L16 18 L27 10"/>'),
   'mesh': ic('<circle cx="7" cy="24" r="3"/><circle cx="25" cy="24" r="3"/><circle cx="16" cy="8" r="3"/><path d="M9 21.5 L14 10.5 M18 10.5 L23 21.5 M10 24 H22"/>'),
   'sos': ic('<circle cx="16" cy="16" r="12"/><path d="M16 9 V17 M16 22 V22.5"/>'),
+  'people': ic('<circle cx="12" cy="10" r="4"/><path d="M4 27 C4 20 8 17 12 17 C16 17 20 20 20 27"/><circle cx="23" cy="12" r="3"/><path d="M20 18.5 C21 18 22 18 23 18 C26 18 28 21 28 26"/>'),
   'chip': ic('<rect x="8" y="8" width="16" height="16" rx="2"/><path d="M12 4 V8 M16 4 V8 M20 4 V8 M12 24 V28 M16 24 V28 M20 24 V28 M4 12 H8 M4 20 H8 M24 12 H28 M24 20 H28"/>'),
 }
 
@@ -404,7 +405,7 @@ detector = ("""
 <p><span class="pill red">Coming soon</span><span class="pill">DIY Add-on</span><span class="pill">Heltec WiFi LoRa 32 V4</span><span class="pill">Meshtastic link</span></p>
 <p class="small">Not yet available. The DIY Add-on firmware and a browser installer will be published here.</p></div>
 <div class="device">%s</div></div></section>
-<section class="band paper"><div class="wrap"><h2>What it watches for</h2>%s</div></section>
+<section class="band paper"><div class="wrap"><h2>What it watches for</h2>%s<p class="small muted" style="margin-top:28px">Everything it sees goes to Trail Dash over Bluetooth and stays on your phone.</p></div></section>
 <section class="band"><div class="wrap split">
 <div><h2>Alerts for your whole group</h2>%s</div>
 <div><h2>What you need (DIY Add-on)</h2><table class="stack"><thead><tr><th>Part</th><th>Details</th></tr></thead><tbody>
@@ -422,7 +423,7 @@ detector = ("""
               ('map', 'Drones and hidden cameras', 'Drones overhead and wireless cameras nearby.'),
               ('lock', 'Card skimmers', 'Bluetooth (BLE) skimmers hidden in pumps and card readers.'),
               ('gauge', 'Police and surveillance gear', 'Known wireless signatures of patrol equipment and surveillance devices.'),
-              ('check', 'Stays on your phone', 'Everything it sees goes to Trail Dash over Bluetooth and stays on your phone.')]),
+              ('people', 'Visitors near camp', 'Phones that come near your camp and aren\'t part of your group, so you know when someone approaches.')]),
        feats([('mesh', 'Meshtastic mesh', 'Connect a Meshtastic board to send alerts to your private group channel, no cell signal needed.'),
               ('sos', 'SOS button', 'Press SOS and the group gets an emergency message with your position.'),
               ('chip', 'Messages both ways', 'Send and read mesh messages in Trail Dash, with a built-in connection check.')]),

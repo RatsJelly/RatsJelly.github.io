@@ -18,7 +18,7 @@ The story so far
 == Tagline
 If you want it, build it.
 
-== Paragraph 1 (stays the same)
+== Paragraph 1 (stays the same: how it began)
 Trail Dash began on November 14 as a one-page design: OBD2 engine gauges, pitch and roll, Victron power, and alerts you can read at a glance. By midnight it had its first code, a trail map in Android Auto, a Glovebox document scanner, and version 1.0: 25 versions on its first day.
 
 == Paragraph 2 (the numbers: always filled from the version log, matches the tiles above)
@@ -31,7 +31,7 @@ The app grew in layers. The Glovebox came first, with documents, safety recalls,
 == Paragraph 4 (from the road)
 Many changes came straight from the road: a screenshot from the trail, a radio that wouldn't answer, a label too small to read. Some ideas were built, tried, and removed because they didn't earn their place.
 
-== Paragraph 5 (open source)
+== Paragraph 5 (stays the same: open source)
 Trail Dash is built on open-source projects, including CHIRP for radio programming, SquachWatch-CYD for the Detector firmware, OBDb for vehicle data, and MapLibre for maps. Following suit, Trail Dash is open source under the GNU GPL 3, and its source code will be available on [GitHub](https://github.com/RatsJelly/trail-dash).
 
 == Milestones

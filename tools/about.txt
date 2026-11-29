@@ -19,14 +19,14 @@ The story so far
 If you want it, build it.
 
 == Paragraph 1 (stays the same: how it began)
-Trail Dash began as a one-page design covering OBD2 engine gauges, pitch and roll, and at-a-glance alerts. By the end of its first day, {first_day} versions had delivered the first code, a trail map for Android Auto, a Glovebox document scanner, and version 1.0.
+Trail Dash began as a one-page design covering OBD2 engine gauges, pitch and roll, and at-a-glance alerts. By the end of its first day, {first_day} versions had delivered the first code, a trail map for Android Auto, a Glovebox document scanner, and the first full release.
 
 == Paragraph 2 (the numbers: always filled from the version log, matches the tiles above)
 # Keep this paragraph to the numbers only. Every {placeholder} updates automatically each night.
 Trail Dash has reached {versions} versions in {days} days, an average of {per_day} per day. These include {features} new features, {design} design refinements, and {fixes} fixes, with the remainder covering releases and build maintenance. The busiest single day produced {busiest_count} incremental versions.
 
 == Paragraph 3 (how it grew)
-Development progressed in stages. The Glovebox came first, with document storage, safety recall checks, and an accident checklist. Radio support followed: programming for more than 560 models, APRS, Winlink email, a live-waterfall scanner, satellite tracking, and convoy tracking. Along the way, the phone itself became the gauge, removing the need for additional hardware. Midway through, the app was renamed Trail Dash, and version 2 followed the same day. The final week added the Trail Dash Detector, Meshtastic messaging, home-screen widgets, and an in-house document scanner that keeps every scan on the device.
+Development progressed in stages. The Glovebox came first, with document storage, safety recall checks, and an accident checklist. Radio support followed: programming for more than 560 models, APRS, Winlink email, a live-waterfall scanner, satellite tracking, and convoy tracking. Along the way, the phone itself became the gauge, removing the need for additional hardware. Midway through, the app was renamed Trail Dash, and a major new release followed the same day. The final week added the Trail Dash Detector, Meshtastic messaging, home-screen widgets, and an in-house document scanner that keeps every scan on the device.
 
 == Paragraph 4 (stays the same: open source)
 Trail Dash builds on established open-source projects, including CHIRP for radio programming, OBDb for vehicle data, MapLibre for mapping, and SquachWatch-CYD for the Detector firmware. In keeping with that foundation, Trail Dash is itself open source under the GNU General Public License v3, and its source code will be published on [GitHub](https://github.com/RatsJelly/trail-dash).
@@ -34,9 +34,10 @@ Trail Dash builds on established open-source projects, including CHIRP for radio
 == Milestones
 # One per line: first date | last date | title | description
 # Dates are YYYY-MM-DD. Use "latest" as the last date to run up to the newest version.
-# The dates and version range shown on the page are filled in from the version log.
-2026-11-14 | 2026-11-14 | The first day | Initial design, first code, an Android Auto trail map, the Glovebox scanner, and version 1.0
+# The page shows each period as "Day 1", "Days 2 to 3" and so on, counted from the first day in the version log.
+# No dates or version numbers appear on the page.
+2026-11-14 | 2026-11-14 | The first day | Initial design, first code, an Android Auto trail map, the Glovebox scanner, and the first full release
 2026-11-15 | 2026-11-16 | The Glovebox | Documents, safety recalls, an accident checklist, roadside help, and groundwork for iPhone
 2026-11-17 | 2026-11-20 | Radios | Radio programming, APRS, and Winlink email; the phone becomes the gauge
-2026-11-21 | 2026-11-25 | Trail Dash, version 2 | A new name, a live-waterfall radio scanner, satellites, convoy tracking, and the first Detector firmware
+2026-11-21 | 2026-11-25 | A new name | Renamed Trail Dash, a major new release, a live-waterfall radio scanner, satellites, convoy tracking, and the first Detector firmware
 2026-11-26 | latest | Detector and release preparation | Trail map layers, Meshtastic messaging, an in-house document scanner, and preparation for Google Play

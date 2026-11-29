@@ -44,7 +44,7 @@ CSS = """
 .miles ol::before{content:"";position:absolute;left:5px;top:8px;bottom:8px;width:2px;background:var(--line)}
 .miles li{position:relative;padding:0 0 18px 26px}.miles li:last-child{padding-bottom:0}
 .miles li::before{content:"";position:absolute;left:0;top:6px;width:12px;height:12px;border-radius:50%;background:#fff;border:2px solid var(--accent)}
-.miles time{display:block;font-size:13px;font-weight:600;color:var(--accent);letter-spacing:.02em}
+.miles .when{display:block;font-size:13px;font-weight:600;color:var(--accent);letter-spacing:.02em}
 .miles b{display:block;font-size:16px;font-weight:600;color:var(--ink)}
 .miles span{font-size:14px;color:var(--muted)}
 @media(max-width:860px){.story-grid{grid-template-columns:minmax(0,1fr)}.miles{position:static}}
@@ -81,10 +81,10 @@ def page():
         vs = [r for r in rows if start <= r[1] <= end]
         if not vs:
             return ""
-        a, z = vs[0], vs[-1]
-        when = nice_date(a[1]) if a[1] == z[1] else "%s to %s" % (nice_date(a[1]), nice_date(z[1]).split(" ")[-1] if a[1][:7] == z[1][:7] else nice_date(z[1]))
-        return '<li><time datetime="%s">%s · %s to %s</time><b>%s</b><span>%s</span></li>' % (
-            a[1], when, html.escape(a[0]), html.escape(z[0]), html.escape(title), html.escape(desc))
+        da = (datetime.date.fromisoformat(vs[0][1]) - d0).days + 1
+        dz = (datetime.date.fromisoformat(vs[-1][1]) - d0).days + 1
+        when = "Day %d" % da if da == dz else "Days %d to %d" % (da, dz)
+        return '<li><span class="when">%s</span><b>%s</b><span>%s</span></li>' % (when, html.escape(title), html.escape(desc))
     miles_html = "".join(period(*[x.strip() for x in line.split("|", 3)])
                          for line in sec["milestones"].splitlines() if line.count("|") >= 3)
 
@@ -94,7 +94,7 @@ def page():
 <p class="lead">%s</p>
 <div class="vstats">
 <div><b>%s</b><span>versions</span></div>
-<div><b>%d</b><span>days, %s to %s</span></div>
+<div><b>%d</b><span>days</span></div>
 <div><b>%d</b><span>new features</span></div>
 <div><b>%d</b><span>design refinements</span></div>
 <div><b>%d</b><span>fixes</span></div>
@@ -105,7 +105,7 @@ def page():
 </div>
 <aside class="miles" aria-label="Milestones"><h2>Milestones</h2><ol>%s</ol></aside>
 </div></section>
-""" % (html.escape(sec["heading"]), html.escape(sec["tagline"]), "{:,}".format(n), span, nice_date(first[1]), nice_date(last[1]), types["Feature"], types["Design"], types["Fix"],
+""" % (html.escape(sec["heading"]), html.escape(sec["tagline"]), "{:,}".format(n), span, types["Feature"], types["Design"], types["Fix"],
        "\n".join("<p>%s</p>" % p for p in paras), miles_html)
 
     js = ""

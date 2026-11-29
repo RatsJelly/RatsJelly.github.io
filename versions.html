@@ -103,7 +103,7 @@ table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-bl
 .miles ol::before{content:"";position:absolute;left:5px;top:8px;bottom:8px;width:2px;background:var(--line)}
 .miles li{position:relative;padding:0 0 18px 26px}.miles li:last-child{padding-bottom:0}
 .miles li::before{content:"";position:absolute;left:0;top:6px;width:12px;height:12px;border-radius:50%;background:#fff;border:2px solid var(--accent)}
-.miles time{display:block;font-size:13px;font-weight:600;color:var(--accent);letter-spacing:.02em}
+.miles .when{display:block;font-size:13px;font-weight:600;color:var(--accent);letter-spacing:.02em}
 .miles b{display:block;font-size:16px;font-weight:600;color:var(--ink)}
 .miles span{font-size:14px;color:var(--muted)}
 @media(max-width:860px){.story-grid{grid-template-columns:minmax(0,1fr)}.miles{position:static}}
@@ -114,19 +114,19 @@ table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-bl
 <p class="lead">If you want it, build it.</p>
 <div class="vstats">
 <div><b>818</b><span>versions</span></div>
-<div><b>15</b><span>days, Nov 14 to Nov 28</span></div>
+<div><b>15</b><span>days</span></div>
 <div><b>300</b><span>new features</span></div>
 <div><b>314</b><span>design refinements</span></div>
 <div><b>131</b><span>fixes</span></div>
 </div>
 </div></section>
 <section class="band paper"><div class="wrap story-grid"><div class="story">
-<p>Trail Dash began as a one-page design covering OBD2 engine gauges, pitch and roll, and at-a-glance alerts. By the end of its first day, 25 versions had delivered the first code, a trail map for Android Auto, a Glovebox document scanner, and version 1.0.</p>
+<p>Trail Dash began as a one-page design covering OBD2 engine gauges, pitch and roll, and at-a-glance alerts. By the end of its first day, 25 versions had delivered the first code, a trail map for Android Auto, a Glovebox document scanner, and the first full release.</p>
 <p>Trail Dash has reached 818 versions in 15 days, an average of 55 per day. These include 300 new features, 314 design refinements, and 131 fixes, with the remainder covering releases and build maintenance. The busiest single day produced 195 incremental versions.</p>
-<p>Development progressed in stages. The Glovebox came first, with document storage, safety recall checks, and an accident checklist. Radio support followed: programming for more than 560 models, APRS, Winlink email, a live-waterfall scanner, satellite tracking, and convoy tracking. Along the way, the phone itself became the gauge, removing the need for additional hardware. Midway through, the app was renamed Trail Dash, and version 2 followed the same day. The final week added the Trail Dash Detector, Meshtastic messaging, home-screen widgets, and an in-house document scanner that keeps every scan on the device.</p>
+<p>Development progressed in stages. The Glovebox came first, with document storage, safety recall checks, and an accident checklist. Radio support followed: programming for more than 560 models, APRS, Winlink email, a live-waterfall scanner, satellite tracking, and convoy tracking. Along the way, the phone itself became the gauge, removing the need for additional hardware. Midway through, the app was renamed Trail Dash, and a major new release followed the same day. The final week added the Trail Dash Detector, Meshtastic messaging, home-screen widgets, and an in-house document scanner that keeps every scan on the device.</p>
 <p>Trail Dash builds on established open-source projects, including CHIRP for radio programming, OBDb for vehicle data, MapLibre for mapping, and SquachWatch-CYD for the Detector firmware. In keeping with that foundation, Trail Dash is itself open source under the GNU General Public License v3, and its source code will be published on <a href="https://github.com/RatsJelly/trail-dash">GitHub</a>.</p>
 </div>
-<aside class="miles" aria-label="Milestones"><h2>Milestones</h2><ol><li><time datetime="2026-11-14">Nov 14 · v0.1 to v1.0</time><b>The first day</b><span>Initial design, first code, an Android Auto trail map, the Glovebox scanner, and version 1.0</span></li><li><time datetime="2026-11-15">Nov 15 to 16 · v1.0.1 to v1.5.14</time><b>The Glovebox</b><span>Documents, safety recalls, an accident checklist, roadside help, and groundwork for iPhone</span></li><li><time datetime="2026-11-17">Nov 17 to 20 · v1.5.15 to v1.9.61</time><b>Radios</b><span>Radio programming, APRS, and Winlink email; the phone becomes the gauge</span></li><li><time datetime="2026-11-23">Nov 23 to 25 · v1.9.62 to v2.1.61</time><b>Trail Dash, version 2</b><span>A new name, a live-waterfall radio scanner, satellites, convoy tracking, and the first Detector firmware</span></li><li><time datetime="2026-11-26">Nov 26 to 28 · v2.1.62 to v2.3.4</time><b>Detector and release preparation</b><span>Trail map layers, Meshtastic messaging, an in-house document scanner, and preparation for Google Play</span></li></ol></aside>
+<aside class="miles" aria-label="Milestones"><h2>Milestones</h2><ol><li><span class="when">Day 1</span><b>The first day</b><span>Initial design, first code, an Android Auto trail map, the Glovebox scanner, and the first full release</span></li><li><span class="when">Days 2 to 3</span><b>The Glovebox</b><span>Documents, safety recalls, an accident checklist, roadside help, and groundwork for iPhone</span></li><li><span class="when">Days 4 to 7</span><b>Radios</b><span>Radio programming, APRS, and Winlink email; the phone becomes the gauge</span></li><li><span class="when">Days 10 to 12</span><b>A new name</b><span>Renamed Trail Dash, a major new release, a live-waterfall radio scanner, satellites, convoy tracking, and the first Detector firmware</span></li><li><span class="when">Days 13 to 15</span><b>Detector and release preparation</b><span>Trail map layers, Meshtastic messaging, an in-house document scanner, and preparation for Google Play</span></li></ol></aside>
 </div></section>
 </main>
 <footer class="band"><div class="wrap"><a class="brand" href="index.html"><svg class="mark" viewBox="0 0 200 200" aria-hidden="true" fill="none" stroke="#E8D0A6" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"><path d="M22,170 L40,104 L56,36 L88,76 L112,76 L144,36 L160,104 L178,170 Z"/><path d="M70,114 L90,120 M130,114 L110,120"/></svg> Rockcat Labs</a>

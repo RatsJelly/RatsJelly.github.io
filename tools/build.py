@@ -8,7 +8,7 @@ Site version is in SITE_VERSION; bump it on every change.
 import math, os, html, json
 import versions_page
 
-SITE_VERSION = "1.10.3"
+SITE_VERSION = "1.10.4"
 # Set True once rockcatlabs.com is bought and verified in GitHub: writes the CNAME file for the custom domain.
 USE_DOMAIN = True
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -207,6 +207,11 @@ ICONS = {
   'pin': ic('<path d="M16 29 C16 29 7 20 7 13 A9 9 0 0 1 25 13 C25 20 16 29 16 29 Z"/><path d="M16 8.5 V14"/><path d="M16 18 V18.01"/><path d="M4 6 L7 8 M28 6 L25 8"/>'),
   'chat2': ic('<path d="M3 5 H17 A2 2 0 0 1 19 7 V14 A2 2 0 0 1 17 16 H9 L5 19 V16 H5 A2 2 0 0 1 3 14 V7 A2 2 0 0 1 5 5 Z"/><path d="M29 13 H15 A2 2 0 0 0 13 15 V22 A2 2 0 0 0 15 24 H23 L27 27 V24 A2 2 0 0 0 29 22 V15 A2 2 0 0 0 27 13 Z"/>'),
   'people': ic('<circle cx="12" cy="10" r="4"/><path d="M4 27 C4 20 8 17 12 17 C16 17 20 20 20 27"/><circle cx="23" cy="12" r="3"/><path d="M20 18.5 C21 18 22 18 23 18 C26 18 28 21 28 26"/>'),
+  'scan': ic('<path d="M4 26 H28"/><path d="M7 22 V18 M11 22 V12 M15 22 V6 M19 22 V14 M23 22 V9 M27 22 V19"/>'),
+  'sat': ic('<rect x="12" y="12" width="8" height="8" rx="1" transform="rotate(45 16 16)"/><path d="M10 10 L5 5 M8.5 4 L4 8.5 M22 22 L27 27 M23.5 28 L28 23.5"/><path d="M21 4 A7 7 0 0 1 28 11"/>'),
+  'tower': ic('<path d="M16 9 L11 29 M16 9 L21 29 M13 21 H19 M12 25 H20"/><circle cx="16" cy="7" r="1.6"/><path d="M10 3 A8 8 0 0 0 10 11 M22 3 A8 8 0 0 1 22 11"/>'),
+  'aprs': ic('<path d="M14 29 C14 29 6 21 6 15 A8 8 0 0 1 22 15 C22 21 14 29 14 29 Z"/><circle cx="14" cy="15" r="2.6"/><path d="M23 4 A7 7 0 0 1 28 10 M21 7.5 A3.5 3.5 0 0 1 24.5 11"/>'),
+  'trigger': ic('<circle cx="6.5" cy="16" r="3.5"/><path d="M10 16 H18.5"/><path d="M24.5 5 L18.5 16 L26 17.5 L20 28"/>'),
   'chip': ic('<rect x="8" y="8" width="16" height="16" rx="2"/><path d="M12 4 V8 M16 4 V8 M20 4 V8 M12 24 V28 M16 24 V28 M20 24 V28 M4 12 H8 M4 20 H8 M24 12 H28 M24 20 H28"/>'),
 }
 
@@ -397,6 +402,7 @@ trail = ("""
               ('tilt', 'Pitch and roll', 'Tilt warnings before things get steep, plus an optional rollover beacon you can cancel.'),
               ('auto', 'Made for Android Auto', 'Runs beside Google Maps in split screen and can show its next turn.'),
               ('radio', 'Ham and GMRS radio', 'Radio control and programming over USB-C or Bluetooth, APRS, Winlink email, and a map of reachable repeaters.'),
+              ('trigger', 'Triggers and automation', 'Turn vehicle readings, radio traffic, and Bluetooth or Wi-Fi gear into triggers for alerts and automations, including emergency triggers.'),
               ('power', 'Power and camp', 'Victron power, Starlink Mini, Switch-Pros switches, dash cams, and fridge, propane, and tire sensors.'),
               ('map', 'Trails and conditions', 'Offline maps, trails, public land, campsites, weather alerts, fires, and stream levels.'),
               ('glove', 'Glovebox', 'Encrypted documents and photos, emergency contacts, incident notes, and recall checks for your VIN.'),
@@ -509,18 +515,28 @@ radios = ("""
 <div class="eyebrow">Trail Dash</div><h1>Radios</h1>
 <p class="lead">Trail Dash controls and programs ham and GMRS radios through an Android port of CHIRP, and its full digital radio interface is built into the Trail Map. Radios show a Beta tag in the app until an owner confirms they work.</p>
 </div></section>
-<section class="band paper" id="list"><div class="wrap split">
+<section class="band paper"><div class="wrap"><h2>What it does</h2>%s</div></section>
+<section class="band" id="list"><div class="wrap split">
 <div><h2>Tested radios</h2><p>Confirmed by users. Once a radio is confirmed to work, it appears here and its Beta tag clears within a day, with no app update needed.</p>
 <p class="small muted" id="radio-src">Showing the list as of this page's last update.</p>
 <p class="small"><a href="%s">See the list on GitHub</a></p></div>
 <div><h3>Radio control</h3><ul class="radios" id="r-control"><li>%s Kenwood TH-D75<small>control</small></li></ul>
 <h3 style="margin-top:22px">Programming (CHIRP)</h3><ul class="radios" id="r-chirp"><li>%s Kenwood TH-D75<small>programming</small></li><li>%s Baofeng BF-F8HP-PRO<small>programming</small></li></ul></div>
 </div></section>
-<section class="band" id="report"><div class="wrap split">
+<section class="band paper" id="report"><div class="wrap split">
 <div><h2>Report from the app</h2><p>In Trail Dash, tap <b>Works on my radio</b> or <b>Report a problem</b>. Your email app opens a pre-filled message; nothing is sent until you press Send.</p></div>
 <div><h2>Report by email</h2><p>Radio not working, or not listed? <a href="%s">Email us</a> with the radio model, connection type, what happened, and any error message. Radio fixes go out with the next app update.</p>%s</div>
 </div></section>
-""") % (GITHUB + "/blob/HEAD/tested-radios.json", ICONS['check'], ICONS['check'], ICONS['check'], html.escape(RADIO_MAILTO), copyrow())
+""") % (feats([
+    ('radio', 'Radio control', 'Tune, switch bands, and run dual-receive radios from the phone over USB-C or Bluetooth.'),
+    ('chip', 'Programming (CHIRP)', 'Read and write channel lists with an Android port of CHIRP, with no laptop needed.'),
+    ('scan', 'Live scanner', 'A heat-map waterfall shows activity as it happens, including local fire, police, and EMS channels. Tap a busy channel to tune it.'),
+    ('aprs', 'APRS', 'Send and receive positions through a built-in sound modem with no TNC, plus SmartBeaconing and a digipeater.'),
+    ('mail', 'Winlink email', 'Email with attachments over radio, with no cell signal needed.'),
+    ('tower', 'Repeaters and coverage', 'Nearby repeaters on the Trail Map, a coverage map built from what you hear, and a line-of-sight view.'),
+    ('sat', 'Satellites', 'Pass tracking on the Trail Map, with satellite backup for emergency APRS.'),
+    ('trigger', 'Radio triggers', 'Turn radio traffic into alerts and automations, including emergency triggers.'),
+]), GITHUB + "/blob/HEAD/tested-radios.json", ICONS['check'], ICONS['check'], ICONS['check'], html.escape(RADIO_MAILTO), copyrow())
 
 radios_js = """
 const CHECK=%s;

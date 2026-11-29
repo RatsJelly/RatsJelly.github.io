@@ -59,8 +59,9 @@ def page():
 
         "In %d days it reached %s versions, about %d a day: %d new features, %d design refinements, and %d fixes, "
         "plus releases and the build work that keeps everything compiling. The busiest day, %s, brought %d "
-        "versions, radio programming, and the jump from version 1.5 to 1.8."
-        % (span, "{:,}".format(n), round(n / span), types["Feature"], types["Design"], types["Fix"], day(bday), bcount),
+        "versions%s."
+        % (span, "{:,}".format(n), round(n / span), types["Feature"], types["Design"], types["Fix"], day(bday), bcount,
+           ", radio programming, and the jump from version 1.5 to 1.8" if busiest == "2026-11-17" else ""),
 
         "The app grew in layers. The Glovebox came first, with documents, safety recalls, and an accident "
         "checklist. Radios followed: programming for more than 560 models, APRS, Winlink email, a live-waterfall "

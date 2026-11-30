@@ -5056,5 +5056,335 @@
 "2026-11-28",
 "Feature",
 "NO ONGOING NOTIFICATION ('This phone is the gauge | looking for OBD'): GaugeService CH_SERVICE moved to new channel…"
+],
+[
+"v2.3.30",
+"2026-11-28",
+"Design",
+"WaterfallView.heatImage: image at least ~120 px wide (SUB = max(6, ceil(120/cols)))"
+],
+[
+"v2.3.31",
+"2026-11-28",
+"Fix",
+"DocScanner's full-screen Dialog drew under the navigation bar: now decorFitsSystemWindows = false with…"
+],
+[
+"v2.3.32",
+"2026-11-29",
+"Feature",
+"Shipped with detector fw 2.18"
+],
+[
+"v2.3.33",
+"2026-11-29",
+"Fix",
+"537 fixed (CLAIM sets provedClaimed/claimedNow, so the connect sequence is re-sent on 'ok'"
+],
+[
+"v2.3.34",
+"2026-11-29",
+"Improvement",
+"Carries detector fw 2.19 (web flasher chat's request: the board names itself over USB, BOARD? -> TDD1,board,<id>,<fw>)"
+],
+[
+"v2.3.35",
+"2026-11-29",
+"Build",
+"BUILD FIX onKnown's event-log line (v2.3.32 'My' names) used ctx, which isn't in scope there"
+],
+[
+"v2.3.36",
+"2026-11-29",
+"Feature",
+"Shipped with detector fw 2.20"
+],
+[
+"v2.3.37",
+"2026-11-29",
+"Feature",
+"FirmwareStore reads assets detector-fw/ (boards.json, manifest/<id>.json, firmware/<id>.bin and .ota.bin), still…"
+],
+[
+"v2.3.38",
+"2026-11-29",
+"Fix",
+"DetectorUpdate.identify() and overUsb() remember whether the detector was connected by USB and reconnect it afterwards…"
+],
+[
+"v2.3.39",
+"2026-11-29",
+"Build",
+"BUILD FIX v2.3.36's MapCard uses FlowRow maxItemsInEachRow and FlowRowScope.weight, which need ExperimentalLayoutApi"
+],
+[
+"v2.3.40",
+"2026-11-29",
+"Design",
+"removed"
+],
+[
+"v2.3.41",
+"2026-11-29",
+"Feature",
+"INSTALL ANY FIRMWARE FILE BY USB: Detector > Firmware > 'Install a firmware file by USB' (also 'Choose a file' in the…"
+],
+[
+"v2.3.42",
+"2026-11-29",
+"Design",
+"the Alerts nav tab with a detector keeps the scan tool tag on the camp watch picture (and its Alerts label)"
+],
+[
+"v2.3.43",
+"2026-11-29",
+"Feature",
+"ALL SUPPORTED DETECTOR FIRMWARE IN THE APP: detectorFwBoards defaults to 'all'"
+],
+[
+"v2.3.44",
+"2026-11-29",
+"Feature",
+"reads TrailDashNightly\\status\\full.txt (all boards) and status\\v4.txt (Heltec V4 + CYD quick) under…"
+],
+[
+"v2.3.45",
+"2026-11-29",
+"Fix",
+"FEWER VEHICLE PINS: a detector VEHICLE is pinned only when close (-65 dBm or stronger) and staying near you: 3+ close…"
+],
+[
+"v2.3.46",
+"2026-11-29",
+"Build",
+"BUILD FIX inside a Gradle task block 'java' resolves to the java extension, so java.net.URI /…"
+],
+[
+"v2.3.47",
+"2026-11-29",
+"Feature",
+"21"
+],
+[
+"v2.3.48",
+"2026-11-29",
+"Feature",
+"22"
+],
+[
+"v2.3.49",
+"2026-11-29",
+"Fix",
+"GattGear picks the notify and write characteristics by UUID AND properties (JK BMS has two 0xFFE1 characteristics:…"
+],
+[
+"v2.3.50",
+"2026-11-29",
+"Feature",
+"CARD SKIMMER CHECK moved from Alerts > Detector to Glovebox > Toolkit (phone-only Bluetooth Classic check): 'Skimmer…"
+],
+[
+"v2.3.51",
+"2026-11-29",
+"Feature",
+"BACKGROUND NOTIFICATION: still off by default (service_hidden, IMPORTANCE_NONE)"
+],
+[
+"v2.3.52",
+"2026-11-29",
+"Feature",
+"'Tilt from the detector' moved to Settings > Tilt and tip-over (DetectorTiltRow"
+],
+[
+"v2.3.53",
+"2026-11-29",
+"Feature",
+"new TdIcons.Trigger (also in tools/icons/td_icons.py), used for Settings > Automation triggers instead of Bolt"
+],
+[
+"v2.3.54",
+"2026-11-29",
+"Improvement",
+"(546) gear/BleCommon.kt: uuid16, hasBtScan/hasBtConnect, Ble.CCCD, Ble.pick (by properties), Ble.short"
+],
+[
+"v2.3.55",
+"2026-11-29",
+"Feature",
+"ROAD CONDITIONS 511: map/RoadFeeds.kt: Caltrans CWWP2 (no key"
+],
+[
+"v2.3.56",
+"2026-11-29",
+"Design",
+"23"
+],
+[
+"v2.3.57",
+"2026-11-29",
+"Design",
+"24"
+],
+[
+"v2.3.58",
+"2026-11-29",
+"Feature",
+", App() shows EasyScreen instead of the tabs when on: header with Advanced button (confirm dialog), top alert banner…"
+],
+[
+"v2.3.59",
+"2026-11-29",
+"Design",
+", with a one-line description of each"
+],
+[
+"v2.3.60",
+"2026-11-29",
+"Fix",
+"25"
+],
+[
+"v2.3.61",
+"2026-11-29",
+"Improvement",
+"26"
+],
+[
+"v2.3.62",
+"2026-11-29",
+"Feature",
+"radio/SpaceWx.kt: NOAA SWPC noaa-scales, planetary K index, 10.7 cm flux (US gov, public domain), cached 30 min,…"
+],
+[
+"v2.3.63",
+"2026-11-29",
+"Feature",
+"(1) map/Tfr.kt: FAA TFRs from tfr.faa.gov (public domain): shapes from its geoserver WFS (TFR:V_TFR_LOC GeoJSON), kinds…"
+],
+[
+"v2.3.64",
+"2026-11-29",
+"Build",
+"Cause: the zip was unzipped over an older copy, so files v2.3.54 moved into folders (e.g"
+],
+[
+"v2.3.65",
+"2026-11-29",
+"Improvement",
+"27 . See Detector Version Log"
+],
+[
+"v2.3.66",
+"2026-11-29",
+"Feature",
+"(1) shared core QuietSpot (+QuietSpotTest, 5 tests): listen after 2 min stopped (phone GPS), watch once stopped 10 min…"
+],
+[
+"v2.3.67",
+"2026-11-29",
+"Feature",
+"28 (see Detector Version Log)"
+],
+[
+"v2.3.68",
+"2026-11-29",
+"Feature",
+"29 (Heltec V4 GPS module"
+],
+[
+"v2.3.69",
+"2026-11-29",
+"Fix",
+"30"
+],
+[
+"v2.3.70",
+"2026-11-29",
+"Feature",
+"Glovebox Hand over with nothing scanned opens Add document on the first missing (license first) instead of a message:…"
+],
+[
+"v2.3.71",
+"2026-11-29",
+"Design",
+"Glovebox Manage documents: ManageKindRow per kind (status line, Share, DropdownMenu with each doc show/edit,…"
+],
+[
+"v2.3.72",
+"2026-11-29",
+"Feature",
+"31 (see Detector Version Log)"
+],
+[
+"v2.3.73",
+"2026-11-29",
+"Improvement",
+"32 (offline log in flash, camp watch keeps running, everything logged while away"
+],
+[
+"v2.3.74",
+"2026-11-29",
+"Improvement",
+"33 (Heltec Wireless Tracker V2"
+],
+[
+"v2.3.75",
+"2026-11-29",
+"Feature",
+"Several detectors up to 4 at once (main one in DetectorLink + up to 3 more over Bluetooth in new DetectorFleet.kt),…"
+],
+[
+"v2.3.76",
+"2026-11-30",
+"Feature",
+"Build 2, MeshCore chat shared MeshCoreProto (companion protocol over Nordic UART"
+],
+[
+"v2.3.77",
+"2026-11-30",
+"Feature",
+"34 (see Detector Version Log)"
+],
+[
+"v2.3.78",
+"2026-11-30",
+"Feature",
+"35 (see Detector Version Log)"
+],
+[
+"v2.3.79",
+"2026-11-30",
+"Feature",
+"36 (see Detector Version Log)"
+],
+[
+"v2.3.80",
+"2026-11-30",
+"Improvement",
+"37 (see Detector Version Log)"
+],
+[
+"v2.3.81",
+"2026-11-30",
+"Feature",
+"38 (see Detector Version Log)"
+],
+[
+"v2.3.82",
+"2026-11-30",
+"Design",
+"address, blue #1E88E5 with 2 px otherwise"
+],
+[
+"v2.3.83",
+"2026-11-30",
+"Design",
+"(blue #1E88E5 body + lens cone, white edge, white record light)"
+],
+[
+"v2.3.84",
+"2026-11-30",
+"Fix",
+"DetectorAddons feeds TpmsBle.feedCorner only for live tpms lines (not catch-up replay)"
 ]
 ]

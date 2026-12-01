@@ -5386,5 +5386,299 @@
 "2026-11-30",
 "Fix",
 "DetectorAddons feeds TpmsBle.feedCorner only for live tpms lines (not catch-up replay)"
+],
+[
+"v2.3.85",
+"2026-11-30",
+"Fix",
+", falling back to autoConnect after a failure"
+],
+[
+"v2.3.86",
+"2026-11-30",
+"Feature",
+"1 MB Drive upload limit"
+],
+[
+"v2.3.87",
+"2026-11-30",
+"Design",
+"connection card, Heard nearby first (Clear map pins / Clear history buttons at its bottom"
+],
+[
+"v2.3.88",
+"2026-11-30",
+"Fix",
+"Detector page connection card is labelled \"Your detectors\" and is the drop-down on both screens (FleetBody: Alerts tab…"
+],
+[
+"v2.3.89",
+"2026-11-30",
+"Design",
+"Map \"N here\" list (several things under one tap): detector finds first under \"Heard nearby (n)\" drawn with the Detector…"
+],
+[
+"v2.3.90",
+"2026-11-30",
+"Design",
+"Carries Dash Detector fw 2.39 source (Detector Version Log row 67): the detector's screen uses the app's words, and…"
+],
+[
+"v2.3.91",
+"2026-11-30",
+"Feature",
+"Carries Dash Detector fw 2.40 (Detector Version Log row 69)"
+],
+[
+"v2.3.92",
+"2026-11-30",
+"Feature",
+"Carries Dash Detector fw 2.41 (Detector Version Log row 72)"
+],
+[
+"v2.3.93",
+"2026-11-30",
+"Feature",
+"Dual boot phase 2 Meshtastic setup over Bluetooth"
+],
+[
+"v2.3.94",
+"2026-11-30",
+"Feature",
+"Dual boot phase 3, carries Dash Detector fw 2.42 (Detector Version Log row 74)"
+],
+[
+"v2.3.95",
+"2026-11-30",
+"Feature",
+"Dual boot phase 4, carries Dash Detector fw 2.43 (Detector Version Log row 75)"
+],
+[
+"v2.3.96",
+"2026-11-30",
+"Feature",
+"Carries Dash Detector fw 2.44 (Detector Version Log row 76)"
+],
+[
+"v2.3.97",
+"2026-11-30",
+"Feature",
+"Carries Dash Detector fw 2.45 (Detector Version Log row 77)"
+],
+[
+"v2.3.98",
+"2026-11-30",
+"Fix",
+"Carries Dash Detector fw 2.46 (Detector Version Log row 78)"
+],
+[
+"v2.3.99",
+"2026-11-30",
+"Feature",
+"Carries Dash Detector fw 2.47 (Detector Version Log row 79)"
+],
+[
+"v2.4.0",
+"2026-11-30",
+"Release",
+"Version rollover (v2.3.99 -> v2.4.0)"
+],
+[
+"v2.4.1",
+"2026-11-30",
+"Feature",
+"Carries Dash Detector fw 2.49 (Detector Version Log row 81)"
+],
+[
+"v2.4.2",
+"2026-11-30",
+"Fix",
+"Carries Dash Detector fw 2.50 (Detector Version Log row 82): Detector . App code unchanged apart from the version"
+],
+[
+"v2.4.3",
+"2026-11-30",
+"Feature",
+"Carries Dash Detector fw 2.50 (unchanged)"
+],
+[
+"v2.4.4",
+"2026-11-30",
+"Fix",
+"Carries Dash Detector fw 2.50 (unchanged)"
+],
+[
+"v2.4.5",
+"2026-11-30",
+"Fix",
+"Carries Dash Detector fw 2.50 (unchanged)"
+],
+[
+"v2.4.6",
+"2026-11-30",
+"Fix",
+"Carries Dash Detector fw 2.50 (unchanged)"
+],
+[
+"v2.4.7",
+"2026-11-30",
+"Fix",
+"Carries Dash Detector fw 2.50 (unchanged)"
+],
+[
+"v2.4.8",
+"2026-11-30",
+"Build",
+"Carries Dash Detector fw 2.50 (unchanged"
+],
+[
+"v2.4.9",
+"2026-11-30",
+"Feature",
+"Carries Dash Detector fw 2.51 (Detector Version Log row 84)"
+],
+[
+"v2.4.10",
+"2026-11-30",
+"Feature",
+"Carries Dash Detector fw 2.52 (Detector Version Log row 87)"
+],
+[
+"v2.4.11",
+"2026-11-30",
+"Feature",
+"Carries Dash Detector fw 2.52 (unchanged)"
+],
+[
+"v2.4.12",
+"2026-11-30",
+"Fix",
+"Carries Dash Detector fw 2.53 (Detector Version Log row 96)"
+],
+[
+"v2.4.13",
+"2026-11-30",
+"Feature",
+"Carries Dash Detector fw 2.54 (Detector Version Log row 98)"
+],
+[
+"v2.4.14",
+"2026-11-30",
+"Fix",
+"Carries Dash Detector fw 2.54 (unchanged)"
+],
+[
+"v2.4.15",
+"2026-11-30",
+"Feature",
+"Carries Dash Detector fw 2.55 (Detector Version Log row 99): pass"
+],
+[
+"v2.4.16",
+"2026-11-30",
+"Fix",
+"Carries Dash Detector fw 2.56 (Detector Version Log row 100)"
+],
+[
+"v2.4.17",
+"2026-11-30",
+"Feature",
+"Carries Dash Detector fw 2.57 (Detector Version Log row 101)"
+],
+[
+"v2.4.18",
+"2026-11-30",
+"Feature",
+"Carries Dash Detector fw 2.58 (Detector Version Log row 103)"
+],
+[
+"v2.4.19",
+"2026-11-30",
+"Feature",
+"Carries Dash Detector fw 2.59 (Detector Version Log row 104)"
+],
+[
+"v2.4.20",
+"2026-11-30",
+"Feature",
+"Carries Dash Detector fw 2.59 (unchanged)"
+],
+[
+"v2.4.21",
+"2026-11-30",
+"Feature",
+"Carries Dash Detector fw 2.59 (unchanged)"
+],
+[
+"v2.4.22",
+"2026-11-30",
+"Feature",
+"Carries Dash Detector fw 2.59 (unchanged)"
+],
+[
+"v2.4.23",
+"2026-11-30",
+"Feature",
+"Carries Dash Detector fw 2.59 (unchanged)"
+],
+[
+"v2.4.24",
+"2026-11-30",
+"Feature",
+"Carries Dash Detector fw 2.59 (unchanged)"
+],
+[
+"v2.4.25",
+"2026-11-30",
+"Fix",
+"Carries Dash Detector fw 2.59 (FW_VERSION unchanged"
+],
+[
+"v2.4.26",
+"2026-11-30",
+"Feature",
+"Carries Dash Detector fw 2.60 (Detector Version Log row 107)"
+],
+[
+"v2.4.28",
+"2026-12-01",
+"Feature",
+"Carries Dash Detector fw 2.62 (Detector Version Log rows 109-110)"
+],
+[
+"v2.4.29",
+"2026-12-01",
+"Fix",
+"Carries Dash Detector fw 2.62 (unchanged)"
+],
+[
+"v2.4.30",
+"2026-12-01",
+"Fix",
+"Carries Dash Detector fw 2.63 (Detector Version Log row 112)"
+],
+[
+"v2.4.31",
+"2026-12-01",
+"Feature",
+"Carries Dash Detector fw 2.64 (Detector Version Log row 113)"
+],
+[
+"v2.4.32",
+"2026-12-01",
+"Fix",
+"Carries Dash Detector fw 2.64 (unchanged)"
+],
+[
+"v2.4.33",
+"2026-12-01",
+"Design",
+"Carries Dash Detector fw 2.64 (unchanged)"
+],
+[
+"v2.4.34",
+"2026-12-01",
+"Fix",
+"Carries Dash Detector fw 2.64 (unchanged)"
 ]
 ]

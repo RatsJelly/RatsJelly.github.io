@@ -73,7 +73,7 @@ details p{margin:2px 0 14px;color:var(--muted)}
 .policy h2{margin-top:44px;font-size:26px}.policy li{margin-bottom:8px;max-width:64ch}
 .toc{display:flex;gap:8px;overflow-x:auto;padding:4px 0 6px}.toc a{flex:none;padding:8px 14px;border-radius:99px;border:1px solid var(--line);background:#fff;text-decoration:none;color:var(--ink);font-size:14px}
 footer{background:var(--night);color:var(--nightmuted);font-size:15px}footer .wrap{display:flex;flex-wrap:wrap;gap:10px 28px;align-items:center}
-footer a{color:var(--nightink)}footer .brand{font-size:17px;margin-right:auto}footer .mark{width:28px;height:28px}
+footer a{color:var(--nightink)}footer .brand{font-size:17px;margin-right:auto}footer .tm{flex-basis:100%;margin:6px 0 0;font-size:12px;opacity:.75;max-width:none}footer .mark{width:28px;height:28px}
 .phone text{font-family:Inter,sans-serif}.t1{fill:#F3E6CF;font-size:16px;font-weight:600}.t2{fill:#BFAE95;font-size:11px}
 .gv{fill:#F3E6CF;font-size:24px;font-weight:600;text-anchor:middle}.gl{fill:#BFAE95;font-size:13px;text-anchor:middle}
 .big{fill:#F3E6CF;font-size:28px;font-weight:600}
@@ -84,16 +84,83 @@ footer a{color:var(--nightink)}footer .brand{font-size:17px;margin-right:auto}fo
 @media(max-width:600px){nav a{padding:10px 8px;font-size:14px}
 table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em}
 .stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;font-weight:600}.stack td:empty{display:none}}
+/* Tighter spacing, matched to the Dash Detector installer page (owner, 2026-12-01 5:18 AM: less empty space) */
+.band{padding:clamp(36px,4.5vw,64px) max(5vw,20px)}
+.band.hero{padding-top:clamp(32px,4.5vw,60px);padding-bottom:clamp(32px,4.5vw,60px)}
+.hero .wrap{gap:clamp(24px,4vw,56px)}
+h2{margin-bottom:10px}.eyebrow{margin-bottom:8px}.lead{margin-bottom:10px}
+.grid{gap:clamp(18px,2vw,26px) clamp(20px,3vw,36px)}
+.split{gap:clamp(24px,4vw,56px)}
+.feat p{font-size:15px;line-height:1.55}
+.facts{margin-top:clamp(24px,3vw,40px)}.facts div{padding:16px 20px 2px 0}
+.products{gap:16px}.product{gap:12px;padding:clamp(20px,2.4vw,28px)}
+.product .appicon,.product .ic{width:60px;height:60px;border-radius:14px}.product .ic{padding:13px}
+.caption{margin-top:8px}
+/* Supported radios dropdown, same pill-button style as the installer's What it finds */
+.rlist,.rlist[open]{grid-column:2;margin:10px 0 0;padding:0;border:0;background:none;position:relative}
+.rlist summary{cursor:pointer;list-style:none;display:inline-flex;align-items:center;gap:8px;min-height:34px;box-sizing:border-box;color:#3A2E22;font-size:14px;font-weight:600;padding:5px 14px;border:1.5px solid var(--accent);border-radius:99px;background:#FAF3E6;transition:background .15s,color .15s}
+.rlist summary::-webkit-details-marker{display:none}
+.rlist summary::after{content:"";width:7px;height:7px;border-right:1.6px solid currentColor;border-bottom:1.6px solid currentColor;transform:rotate(45deg) translateY(-2px)}
+.rlist summary:hover{background:#F3E6CF}.rlist summary,.rlist[open] summary{opacity:1;margin:0}.rlist[open] summary{background:#3A2E22;border-color:#3A2E22;color:#fff}.rlist[open] summary::after{transform:rotate(-135deg) translateY(-1px)}
+.rlist summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.rl-body{position:absolute;left:0;top:100%;z-index:20;width:min(340px,86vw);margin-top:6px;background:#fff;border:1px solid #D8C6AA;border-radius:12px;padding:12px 16px;box-shadow:0 10px 28px rgba(20,17,16,.14)}
+.rl-body ul{list-style:none;margin:0;padding:0}.rl-body li{font-size:14.5px;line-height:1.4;padding:2px 0;margin:0;color:var(--ink);display:flex;align-items:center}
+.rl-h{margin:8px 0 4px;font-size:12.5px;font-weight:600;letter-spacing:.03em;text-transform:uppercase;color:var(--accent)}.rl-h:first-child{margin-top:0}
+.rl-note{margin:10px 0 0;font-size:13px;line-height:1.45;color:var(--muted)}
+.rl-body .pill{margin:0 0 0 8px}
+@media(max-width:600px){.rl-body{position:static;width:auto;box-shadow:none}}
+.pill.ok{font-size:11.5px;padding:1px 8px;margin-left:6px;background:#E7F0E4;border-color:#C9DCC3;color:#2F5A2A}
+/* Recommended setups (owner, 2026-12-01 9:35 AM) */
+.picks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}@media(max-width:560px){.picks{grid-template-columns:1fr}}
+.pick{display:flex;flex-direction:column;align-items:flex-start;gap:6px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px 20px}
+.pick h3{font-size:18px;margin:0}.pick p{margin:0;color:var(--muted);font-size:15px;line-height:1.5}
+.pk-l{font-size:12.5px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--accent)}
+.pick .pk-p{color:var(--ink);font-size:14px}.pick .pill{margin:0 6px 0 0}.pick .pills{margin-top:auto;padding-top:6px;display:flex;flex-wrap:wrap;gap:6px}
+.pick:first-child{border-color:#D8C6AA}
+.need{margin:0;color:var(--muted);max-width:72ch}.need .avoid{display:block;margin-top:6px;color:var(--ink);font-weight:600}.need span{display:block;margin-top:4px;font-size:15px}
+.setups-note{margin:0 0 16px;color:var(--muted);max-width:72ch}.setups-note b{color:var(--ink)}
+.pick .pk-new{color:var(--muted)}
+/* What it finds on the setup cards, same look as the installer */
+.pick .pills{margin-top:auto}
+.pick .frow{display:flex;align-items:center;gap:10px;position:relative;align-self:stretch;margin-top:10px;padding-top:10px;border-top:1px solid var(--line)}
+.finds,.finds[open]{border:0;padding:0;margin:0;position:static}
+.finds summary{cursor:pointer;list-style:none;display:inline-flex;align-items:center;gap:8px;min-height:34px;box-sizing:border-box;color:#3A2E22;font-size:14px;font-weight:600;padding:5px 14px;border:1.5px solid var(--accent);border-radius:99px;background:#FAF3E6;transition:background .15s,color .15s}
+.finds summary::-webkit-details-marker{display:none}
+.finds summary::after{content:"";width:7px;height:7px;border-right:1.6px solid currentColor;border-bottom:1.6px solid currentColor;transform:rotate(45deg) translateY(-2px)}
+.finds summary:hover{background:#F3E6CF}.finds[open] summary{background:#3A2E22;border-color:#3A2E22;color:#fff}.finds[open] summary::after{transform:rotate(-135deg) translateY(-1px)}
+.finds summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.fbody{position:absolute;left:-21px;right:-21px;top:100%;z-index:20;margin-top:6px;background:#fff;border:1px solid #D8C6AA;border-radius:12px;padding:12px 14px 14px;box-shadow:0 10px 28px rgba(20,17,16,.14)}
+.fbody .flbl{margin:8px 0 6px;font-size:12px;line-height:1.3;max-width:none;font-weight:600;letter-spacing:.02em;color:var(--muted)}.fbody .flbl:first-child{margin-top:0}
+.fchips{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
+.fchips li{font-size:12.5px;line-height:1.35;padding:4px 9px;border-radius:99px}
+.f-all li{border:1px solid var(--line);color:var(--muted);background:#fff}.f-lora li{background:#F3E6CF;color:#3A2E22;font-weight:600}.f-sub li{background:#E3EBDD;color:#2F3A2A;font-weight:600}
+.fdots{display:inline-flex;gap:5px;align-items:center}
+.fdots i,.legend i{width:14px;height:14px;border-radius:99px;display:inline-block;border:1px solid #D9D4CC;background:#fff}
+.fdots .d-lora,.legend .d-lora{background:#F3E6CF;border-color:#D8C6AA}.fdots .d-sub,.legend .d-sub{background:#E3EBDD;border-color:#BFCFB5}
+.legend{display:flex;flex-wrap:wrap;gap:8px 18px;margin:0 0 16px;font-size:13.5px;color:var(--muted)}.legend span{display:inline-flex;align-items:center;gap:6px}
+.pick:has(details[open]){position:relative;z-index:20}
+@media(max-width:600px){.fbody{position:static;box-shadow:none}}
+/* Alternative toggle on Recommended setup cards */
+.alt,.alt[open]{align-self:stretch;margin:6px 0 0;padding:0;border:1px solid var(--line);border-radius:10px;background:#FBFAF8}
+.alt summary{cursor:pointer;list-style:none;display:grid;grid-template-columns:1fr auto;align-items:center;column-gap:10px;min-height:40px;padding:8px 12px;font-size:14.5px;font-weight:600;color:var(--ink)}.alt-l{grid-column:1}.alt-n{grid-column:1}
+.alt summary::-webkit-details-marker{display:none}
+.alt summary::after{content:"";grid-column:2;grid-row:1/span 2;width:7px;height:7px;border-right:1.6px solid var(--accent);border-bottom:1.6px solid var(--accent);transform:rotate(45deg) translateY(-2px);transition:transform .15s}
+.alt[open] summary::after{transform:rotate(-135deg) translateY(-1px)}
+.alt summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:10px}
+.alt-l{font-size:11.5px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--accent)}
+.alt-b{padding:0 12px 12px}.alt-b ul{margin:0 0 8px;padding-left:18px;color:var(--muted);font-size:14px;line-height:1.5}
+.alt-b .alt-g{margin:0 0 8px;font-size:13.5px;color:var(--ink)}.alt-b .alt-s{margin:0;display:flex;align-items:center;gap:10px;flex-wrap:wrap}.alt-b .alt-s .pill{margin:0}
+@media(prefers-reduced-motion:reduce){.alt summary::after{transition:none}}
 @media(prefers-reduced-motion:no-preference){.rise{animation:rise .4s ease-out both}@keyframes rise{from{transform:translateY(14px);opacity:0}}}
 </style>
 <script>document.addEventListener('DOMContentLoaded',()=>{for(const c of document.querySelectorAll('.stack td')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}})</script>
 </head><body>
-<header class="top"><div class="wrap"><a class="brand" href="index.html"><svg class="mark" viewBox="0 0 200 200" aria-hidden="true" fill="none" stroke="#E8D0A6" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"><path d="M22,170 L40,104 L56,36 L88,76 L112,76 L144,36 L160,104 L178,170 Z"/><path d="M70,114 L90,120 M130,114 L110,120"/></svg> Rockcat Labs</a><nav aria-label="Main"><a href="privacy.html">Privacy</a></nav></div></header>
-
+<header class="top"><div class="wrap"><a class="brand" href="index.html"><svg class="mark" viewBox="0 0 200 200" aria-hidden="true" fill="none" stroke="#E8D0A6" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"><path d="M22,170 L40,104 L56,36 L88,76 L112,76 L144,36 L160,104 L178,170 Z"/><path d="M70,114 L90,120 M130,114 L110,120"/></svg> Rockcat Labs</a><nav aria-label="Main"><a href="trail-dash.html">Trail Dash</a><a href="detector.html">Detector</a><a href="radios.html">Radios</a><a href="support.html">Support</a><a href="privacy.html">Privacy</a><a href="versions.html">About</a></nav></div></header>
+<div class="notice" role="note"><div class="wrap"><b>Coming soon.</b> Trail Dash and the Dash Detector are not yet available.</div></div>
 <main><section class="band" style="min-height:50vh"><div class="wrap"><h1>Off the map</h1>
 <p class="lead">That page isn't here. Try the <a href="index.html">home page</a> or <a href="support.html">support</a>.</p></div></section></main>
 <footer class="band"><div class="wrap"><a class="brand" href="index.html"><svg class="mark" viewBox="0 0 200 200" aria-hidden="true" fill="none" stroke="#E8D0A6" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"><path d="M22,170 L40,104 L56,36 L88,76 L112,76 L144,36 L160,104 L178,170 Z"/><path d="M70,114 L90,120 M130,114 L110,120"/></svg> Rockcat Labs</a>
-<a href="mailto:rockcatlabs@gmail.com">rockcatlabs@gmail.com</a><a href="https://github.com/RatsJelly/trail-dash">GitHub</a><a href="privacy.html">Privacy</a><span>© 2026 Rockcat Labs</span></div></footer>
+<a href="mailto:rockcatlabs@gmail.com">rockcatlabs@gmail.com</a><a href="https://github.com/RatsJelly/trail-dash">GitHub</a><a href="privacy.html">Privacy</a><span>© 2026 Rockcat Labs</span><p class="tm">Meshtastic® is a registered trademark of Meshtastic LLC. Rockcat Labs is not affiliated with or endorsed by Meshtastic.</p></div></footer>
 <script>{
 for(const a of document.querySelectorAll('a[href^="mailto:"]')){a.addEventListener('click',()=>{const t=a.href.slice(7).split('?')[0];
  try{navigator.clipboard.writeText(t).then(()=>{let n=a.nextElementSibling;if(!n||!n.classList.contains('copied')){n=document.createElement('span');n.className='copied';a.after(n)}

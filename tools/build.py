@@ -8,7 +8,7 @@ Site version is in SITE_VERSION; bump it on every change.
 import math, os, html, json
 import versions_page
 
-SITE_VERSION = "1.11.3"
+SITE_VERSION = "1.12.0"
 # Set True once rockcatlabs.com is bought and verified in GitHub: writes the CNAME file for the custom domain.
 USE_DOMAIN = True
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -16,6 +16,8 @@ EMAIL = "rockcatlabs@gmail.com"
 # Web3Forms access key for the support form (public by design; messages go to EMAIL). Empty = the form opens the visitor's email app instead.
 WEB3FORMS_KEY = ""
 GITHUB = "https://github.com/RatsJelly/trail-dash"
+FLASHER = "https://rockcatlabs.com/trail-dash/"
+CHIRP = "https://www.chirpmyradio.com/"  # Dash Detector web installer (web-flasher branch, /docs)
 
 # ---------------------------------------------------------------- drawings
 def topo(cx, cy, n, r0, step, seed, stroke, op, sx=1.0, sy=0.62):
@@ -151,7 +153,7 @@ PHONE = ('<svg class="scene phone" viewBox="0 0 660 340" role="img" aria-label="
       372 + i * 44, '#F07A52' if i in (0, 3) else '#2E251E', 391 + i * 44, '#141110' if i in (0, 3) else '#BFA175') for i in range(6)) +
   '</g></svg>')
 
-DETECTOR = ('<svg class="scene" viewBox="0 -28 600 408" role="img" aria-label="The Trail Dash Detector case with its two antennas, picking up a tracker, a drone and a camera">'
+DETECTOR = ('<svg class="scene" viewBox="0 -28 600 408" role="img" aria-label="The Dash Detector case with its two antennas, picking up a tracker, a drone and a camera">'
   + topo(300, 210, 7, 40, 30, 2.1, '#E8D0A6', .12, 1.3, .8) +
   # radio waves
   ''.join('<path d="M%d,150 A%d,%d 0 0 1 %d,150" fill="none" stroke="#F07A52" stroke-opacity="%.2f" stroke-width="5" stroke-linecap="round"/>' % (
@@ -196,6 +198,9 @@ ICONS = {
   'glove': ic('<rect x="4" y="9" width="24" height="18" rx="3"/><path d="M4 15 H28"/><rect x="13" y="13" width="6" height="5" rx="1"/><path d="M11 9 V6 H21 V9"/>'),
   'detector': ic('<path d="M16 4 L26 8 V15 C26 22 21 26.5 16 28.5 C11 26.5 6 22 6 15 V8 Z"/><path d="M11 15 C13.5 12.5 18.5 12.5 21 15"/><path d="M13.5 18 C15 16.8 17 16.8 18.5 18"/><path d="M16 21 V21.01"/>'),
   'lock': ic('<rect x="7" y="14" width="18" height="13" rx="3"/><path d="M11 14 V10 A5 5 0 0 1 21 10 V14"/>'),
+  'phone': ic('<rect x="9" y="3" width="14" height="26" rx="3"/><path d="M14 25 H18"/><path d="M13 12 L15.5 14.5 L20 10"/>'),
+  'bell': ic('<path d="M8 22 V15 A8 8 0 0 1 24 15 V22 L26 24 H6 Z"/><path d="M13.5 27 A2.5 2.5 0 0 0 18.5 27"/><path d="M16 4 V7"/>'),
+  'shield': ic('<path d="M16 4 L26 8 V15 C26 22 21 26.5 16 28.5 C11 26.5 6 22 6 15 V8 Z"/><path d="M11.5 16 L14.5 19 L20.5 12.5"/>'),
   'code': ic('<path d="M11 9 L4 16 L11 23 M21 9 L28 16 L21 23 M18 6 L14 26"/>'),
   'check': ic('<circle cx="16" cy="16" r="12"/><path d="M10 16.5 L14 20.5 L22 12"/>'),
   'mail': ic('<rect x="4" y="8" width="24" height="17" rx="3"/><path d="M5 10 L16 18 L27 10"/>'),
@@ -209,9 +214,9 @@ ICONS = {
   'people': ic('<circle cx="12" cy="10" r="4"/><path d="M4 27 C4 20 8 17 12 17 C16 17 20 20 20 27"/><circle cx="23" cy="12" r="3"/><path d="M20 18.5 C21 18 22 18 23 18 C26 18 28 21 28 26"/>'),
   'scan': ic('<path d="M4 26 H28"/><path d="M7 22 V18 M11 22 V12 M15 22 V6 M19 22 V14 M23 22 V9 M27 22 V19"/>'),
   'sat': ic('<rect x="12" y="12" width="8" height="8" rx="1" transform="rotate(45 16 16)"/><path d="M10 10 L5 5 M8.5 4 L4 8.5 M22 22 L27 27 M23.5 28 L28 23.5"/><path d="M21 4 A7 7 0 0 1 28 11"/>'),
-  'tower': ic('<path d="M16 9 L11 29 M16 9 L21 29 M13 21 H19 M12 25 H20"/><circle cx="16" cy="7" r="1.6"/><path d="M10 3 A8 8 0 0 0 10 11 M22 3 A8 8 0 0 1 22 11"/>'),
-  'aprs': ic('<path d="M14 29 C14 29 6 21 6 15 A8 8 0 0 1 22 15 C22 21 14 29 14 29 Z"/><circle cx="14" cy="15" r="2.6"/><path d="M23 4 A7 7 0 0 1 28 10 M21 7.5 A3.5 3.5 0 0 1 24.5 11"/>'),
-  'trigger': ic('<circle cx="6.5" cy="16" r="3.5"/><path d="M10 16 H18.5"/><path d="M24.5 5 L18.5 16 L26 17.5 L20 28"/>'),
+  'tower': ic('<path d="M16 9 L11 29 M16 9 L21 29 M13 21 H19 M12 25 H20"/><circle cx="16" cy="7" r="1.6"/><path d="M12.6 4.2 A4.4 4.4 0 0 0 12.6 9.8 M19.4 4.2 A4.4 4.4 0 0 1 19.4 9.8 M9.3 1.8 A8.4 8.4 0 0 0 9.3 12.2 M22.7 1.8 A8.4 8.4 0 0 1 22.7 12.2"/>'),
+  'aprs': ic('<g stroke-width="2.2"><g transform="translate(-1.6 -6.4) scale(1.3)" stroke-width="1.7"><path d="M5 27.36 C5 27.36 1.6 23.79 1.6 20.9 A3.4 3.4 0 0 1 8.4 20.9 C8.4 23.79 5 27.36 5 27.36 Z"/><circle cx="5" cy="20.9" r="1.12" fill="currentColor" stroke="none"/></g><g transform="translate(10.8 1.2) scale(0.95)" stroke-width="2.2"><path d="M12 9.5 L12 21"/><path d="M10.4 7.3a1.6 1.6 0 1 0 3.2 0a1.6 1.6 0 1 0 -3.2 0Z" fill="currentColor" stroke="none"/><path d="M8.6 4.3a4.7 4.7 0 0 0 0 6"/><path d="M15.4 4.3a4.7 4.7 0 0 1 0 6"/><path d="M5.6 2a8.6 8.6 0 0 0 0 10.6"/><path d="M18.4 2a8.6 8.6 0 0 1 0 10.6"/></g><path d="M4.9 14.4 C5.6 10.6 9.4 8.6 14.6 8.4" stroke-width="2" stroke-dasharray="0.1 2.25"/></g>'),
+  'trigger': ic('<circle cx="7" cy="17" r="3.8" stroke-width="2"/><path d="M10.8 17 H17.8 L23 6.5 M26.8 13.5 L21.4 24.5" stroke-width="2"/>'),
   'campwatch': ic('<path d="M12.5 5 L27 28.2 M19.5 5 L5 28.2 M3 28.8 H29" stroke-width="2.2"/><path d="M16 17.8 L18.5 18.8 V22.2 C18.5 24.4 17.5 25.9 16 26.8 C14.5 25.9 13.5 24.4 13.5 22.2 V18.8 Z" stroke-width="1.5"/><path d="M3.6 10.5 A9 9 0 0 0 3.6 20.5 M6.6 12.7 A5 5 0 0 0 6.6 18.3 M28.4 10.5 A9 9 0 0 1 28.4 20.5 M25.4 12.7 A5 5 0 0 1 25.4 18.3" stroke-width="2"/>'),
   'chip': ic('<rect x="8" y="8" width="16" height="16" rx="2"/><path d="M12 4 V8 M16 4 V8 M20 4 V8 M12 24 V28 M16 24 V28 M20 24 V28 M4 12 H8 M4 20 H8 M24 12 H28 M24 20 H28"/>'),
 }
@@ -286,7 +291,7 @@ details p{margin:2px 0 14px;color:var(--muted)}
 .policy h2{margin-top:44px;font-size:26px}.policy li{margin-bottom:8px;max-width:64ch}
 .toc{display:flex;gap:8px;overflow-x:auto;padding:4px 0 6px}.toc a{flex:none;padding:8px 14px;border-radius:99px;border:1px solid var(--line);background:#fff;text-decoration:none;color:var(--ink);font-size:14px}
 footer{background:var(--night);color:var(--nightmuted);font-size:15px}footer .wrap{display:flex;flex-wrap:wrap;gap:10px 28px;align-items:center}
-footer a{color:var(--nightink)}footer .brand{font-size:17px;margin-right:auto}footer .mark{width:28px;height:28px}
+footer a{color:var(--nightink)}footer .brand{font-size:17px;margin-right:auto}footer .tm{flex-basis:100%;margin:6px 0 0;font-size:12px;opacity:.75;max-width:none}footer .mark{width:28px;height:28px}
 .phone text{font-family:Inter,sans-serif}.t1{fill:#F3E6CF;font-size:16px;font-weight:600}.t2{fill:#BFAE95;font-size:11px}
 .gv{fill:#F3E6CF;font-size:24px;font-weight:600;text-anchor:middle}.gl{fill:#BFAE95;font-size:13px;text-anchor:middle}
 .big{fill:#F3E6CF;font-size:28px;font-weight:600}
@@ -297,18 +302,85 @@ footer a{color:var(--nightink)}footer .brand{font-size:17px;margin-right:auto}fo
 @media(max-width:600px){nav a{padding:10px 8px;font-size:14px}
 table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em}
 .stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;font-weight:600}.stack td:empty{display:none}}
+/* Tighter spacing, matched to the Dash Detector installer page (owner, 2026-12-01 5:18 AM: less empty space) */
+.band{padding:clamp(36px,4.5vw,64px) max(5vw,20px)}
+.band.hero{padding-top:clamp(32px,4.5vw,60px);padding-bottom:clamp(32px,4.5vw,60px)}
+.hero .wrap{gap:clamp(24px,4vw,56px)}
+h2{margin-bottom:10px}.eyebrow{margin-bottom:8px}.lead{margin-bottom:10px}
+.grid{gap:clamp(18px,2vw,26px) clamp(20px,3vw,36px)}
+.split{gap:clamp(24px,4vw,56px)}
+.feat p{font-size:15px;line-height:1.55}
+.facts{margin-top:clamp(24px,3vw,40px)}.facts div{padding:16px 20px 2px 0}
+.products{gap:16px}.product{gap:12px;padding:clamp(20px,2.4vw,28px)}
+.product .appicon,.product .ic{width:60px;height:60px;border-radius:14px}.product .ic{padding:13px}
+.caption{margin-top:8px}
+/* Supported radios dropdown, same pill-button style as the installer's What it finds */
+.rlist,.rlist[open]{grid-column:2;margin:10px 0 0;padding:0;border:0;background:none;position:relative}
+.rlist summary{cursor:pointer;list-style:none;display:inline-flex;align-items:center;gap:8px;min-height:34px;box-sizing:border-box;color:#3A2E22;font-size:14px;font-weight:600;padding:5px 14px;border:1.5px solid var(--accent);border-radius:99px;background:#FAF3E6;transition:background .15s,color .15s}
+.rlist summary::-webkit-details-marker{display:none}
+.rlist summary::after{content:"";width:7px;height:7px;border-right:1.6px solid currentColor;border-bottom:1.6px solid currentColor;transform:rotate(45deg) translateY(-2px)}
+.rlist summary:hover{background:#F3E6CF}.rlist summary,.rlist[open] summary{opacity:1;margin:0}.rlist[open] summary{background:#3A2E22;border-color:#3A2E22;color:#fff}.rlist[open] summary::after{transform:rotate(-135deg) translateY(-1px)}
+.rlist summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.rl-body{position:absolute;left:0;top:100%;z-index:20;width:min(340px,86vw);margin-top:6px;background:#fff;border:1px solid #D8C6AA;border-radius:12px;padding:12px 16px;box-shadow:0 10px 28px rgba(20,17,16,.14)}
+.rl-body ul{list-style:none;margin:0;padding:0}.rl-body li{font-size:14.5px;line-height:1.4;padding:2px 0;margin:0;color:var(--ink);display:flex;align-items:center}
+.rl-h{margin:8px 0 4px;font-size:12.5px;font-weight:600;letter-spacing:.03em;text-transform:uppercase;color:var(--accent)}.rl-h:first-child{margin-top:0}
+.rl-note{margin:10px 0 0;font-size:13px;line-height:1.45;color:var(--muted)}
+.rl-body .pill{margin:0 0 0 8px}
+@media(max-width:600px){.rl-body{position:static;width:auto;box-shadow:none}}
+.pill.ok{font-size:11.5px;padding:1px 8px;margin-left:6px;background:#E7F0E4;border-color:#C9DCC3;color:#2F5A2A}
+/* Recommended setups (owner, 2026-12-01 9:35 AM) */
+.picks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}@media(max-width:560px){.picks{grid-template-columns:1fr}}
+.pick{display:flex;flex-direction:column;align-items:flex-start;gap:6px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px 20px}
+.pick h3{font-size:18px;margin:0}.pick p{margin:0;color:var(--muted);font-size:15px;line-height:1.5}
+.pk-l{font-size:12.5px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--accent)}
+.pick .pk-p{color:var(--ink);font-size:14px}.pick .pill{margin:0 6px 0 0}.pick .pills{margin-top:auto;padding-top:6px;display:flex;flex-wrap:wrap;gap:6px}
+.pick:first-child{border-color:#D8C6AA}
+.need{margin:0;color:var(--muted);max-width:72ch}.need .avoid{display:block;margin-top:6px;color:var(--ink);font-weight:600}.need span{display:block;margin-top:4px;font-size:15px}
+.setups-note{margin:0 0 16px;color:var(--muted);max-width:72ch}.setups-note b{color:var(--ink)}
+.pick .pk-new{color:var(--muted)}
+/* What it finds on the setup cards, same look as the installer */
+.pick .pills{margin-top:auto}
+.pick .frow{display:flex;align-items:center;gap:10px;position:relative;align-self:stretch;margin-top:10px;padding-top:10px;border-top:1px solid var(--line)}
+.finds,.finds[open]{border:0;padding:0;margin:0;position:static}
+.finds summary{cursor:pointer;list-style:none;display:inline-flex;align-items:center;gap:8px;min-height:34px;box-sizing:border-box;color:#3A2E22;font-size:14px;font-weight:600;padding:5px 14px;border:1.5px solid var(--accent);border-radius:99px;background:#FAF3E6;transition:background .15s,color .15s}
+.finds summary::-webkit-details-marker{display:none}
+.finds summary::after{content:"";width:7px;height:7px;border-right:1.6px solid currentColor;border-bottom:1.6px solid currentColor;transform:rotate(45deg) translateY(-2px)}
+.finds summary:hover{background:#F3E6CF}.finds[open] summary{background:#3A2E22;border-color:#3A2E22;color:#fff}.finds[open] summary::after{transform:rotate(-135deg) translateY(-1px)}
+.finds summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.fbody{position:absolute;left:-21px;right:-21px;top:100%;z-index:20;margin-top:6px;background:#fff;border:1px solid #D8C6AA;border-radius:12px;padding:12px 14px 14px;box-shadow:0 10px 28px rgba(20,17,16,.14)}
+.fbody .flbl{margin:8px 0 6px;font-size:12px;line-height:1.3;max-width:none;font-weight:600;letter-spacing:.02em;color:var(--muted)}.fbody .flbl:first-child{margin-top:0}
+.fchips{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
+.fchips li{font-size:12.5px;line-height:1.35;padding:4px 9px;border-radius:99px}
+.f-all li{border:1px solid var(--line);color:var(--muted);background:#fff}.f-lora li{background:#F3E6CF;color:#3A2E22;font-weight:600}.f-sub li{background:#E3EBDD;color:#2F3A2A;font-weight:600}
+.fdots{display:inline-flex;gap:5px;align-items:center}
+.fdots i,.legend i{width:14px;height:14px;border-radius:99px;display:inline-block;border:1px solid #D9D4CC;background:#fff}
+.fdots .d-lora,.legend .d-lora{background:#F3E6CF;border-color:#D8C6AA}.fdots .d-sub,.legend .d-sub{background:#E3EBDD;border-color:#BFCFB5}
+.legend{display:flex;flex-wrap:wrap;gap:8px 18px;margin:0 0 16px;font-size:13.5px;color:var(--muted)}.legend span{display:inline-flex;align-items:center;gap:6px}
+.pick:has(details[open]){position:relative;z-index:20}
+@media(max-width:600px){.fbody{position:static;box-shadow:none}}
+/* Alternative toggle on Recommended setup cards */
+.alt,.alt[open]{align-self:stretch;margin:6px 0 0;padding:0;border:1px solid var(--line);border-radius:10px;background:#FBFAF8}
+.alt summary{cursor:pointer;list-style:none;display:grid;grid-template-columns:1fr auto;align-items:center;column-gap:10px;min-height:40px;padding:8px 12px;font-size:14.5px;font-weight:600;color:var(--ink)}.alt-l{grid-column:1}.alt-n{grid-column:1}
+.alt summary::-webkit-details-marker{display:none}
+.alt summary::after{content:"";grid-column:2;grid-row:1/span 2;width:7px;height:7px;border-right:1.6px solid var(--accent);border-bottom:1.6px solid var(--accent);transform:rotate(45deg) translateY(-2px);transition:transform .15s}
+.alt[open] summary::after{transform:rotate(-135deg) translateY(-1px)}
+.alt summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:10px}
+.alt-l{font-size:11.5px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--accent)}
+.alt-b{padding:0 12px 12px}.alt-b ul{margin:0 0 8px;padding-left:18px;color:var(--muted);font-size:14px;line-height:1.5}
+.alt-b .alt-g{margin:0 0 8px;font-size:13.5px;color:var(--ink)}.alt-b .alt-s{margin:0;display:flex;align-items:center;gap:10px;flex-wrap:wrap}.alt-b .alt-s .pill{margin:0}
+@media(prefers-reduced-motion:reduce){.alt summary::after{transition:none}}
 @media(prefers-reduced-motion:no-preference){.rise{animation:rise .4s ease-out both}@keyframes rise{from{transform:translateY(14px);opacity:0}}}
 """
 
-NOTICE = '<div class="notice" role="note"><div class="wrap"><b>Coming soon.</b> Trail Dash and the Trail Dash Detector are not yet available.</div></div>'
+NOTICE = '<div class="notice" role="note"><div class="wrap"><b>Coming soon.</b> Trail Dash and the Dash Detector are not yet available.</div></div>'
 
 # OFFLINE: the owner took the site offline (Nov 29 2026). Every page shows a
 # "coming soon" placeholder except privacy.html, which Google Play needs.
 # Set to False and rebuild to bring the full site back.
-OFFLINE = True
+OFFLINE = False
 OFFLINE_BODY = """<section class="band"><div class="wrap" style="text-align:center;padding:88px 0 96px">
 <h1>Rockcat Labs</h1>
-<p class="lead" style="margin:14px auto 0;max-width:560px">Trail Dash and the Trail Dash Detector are coming soon. The full website will return closer to launch.</p>
+<p class="lead" style="margin:14px auto 0;max-width:560px">Trail Dash and the Dash Detector are coming soon. The full website will return closer to launch.</p>
 <p style="margin:22px auto 0">Questions? <a href="mailto:%s">%s</a></p>
 <div class="btns" style="justify-content:center;margin-top:24px"><a class="btn" href="privacy.html">Privacy policy</a></div>
 </div></section>"""
@@ -341,7 +413,7 @@ def shell(fname, title, desc, body, extra_js="", base=""):
 %s
 <main>%s</main>
 <footer class="band"><div class="wrap"><a class="brand" href="index.html">%s Rockcat Labs</a>
-<a href="mailto:%s">%s</a><a href="%s">GitHub</a><a href="privacy.html">Privacy</a><span>© 2026 Rockcat Labs</span></div></footer>
+<a href="mailto:%s">%s</a><a href="%s">GitHub</a><a href="privacy.html">Privacy</a><span>© 2026 Rockcat Labs</span><p class="tm">Meshtastic® is a registered trademark of Meshtastic LLC. Rockcat Labs is not affiliated with or endorsed by Meshtastic.</p></div></footer>
 <script>{
 for(const a of document.querySelectorAll('a[href^="mailto:"]')){a.addEventListener('click',()=>{const t=a.href.slice(7).split('?')[0];
  try{navigator.clipboard.writeText(t).then(()=>{let n=a.nextElementSibling;if(!n||!n.classList.contains('copied')){n=document.createElement('span');n.className='copied';a.after(n)}
@@ -355,17 +427,62 @@ def copyrow(cls=""):
     return '<div class="copyrow %s">%s<a href="mailto:%s">%s</a></div>' % (cls, ICONS['mail'], EMAIL, EMAIL)
 
 def feats(items):
-    return '<div class="grid">' + "".join('<div class="feat">%s<h3>%s</h3><p>%s</p></div>' % (ICONS[i], h, p) for i, h, p in items) + '</div>'
+    # an item may carry a 4th part: extra HTML under the text (e.g. a Supported radios dropdown)
+    return '<div class="grid">' + "".join('<div class="feat">%s<h3>%s</h3><p>%s</p>%s</div>' % (ICONS[t[0]], t[1], t[2], t[3] if len(t) > 3 else "") for t in items) + '</div>'
+
+def radio_list(groups, note=""):
+    """'Supported radios' dropdown (owner, 2026-12-01 9:26 AM). groups: [(heading or None, [(name, tested), ...])].
+    Lists come from the app's RigModels (v2.4.40): Cap.SCAN for the scanner, the control head for control."""
+    body = ""
+    for head, radios in groups:
+        if head: body += '<p class="rl-h">%s</p>' % head
+        body += '<ul>' + "".join('<li>%s%s</li>' % (n, ' <span class="pill ok">Tested</span>' if t else '') for n, t in radios) + '</ul>'
+    return ('<details class="rlist"><summary>Supported radios</summary><div class="rl-body">%s'
+            '%s</div></details>' % (body, ('<p class="rl-note">%s</p>' % note) if note else ""))
+
+FINDS_ALL = ["Trackers that follow you", "Drones and hidden cameras", "Wi-Fi attacks and jamming", "Card skimmers", "Police and surveillance gear", "Camp watch", "SOS and off-grid messages via Meshtastic", "Updates from your phone"]
+FINDS_LORA = ["Mesh radios", "LoRa trackers", "900 MHz jamming", "Offline texting over its own LoRa radio (Beta)"]
+FINDS_SUB = ["Key fobs", "Tire and 433 MHz sensors", "Tripwires on door and window sensors", "315 / 433 / 900 MHz activity and jamming"]
+
+def setup_alt(name, facts, get, status, lora, sub, label="Alternative"):
+    """'Alternative' toggle on a Recommended setup card: a down arrow opens what that unit has."""
+    dots = '<span class="fdots" aria-hidden="true"><i class="d-all"></i>%s%s</span>' % ('<i class="d-lora"></i>' if lora else "", '<i class="d-sub"></i>' if sub else "")
+    return ('<details class="alt"><summary><span class="alt-l">%s</span><span class="alt-n">%s</span></summary><div class="alt-b"><ul>%s</ul>'
+            '<p class="alt-g">%s</p><p class="alt-s"><span class="pill%s">%s</span>%s</p></div></details>') % (label, name, "".join("<li>%s</li>" % f for f in facts), get, " ok" if status == "Tested" else "", status, dots)
+
+def setup_finds(lora, sub):
+    """'What it finds' button with colour dots for a Recommended setup card (owner, 2026-12-01 9:42 AM); same lists and colours as the installer."""
+    chips = lambda items, c: '<ul class="fchips %s">%s</ul>' % (c, "".join("<li>%s</li>" % x for x in items))
+    body = '<p class="flbl">Every board</p>' + chips(FINDS_ALL, "f-all")
+    if lora: body += '<p class="flbl">LoRa radio adds</p>' + chips(FINDS_LORA, "f-lora")
+    if sub: body += '<p class="flbl">Sub-GHz radio adds</p>' + chips(FINDS_SUB, "f-sub")
+    label = "Every board's finds" + (" plus LoRa" if lora else "") + (" plus sub-GHz" if sub else "")
+    dots = '<span class="fdots" role="img" aria-label="%s"><i class="d-all"></i>%s%s</span>' % (label, '<i class="d-lora"></i>' if lora else "", '<i class="d-sub"></i>' if sub else "")
+    return '<div class="frow"><details class="finds"><summary>What it finds</summary><div class="fbody">%s</div></details>%s</div>' % (body, dots)
+
+SCAN_RADIOS = [(None, [("Kenwood TH-D75A/E", True), ("Kenwood TH-D74A/E", False), ("Kenwood TH-D72A/E", False), ("Kenwood TM-D710G/GA", False),
+    ("Kenwood TM-V71A", False), ("Icom ID-52A Plus", False), ("Icom ID-51A Plus2", False), ("Icom ID-50A", False), ("Icom ID-5100A", False),
+    ("Icom IC-705", False), ("Icom IC-9700", False), ("Yaesu FT-991A", False), ("Elecraft KX2 / KX3 / K3", False)])]
+# v2.4.42 RigModels: Cap.APRS / Cap.WINLINK (radios with a built-in TNC, or a KISS TNC); satellites use Cap.SCAN like the scanner
+APRS_RADIOS = [(None, [("Kenwood TH-D75A/E", True), ("Kenwood TH-D74A/E", False), ("Kenwood TH-D72A/E", False), ("Kenwood TM-D710G/GA", False),
+    ("KISS TNC (Mobilinkd TNC3 or other)", False)])]
+WINLINK_RADIOS = [(None, [("Kenwood TH-D75A/E", True), ("Kenwood TH-D74A/E", False), ("Kenwood TM-D710G/GA", False),
+    ("KISS TNC (Mobilinkd TNC3 or other)", False)])]
+CONTROL_RADIOS = [("Full control head", [("Kenwood TH-D75A/E", True), ("Kenwood TH-D74A/E", False)]),
+    ("Basic control", [("Kenwood TH-D72A/E", False), ("Kenwood TM-D710G/GA", False), ("Kenwood TM-V71A", False), ("Kenwood TS-590SG / TS-480", False),
+    ("Kenwood TS-890S", False), ("Icom ID-52A Plus", False), ("Icom ID-51A Plus2", False), ("Icom ID-50A", False), ("Icom ID-5100A", False),
+    ("Icom IC-705", False), ("Icom IC-9700", False), ("Icom IC-7300", False), ("Yaesu FT-991A", False), ("Yaesu FT-891", False), ("Yaesu FTDX10", False),
+    ("Elecraft KX2 / KX3 / K3", False), ("Xiegu G90", False)])]
 
 # ---------------------------------------------------------------- pages
-TAGLINE = "Your one-stop vehicle dashboard for daily driving, off-roading, and camping. More than a display, it allows you to turn vehicle readings, radio traffic, and Bluetooth or Wi-Fi gear into triggers for home-style automation on the road and off-grid."
+TAGLINE = "One vehicle dashboard for daily driving, off-roading, and camping. Beyond gauges and maps, it turns vehicle readings, radio traffic, and Bluetooth or Wi-Fi gear into triggers for automation on the road and off-grid."
 
 home = ("""
 <section class="band hero"><div class="wrap">
 <div class="rise">
 <h1>Vehicle software and hardware for people who drive beyond the pavement.</h1>
-<p class="lead">We build Trail Dash, a dashboard app for daily driving, off-roading, and camping, and the Trail Dash Detector, a companion device that watches for wireless threats around the vehicle and serves as your offline camp security.</p>
-<div class="btns"><a class="btn solid" href="trail-dash.html">Trail Dash</a><a class="btn" href="detector.html">Trail Dash Detector</a></div></div>
+<p class="lead">We build Trail Dash, a dashboard app for daily driving, off-roading, and camping, and the Dash Detector, a companion device that watches for wireless threats around the vehicle and serves as your offline camp security.</p>
+<div class="btns"><a class="btn solid" href="trail-dash.html">Trail Dash</a><a class="btn" href="detector.html">Dash Detector</a></div></div>
 <div class="device">%s</div>
 </div>
 <div class="wrap plain"><div class="facts">
@@ -379,8 +496,8 @@ home = ("""
 <div class="products" style="margin-top:28px">
 <a class="product" href="trail-dash.html">%s<div><h3>Trail Dash</h3><p>Engine gauges, pitch and roll, radios, power, and trail maps on one screen, built for Android Auto beside Google Maps.</p>
 <p><span class="pill">Android</span><span class="pill">Android Auto</span><span class="pill red">Coming soon to Google Play</span></p></div><span class="go">Product overview →</span></a>
-<a class="product" href="detector.html">%s<div><h3>Trail Dash Detector <span class="pill" style="margin:0 0 0 6px;vertical-align:middle">DIY Add-on</span></h3><p>A compact device that detects trackers, drones, hidden cameras, and other wireless threats, and relays alerts to your group over Meshtastic.</p>
-<p><span class="pill">Heltec WiFi LoRa 32 V4</span><span class="pill red">Coming soon</span></p></div><span class="go">Product overview →</span></a>
+<a class="product" href="detector.html">%s<div><h3>Dash Detector <span class="pill" style="margin:0 0 0 6px;vertical-align:middle">DIY Add-on</span></h3><p>A compact device that detects trackers, drones, hidden cameras, and other wireless threats, and lets your group text and share alerts with no cell signal.</p>
+<p><span class="pill">ESP32-S3 boards</span><span class="pill red">Coming soon</span></p></div><span class="go">Product overview →</span></a>
 </div></div></section>
 <section class="band"><div class="wrap"><div class="eyebrow">Principles</div><h2>How we build</h2><div style="margin-top:32px">%s</div></div></section>
 <section class="band paper"><div class="wrap split"><div><div class="eyebrow">Contact</div><h2>Talk to us</h2><p class="muted">Partnerships, press, support, or a radio report: one address reaches the developer.</p></div>
@@ -400,14 +517,14 @@ trail = ("""
 </div></section>
 <section class="band paper"><div class="wrap"><h2>Everything on one dash</h2>%s</div></section>
 <section class="band"><div class="wrap split">
-<div><h2>Many vehicles, no fuss</h2><p>Set up each of your vehicles once. From then on, Trail Dash recognizes which one you're in when its Bluetooth or OBD2 adapter connects, and switches to that vehicle's gauges, trips and records.</p>
-<p>No screens to mount and no wiring: just your phone and a small Bluetooth OBD2 adapter. Trail Dash is compatible with the most common adapters sold by online retailers, including ELM327-based adapters.</p>
-<p class="small muted">Standard Bluetooth OBD2 adapters work with most cars and light trucks from these model years: United States 1996 and newer, Canada 1998 and newer, and Europe 2001 and newer (gasoline) or 2004 and newer (diesel).</p></div>
+<div><h2>Multiple vehicles</h2><p>Set up each of your vehicles once. From then on, Trail Dash recognizes which one you're in when its Bluetooth or OBD2 adapter connects, and switches to that vehicle's gauges, trips, and records.</p>
+<p>No screens to mount and no wiring: just your phone and a small Bluetooth OBD2 adapter. Most ELM327-based adapters work.</p>
+<p class="small muted">Works with most cars and light trucks: US 1996+, Canada 1998+, Europe 2001+ (gas) or 2004+ (diesel).</p></div>
 <div><h2>What's still Beta</h2><table class="stack"><thead><tr><th>Feature</th><th>Status</th></tr></thead><tbody>
 <tr><td>Android Auto</td><td>Ready</td></tr>
 <tr><td>Control of other radios</td><td>Beta until owners confirm</td></tr>
 <tr><td>Programming untested radio models</td><td>Beta until owners confirm</td></tr>
-<tr><td>Trail Dash Detector</td><td>Beta</td></tr></tbody></table>
+<tr><td>Dash Detector</td><td>Beta</td></tr></tbody></table>
 <p class="small muted" style="margin-top:12px">Confirmed radios drop their Beta tag through the <a href="radios.html">tested-radios list</a>, with no app update.</p></div>
 </div></section>
 <section class="band paper"><div class="wrap split"><div><h2>Private by design</h2><p>Your vehicles, tracks, documents, and radio logs stay on your phone. Online services receive your location rounded to about 1 km.</p>
@@ -422,39 +539,83 @@ trail = ("""
               ('power', 'Power and camp', 'Victron power, Starlink Mini, Switch-Pros switches, dash cams, and fridge, propane, and tire sensors.'),
               ('map', 'Trails and conditions', 'Offline maps, trails, public land, campsites, weather alerts, fires, and stream levels.'),
               ('glove', 'Glovebox', 'Encrypted documents and photos, emergency contacts, incident notes, and recall checks for your VIN.'),
-              ('detector', 'Pairs with the Detector', 'Add the Trail Dash Detector and its warnings show up right on your dash.')]),
+              ('detector', 'Pairs with the Detector', 'Add the Dash Detector and its warnings show up right on your dash.')]),
        copyrow())
 
 detector = ("""
 <section class="band hero"><div class="wrap">
-<div class="rise"><div class="eyebrow">Companion hardware · DIY Add-on</div><h1>Trail Dash Detector</h1><p class="lead">A compact device that monitors wireless signals around your vehicle and alerts Trail Dash to threats.</p>
-<p class="small">The DIY Add-on: you build it from off-the-shelf boards and install the firmware from your browser.</p>
-<p><span class="pill red">Coming soon</span><span class="pill">DIY Add-on</span><span class="pill">Heltec WiFi LoRa 32 V4</span><span class="pill">Meshtastic link</span></p>
-<p class="small">Not yet available. The DIY Add-on firmware and a browser installer will be published here.</p></div>
+<div class="rise"><div class="eyebrow">Companion hardware for Trail Dash</div><h1>Dash Detector</h1><p class="lead">A compact device that monitors wireless signals around your vehicle and alerts you to threats in Trail Dash. Build one from an off-the-shelf board.</p>
+<p><span class="pill red">Coming soon</span><span class="pill">DIY Add-on</span><span class="pill">ESP32-S3 boards</span><span class="pill">Offline texting</span></p>
+<div class="btns"><a class="btn solid" href="%s">Install the firmware</a></div>
+<p class="small" style="margin-top:12px">One click in Chrome or Edge on a computer, with the board plugged in by USB.</p></div>
 <div class="device">%s</div></div></section>
 <section class="band paper"><div class="wrap"><h2>What it watches for</h2>%s<p class="small muted" style="margin-top:28px">Everything it sees goes to Trail Dash over Bluetooth and stays on your phone.</p></div></section>
-<section class="band"><div class="wrap split">
-<div><h2>Alerts for your whole group</h2>%s</div>
-<div><h2>What you need (DIY Add-on)</h2><table class="stack"><thead><tr><th>Part</th><th>Details</th></tr></thead><tbody>
-<tr><td>Detector board</td><td>Heltec WiFi LoRa 32 V4, standard version (ESP32-S3R2). The V4-R8 is not supported.</td></tr>
-<tr><td>Mesh board (optional)</td><td>A second Heltec V4 running stock Meshtastic, joined by 4 wires.</td></tr>
-<tr><td>GPS (optional)</td><td>A GPS module on the Meshtastic board; the Detector takes its position from there, with your phone as backup.</td></tr>
-<tr><td>Power</td><td>One USB port runs both boards.</td></tr>
-<tr><td>Screen</td><td>The board's own OLED shows status and alerts, and dims itself when nothing is happening.</td></tr></tbody></table></div>
-</div></section>
-<section class="band paper"><div class="wrap split"><div><h2>Credits</h2><p>The Detector's detection work builds on <a href="https://squachwatch.com/">SquachWatch</a>. Thank you.</p></div>
-<div><h2>Availability</h2><p>Not yet available. The DIY Add-on firmware and a one-click browser installer will be published here. Questions in the meantime:</p>%s</div></div></section>
-""") % (DETECTOR,
+@@DETAPP@@
+<section class="band paper" id="setups"><div class="wrap"><h2>Recommended setups</h2>
+<p class="setups-note"><b>Yes, Dash Detectors work together.</b> Pair more than one and Trail Dash shares the work between them, so you can mix boards for more coverage. Want full Meshtastic too? Add a second board running stock Meshtastic.</p>
+<div class="legend" aria-hidden="true"><span><i class="d-all"></i>Every board</span><span><i class="d-lora"></i>Added by LoRa boards</span><span><i class="d-sub"></i>Added by sub-GHz boards</span></div>
+<div class="picks">
+<div class="pick"><div class="pk-l">Best unit with a screen</div><h3>Heltec WiFi LoRa 32 V4 Expansion Kit</h3>
+<p>Ready-built: the V4 in Heltec&rsquo;s case with a 2.8&Prime; touch screen. Every core find plus the LoRa finds and offline texting.</p>
+<p class="pk-p">Get the 863–928&nbsp;MHz kit with the standard V4 (not the V4-R8 Gen&nbsp;2) and the L76K GNSS option.</p>@@ALT_1@@<div class="pills"><span class="pill">Beta</span></div>@@FINDS_1@@</div>
+<div class="pick"><div class="pk-l">Best DIY build</div><h3>Heltec WiFi LoRa 32 V4 + GNSS module</h3>
+<p>Our tested board and the cheapest full-feature build: the bare V4 with Heltec&rsquo;s plug-in L76K GNSS module, in a printed case from our downloadable 3MF file (on the installer page).</p>
+<p class="pk-p">Get the 863–928&nbsp;MHz standard V4 (not the V4-R8).</p>@@ALT_2@@<div class="pills"><span class="pill ok">Tested</span></div>@@FINDS_2@@</div>
+<div class="pick"><div class="pk-l">Best off-the-shelf combo</div><h3>LilyGO T-Embed CC1101 + LilyGO T-Lora Pager</h3>
+<p>Nothing to wire. The T-Embed adds tire sensors, key fobs and 433&nbsp;MHz; the Pager is a handheld with keyboard, GPS and LoRa for offline texting.</p>
+<p class="pk-p">Get the 915&nbsp;MHz SX1262 Pager (not the CC1101 or LR1121).</p>@@ALT_3@@<div class="pills"><span class="pill">Beta</span></div>@@FINDS_3@@</div>
+<div class="pick"><div class="pk-l">Best combo (most coverage)</div><h3>Heltec V4 + GNSS (DIY) + LilyGO T-Embed CC1101</h3>
+<p>LoRa and sub-GHz finds together, offline texting from the V4, and Trail Dash shares the work between both detectors.</p>
+<p class="pk-p">Get the 863–928&nbsp;MHz standard V4 and the L76K GNSS module.</p>@@ALT_4@@<div class="pills"><span class="pill">Most coverage</span></div>@@FINDS_4@@</div>
+</div></div></section>
+<section class="band" id="need"><div class="wrap split"><div><h2>What you need</h2><p class="need">A supported ESP32-S3 board, any USB power, and your phone, which supplies position. The Heltec V4 (standard, not the V4-R8) is our tested pick; LilyGO, Freenove, and other Heltec boards are supported too (<a href="@@BOARDS@@">see all boards</a>). <b class="avoid">Avoid other ESP32 types (plain ESP32, C3, C5, C6): only ESP32-S3 works.</b> <span>Optional: a Meshtastic or MeshCore radio for private channels.</span><span>Other DIY boards: the Seeed XIAO ESP32S3 &amp; Wio-SX1262 kit should work but isn't supported yet (<a href="mailto:rockcatlabs@gmail.com?subject=Board%%20support%%3A%%20Seeed%%20XIAO%%20ESP32S3%%20%%26%%20Wio-SX1262">ask us to add it</a>).</span></p>
+</div>
+<div><h2>Install</h2><p>Install the firmware from your browser in one click: use Chrome or Edge on a computer, with the board plugged in by USB. After that, Trail Dash handles updates.</p><div class="btns"><a class="btn solid" href="%s">Open the installer</a></div><p style="margin-top:22px">Questions:</p>%s<p class="small muted" style="margin-top:18px">The Detector&rsquo;s detection work builds on <a href="https://squachwatch.com/">SquachWatch</a>. Thank you.</p></div></div></section>
+""") % (FLASHER, DETECTOR,
        feats([('pin', 'Trackers that follow you', 'Bluetooth tags that keep showing up wherever you go, not just ones passing by.'),
               ('wifijam', 'Wi-Fi attacks and jamming', 'Signs that someone is knocking devices off Wi-Fi or faking networks, such as a WiFi Pineapple.'),
               ('map', 'Drones and hidden cameras', 'Drones overhead and wireless cameras nearby.'),
               ('cardsig', 'Card skimmers', 'Bluetooth (BLE) skimmers hidden in pumps and card readers.'),
               ('camsig', 'Police and surveillance gear', 'Known wireless signatures of patrol equipment and surveillance devices.'),
               ('campwatch', 'Camp watch', 'Alerts you when a phone or other device that isn\'t part of your group comes near camp.')]),
-       feats([('mesh', 'Meshtastic mesh', 'Connect a Meshtastic board to send alerts to your private group channel, no cell signal needed.'),
-              ('sos', 'SOS button', 'Press SOS and the group gets an emergency message with your position.'),
-              ('chat2', 'Messages both ways', 'Send and read mesh messages in Trail Dash, with a built-in connection check.')]),
-       copyrow())
+       FLASHER, copyrow())
+
+BETA = '<span class="pill" style="margin:0 0 0 8px;vertical-align:middle;font-size:11px">Beta</span>'
+detector = detector.replace("@@BOARDS@@", FLASHER + "#boards")
+detector = (detector
+  .replace("@@ALT_1@@", setup_alt("LilyGO T&#8209;Beam Supreme",
+    ["Built-in GPS and LoRa radio: no add-on module", "1.3&Prime; OLED screen", "LoRa finds and offline texting"],
+    "Get the 915&nbsp;MHz version (SX1262).", "Beta", True, False))
+  .replace("@@ALT_2@@", setup_alt("Heltec Wireless Tracker",
+    ["GPS built in: no module to fit", "0.96&Prime; color screen", "LoRa finds and offline texting"],
+    "Get the 863–928&nbsp;MHz version (Heltec labels it &ldquo;HF&rdquo;).", "Beta", True, False))
+  .replace("@@ALT_3@@", setup_alt("Swap the Pager for a LilyGO T&#8209;Deck Plus",
+    ["Ready-made handheld with keyboard, GPS and LoRa", "2.8&Prime; touch screen", "LoRa finds and offline texting"],
+    "Get the 915&nbsp;MHz version.", "Beta", True, False))
+  .replace("@@ALT_4@@", setup_alt("Swap the V4 for the Expansion Kit",
+    ["Same coverage, ready-built", "2.8&Prime; touch screen in Heltec&rsquo;s case", "Add the L76K GNSS option"],
+    "Get the 863–928&nbsp;MHz kit with the standard V4.", "Beta", True, False))
+  .replace("@@FINDS_1@@", setup_finds(True, False)).replace("@@FINDS_2@@", setup_finds(True, False))
+  .replace("@@FINDS_3@@", setup_finds(True, True)).replace("@@FINDS_4@@", setup_finds(True, True)))
+detector = detector.replace("@@DETAPP@@", """<section class="band" id="app"><div class="wrap"><h2>In the Trail Dash app</h2>
+<p class="lead" style="margin-bottom:26px">Arriving with the app. Features marked Beta are still being tested.</p>%s</div></section>
+<section class="band paper" id="use"><div class="wrap"><h2>Using the Detector</h2>
+<p class="lead" style="margin-bottom:26px">Pair it once, then leave it on USB power in your vehicle. It listens in the background and alerts you in Trail Dash and on its own screen.</p>%s</div></section>""" % (
+    feats([('chat2', 'Offline texting' + BETA, 'Text other Dash Detectors and Meshtastic radios from the Detector\'s own LoRa radio, with no cell signal and no extra hardware. Owner and guest phones also chat through it.'),
+           ('mesh', 'Meshtastic and MeshCore radios' + BETA, 'Pair either kind of radio with Trail Dash over Bluetooth for private channels, direct messages, and alerts to your group. A Meshtastic radio also shares your position (Settings &rarr; Meshtastic).'),
+           ('sos', 'SOS', 'Send an emergency message with your position. It repeats every five minutes until you cancel it.'),
+           ('people', 'Guest phone' + BETA, 'Approve a second phone. Guests see finds and messages but can\'t change settings.'),
+           ('chip', 'Built-in flasher' + BETA, 'Flash a board from your phone over USB with Dash Detector or stock Meshtastic. Switch back any time in Firmware &rarr; Flash.'),
+           ('lock', 'Signed updates' + BETA, 'Update by Bluetooth or install by USB from Firmware. Updates are signed, and a failed one keeps the old version.'),
+           ('detector', 'More than one detector', 'Pair several and the app shares the work between them.')]),
+    feats([('phone', 'Pair in a minute', 'In Trail Dash, open Alerts &rarr; Detector and tap it under Your detectors. The first phone to pair owns it and reconnects by itself. Adjust it in Settings &rarr; Dash Detector.'),
+           ('bell', 'When it finds something', 'Your phone alerts you, the Detector&rsquo;s screen wakes, and the find appears in Heard nearby and on the map.'),
+           ('gauge', 'Screen', 'Four pages: Status, Heard nearby, LoRa, and This detector. It dims after 45 seconds, turns off after 3 minutes, and wakes for alerts.'),
+           ('power', 'One button', 'Press for the next page. Hold 1 second to turn the screen off or on. Hold 10 seconds in the first 2 minutes after power-up to forget paired phones.'),
+           ('scan', 'Near and far', 'Each find is rated from very close to very far. It is a guide, not a distance: walls and pockets weaken signals.'),
+           ('pin', 'Trackers', '&ldquo;Owner not nearby&rdquo; means a tracker is away from its owner. If one keeps following you, take it seriously. Mark your own as known and they show as &ldquo;My&hellip;&rdquo;.'),
+           ('campwatch', 'Camp watch' + BETA, 'Alerts you when a new phone shows up near camp. Turn it on in Alerts &rarr; Detector, or let it start by itself after you have been parked for 10 minutes.'),
+           ('shield', 'Listens only', 'It never transmits on its own. Its LoRa radio sends only when you press Send.')])))
 
 support = ("""
 <section class="band"><div class="wrap">
@@ -474,7 +635,7 @@ support = ("""
 </form>
 </div></section>
 <section class="band"><div class="wrap"><h2>Common questions</h2>
-<details open><summary>Can I get Trail Dash now?</summary><p>Not yet. Trail Dash launches on Google Play first, followed by the Trail Dash Detector.</p></details>
+<details open><summary>Can I get Trail Dash now?</summary><p>Not yet. Trail Dash launches on Google Play first, followed by the Dash Detector.</p></details>
 <details><summary>Do I need an account?</summary><p>No. Trail Dash has no accounts, sign-ins, or ads.</p></details>
 <details><summary>Does it work without cell signal?</summary><p>Gauges, pitch and roll, radios, and the Detector work offline. Maps and weather need a connection or areas downloaded in advance.</p></details>
 <details><summary>Which OBD2 adapter should I use?</summary><p>Any Bluetooth OBD2 adapter with the ELM327 chip; search <b>ELM327 Bluetooth OBD2</b> on Amazon. Bluetooth LE and classic adapters both work, including OBDLink, Vgate, vLinker, and Konnwei.</p></details>
@@ -529,12 +690,12 @@ RADIO_MAILTO = "mailto:%s?subject=%s&body=%s" % (EMAIL, quote("Radio report: "),
 radios = ("""
 <section class="band"><div class="wrap">
 <div class="eyebrow">Trail Dash</div><h1>Radios</h1>
-<p class="lead">Trail Dash controls and programs ham and GMRS radios through an Android port of CHIRP, and its full digital radio interface is built into the Trail Map. Radios show a Beta tag in the app until an owner confirms they work.</p>
+<p class="lead">Trail Dash controls and programs ham and GMRS radios through an Android port of <a href="https://www.chirpmyradio.com/">CHIRP</a>, and its full digital radio interface is built into the Trail Map. Radios show a Beta tag in the app until an owner confirms they work.</p>
 </div></section>
 <section class="band paper"><div class="wrap"><h2>What it does</h2>%s</div></section>
 <section class="band" id="list"><div class="wrap split">
 <div><h2>Tested radios</h2><p>Confirmed by users. Once a radio is confirmed to work, it appears here and its Beta tag clears within a day, with no app update needed.</p>
-<p class="small muted" id="radio-src">Showing the list as of this page's last update.</p>
+<p class="small muted" id="radio-src">List as of this page&rsquo;s last update.</p>
 <p class="small"><a href="%s">See the list on GitHub</a></p></div>
 <div><h3>Radio control</h3><ul class="radios" id="r-control"><li>%s Kenwood TH-D75<small>control</small></li></ul>
 <h3 style="margin-top:22px">Programming (CHIRP)</h3><ul class="radios" id="r-chirp"><li>%s Kenwood TH-D75<small>programming</small></li><li>%s Baofeng BF-F8HP-PRO<small>programming</small></li></ul></div>
@@ -543,14 +704,15 @@ radios = ("""
 <div><h2>Report from the app</h2><p>In Trail Dash, tap <b>Works on my radio</b> or <b>Report a problem</b>. Your email app opens a pre-filled message; nothing is sent until you press Send.</p></div>
 <div><h2>Report by email</h2><p>Radio not working, or not listed? <a href="%s">Email us</a> with the radio model, connection type, what happened, and any error message. Radio fixes go out with the next app update.</p>%s</div>
 </div></section>
+<section class="band"><div class="wrap"><h2>Credits</h2><p>Radio programming in Trail Dash is an Android port of <a href="https://www.chirpmyradio.com/">CHIRP</a>, the free, open-source radio programming tool built by its volunteer community and used under the GNU General Public License v3. Thank you to the CHIRP project and everyone who has added support for so many radios.</p></div></section>
 """) % (feats([
-    ('radio', 'Radio control', 'Tune, switch bands, and run dual-receive radios from the phone over USB-C or Bluetooth.'),
+    ('radio', 'Radio control', 'Tune, switch bands, and run dual-receive radios from the phone over USB-C or Bluetooth. Works with select radios.', radio_list(CONTROL_RADIOS, 'Hold to talk from the app works on all of these except the TH-D72.')),
     ('chip', 'Programming (CHIRP)', 'Read and write channel lists with an Android port of CHIRP, with no laptop needed.'),
-    ('scan', 'Live scanner', 'A heat-map waterfall shows activity as it happens, including local fire, police, and EMS channels. Tap a busy channel to tune it.'),
-    ('aprs', 'APRS', 'Send and receive positions through a built-in sound modem with no TNC, plus SmartBeaconing and a digipeater.'),
-    ('mail', 'Winlink email', 'Email with attachments over radio, with no cell signal needed.'),
+    ('scan', 'Live scanner', 'A heat-map waterfall shows activity as it happens, including local fire, police, and EMS channels. Tap a busy channel to tune it. Works with select radios.', radio_list(SCAN_RADIOS)),
+    ('aprs', 'APRS', 'Send and receive positions through the built-in sound modem or a KISS TNC, plus SmartBeaconing and a digipeater. Works with select radios.', radio_list(APRS_RADIOS)),
+    ('mail', 'Winlink email', 'Email with attachments over radio, with no cell signal needed. Works with select radios.', radio_list(WINLINK_RADIOS)),
     ('tower', 'Repeaters and coverage', 'Nearby repeaters on the Trail Map, a coverage map built from what you hear, and a line-of-sight view.'),
-    ('sat', 'Satellites', 'Pass tracking on the Trail Map, with satellite backup for emergency APRS.'),
+    ('sat', 'Satellites', 'Pass tracking on the Trail Map, with satellite backup for emergency APRS. Works with select radios.', radio_list(SCAN_RADIOS)),
     ('trigger', 'Radio triggers', 'Turn radio traffic into alerts and automations, including emergency triggers.'),
 ]), GITHUB + "/blob/HEAD/tested-radios.json", ICONS['check'], ICONS['check'], ICONS['check'], html.escape(RADIO_MAILTO), copyrow())
 
@@ -578,6 +740,12 @@ def policy():
             ("Campgrounds, public-safety channels", "Recreation.gov, RadioReference", "Your area and your own key or login"),
             ("Satellites, repeaters", "CelesTrak, SatNOGS, HearHam, Pi-Star", "Nothing about you"),
             ("Recalls and VIN", "NHTSA", "The VIN or vehicle you look up"),
+            ("Live road cameras", "Caltrans (cwwp2.dot.ca.gov)", "Nothing about you; no position is sent"),
+            ("Balloons and gliders map layers (off by default)", "SondeHub, Open Glider Network", "Nothing about you; no position is sent (nearby ones are picked on your phone)"),
+            ("Road conditions", "Caltrans; the 511 services for Idaho, Nevada, Utah, Alaska, Wisconsin and Georgia (only with your own key)", "Nothing about you; your key goes only to that state"),
+            ("Fuel economy, investigations, space weather, flight restrictions, glider IDs", "FuelEconomy.gov, NHTSA, NOAA, FAA, OGN device database", "Nothing about you (FuelEconomy.gov gets the year, make and model)"),
+            ("Aircraft details (route; US make and model)", "adsb.lol (api.adsb.lol); FAA aircraft registry (registry.faa.gov), a one-time download you start", "Nothing about you: the plane's call sign and its position rounded to about 10 km. The FAA file is saved on your phone, without owner names"),
+            ("Line-of-sight terrain", "AWS open data", "The general area (about 20 km tiles) for about 100 km around you, every 10 minutes and after 30 km of travel"),
             ("Vehicle readings", "OBDb (GitHub)", "The make and model"),
             ("Radio lists", "GitHub (public RatsJelly/trail-dash repository)", "Nothing about you (once a day, and when you tap Refresh)"),
             ("Nearby APRS stations (off by default)", "APRS-IS", "Your area (about 1 km); your call sign and beacons if you entered one")]
@@ -591,7 +759,7 @@ def policy():
     t1 = "".join("<tr><td>%s</td><td>%s</td><td>%s</td></tr>" % tuple(map(html.escape, r)) for r in rows)
     t2 = "".join("<tr><td>%s</td><td>%s</td></tr>" % tuple(map(html.escape, r)) for r in perms)
     return """
-<section class="band paper"><div class="wrap"><h1>Privacy Policy</h1><p class="lead">Trail Dash and the Trail Dash Detector, by Rockcat Labs. Effective November 28, 2026.</p>
+<section class="band paper"><div class="wrap"><h1>Privacy Policy</h1><p class="lead">Trail Dash and the Dash Detector, by Rockcat Labs. Effective December 1, 2026.</p>
 <nav class="toc" aria-label="Sections"><a href="#summary">Short version</a><a href="#phone">On your phone</a><a href="#online">What goes online</a><a href="#public">What you send</a><a href="#permissions">Permissions</a><a href="#contact">Contact</a></nav></div></section>
 <section class="band policy"><div class="wrap">
 <h2 id="summary">The short version</h2>
@@ -601,16 +769,20 @@ def policy():
 <li>Radio and mesh features send what you choose to send, and only after you set them up.</li>
 <li>The app sends us nothing; we only hear from you when you choose to email us.</li></ul>
 <h2 id="phone">What stays on your phone</h2>
-<p>Vehicles, VINs, trips, tracks, Glovebox documents, emergency contacts, radio settings, and alerts. Glovebox documents and saved logins are encrypted, and sensitive items are excluded from Android cloud backup.</p>
+<p>Vehicles, VINs, trips, tracks, Glovebox documents, emergency contacts, radio settings, and alerts. Glovebox documents and saved logins are encrypted, and sensitive items are excluded from Android cloud backup. What the Detector hears stays on your phone too: nearby devices, Meshtastic and MeshCore nodes (names and the positions they broadcast), LoRa tags, and phones' Wi-Fi searches (network names are hashed on the Detector, never shown or logged).</p>
 <h2 id="online">What goes online</h2>
-<p>Trail Dash connects directly to these public services, all over HTTPS except APRS-IS. Each sees your IP address, like any web request.</p>
+<p>Trail Dash connects directly to these public services, all over HTTPS except APRS-IS and the Open Glider Network. Each sees your IP address, like any web request.</p>
 <table class="stack"><thead><tr><th>For</th><th>Service</th><th>What it gets</th></tr></thead><tbody>%(t1)s</tbody></table>
 <p style="margin-top:16px">The radio lists are public data files, checked before use. Confirmed radios keep their tested settings.</p>
 <h2 id="public">What you send on purpose</h2>
 <ul><li><b>APRS and Winlink.</b> With a call sign entered, your call sign and position are broadcast over the air and to APRS-IS (visible on sites like aprs.fi), including the cancelable rollover beacon. Each can be turned off in Settings.</li>
-<li><b>Mesh</b> (Detector with Meshtastic only). Your messages and chosen alerts go over LoRa radio, not the internet, to your private Meshtastic channel. They are encrypted with the channel key, reach only people on that channel, and never come to us. They include your exact position so your group can find you; your phone's position is used only as a backup to the Meshtastic board's GPS. Turn off alerts or phone position sharing in Settings &gt; Trail Dash Detector &gt; Mesh.</li>
+<li><b>Mesh</b> (through the Detector and its Meshtastic board). Your messages and chosen alerts go over LoRa radio, not the internet, to your private Meshtastic channel. They are encrypted with the channel key, reach only people on that channel, and never come to us. They include your exact position so your group can find you; your phone's position is used only as a backup to the Meshtastic board's GPS. Turn off alerts or phone position sharing in Settings &gt; Dash Detector &gt; Mesh.</li>
+<li><b>Your own Meshtastic radio.</b> When you pair your own Meshtastic radio over Bluetooth, the app sends it your phone's exact position every 30 seconds (Share the phone's position, on by default; the radio shares it on the mesh as its own), your mesh messages and, only if Post alerts to the mesh is on, the Detector's tracker, attack, jamming and police alerts. They go out on the channel set on your radio. On a stock radio's default public channel the key is widely known, so anyone on that channel can read them; a private channel keeps them to its members. Nothing comes to us.</li>
+<li><b>Detector texts.</b> With a Dash Detector on a LoRa board, your texts, the name you choose and, only when you press the pin button, your GPS position go out over LoRa radio. On Meshtastic's public channel anyone nearby with a Meshtastic radio can read them; a private channel uses its own key (kept encrypted on your phone), and direct messages are end-to-end encrypted. Names and positions other people share stay on your phone, and nothing comes to us.</li>
+<li><b>MeshCore.</b> When you pair your own MeshCore radio, the app sends it your direct and channel messages and, only if you turn it on, the Detector's alerts to a MeshCore channel. Contacts' names and shared positions stay on your phone, and nothing comes to us.</li>
+<li><b>Several detectors and guest phones.</b> The app sends your phone's position to each connected Detector wired to a Meshtastic board, which posts its own mesh alerts, and every minute to a T-Deck Plus Detector, which keeps it in memory and shares it only when you press Send. With Pass on far detectors on, your detectors relay each other's finds over LoRa, protected by a shared key. Another phone joins your Detector as a guest only after you tap Allow; its messages pass through the Detector. None of this reaches us.</li>
 <li><b>Radio reports.</b> "Works on my radio" and "Report a problem" open your own email app. Nothing is sent until you press Send.</li></ul>
-<p>Paired gear (OBD2 adapter, radios, the Detector, sensors) talks only to your phone, and the Detector's device list stays there.</p>
+<p>Paired gear (OBD2 adapter, radios, the Detector, sensors) talks only to your phone, and the Detector's device list stays there. So does what the Detector's add-on radios pick up (key fobs, tire pressure sensors, including other vehicles', NFC tags and IR signals) and your phone's own paired Bluetooth devices: shown and kept only on your phone.</p>
 <h2 id="permissions">Permissions</h2>
 <p>Android asks the first time a feature needs each one, and you can change them any time.</p>
 <table class="stack"><thead><tr><th>Permission</th><th>Why</th></tr></thead><tbody>%(t2)s</tbody></table>
@@ -631,11 +803,11 @@ def build():
     vbody, vcss, vjs, vn = versions_page.page()
     vbody = "<style>%s</style>" % vcss + vbody
     out = {
-        "index.html": shell("index.html", "Rockcat Labs", "Rockcat Labs makes Trail Dash, a vehicle dashboard for daily driving, off-roading, and camping, and the Trail Dash Detector.", home),
+        "index.html": shell("index.html", "Rockcat Labs", "Rockcat Labs makes Trail Dash, a vehicle dashboard for daily driving, off-roading, and camping, and the Dash Detector.", home),
         "trail-dash.html": shell("trail-dash.html", "Trail Dash · Rockcat Labs", TAGLINE, trail),
-        "detector.html": shell("detector.html", "Trail Dash Detector · Rockcat Labs", "A DIY add-on that warns Trail Dash about trackers, drones, hidden cameras, devices near camp, and more.", detector),
+        "detector.html": shell("detector.html", "Dash Detector · Rockcat Labs", "A DIY add-on that warns Trail Dash about trackers, drones, hidden cameras, devices near camp, and more.", detector),
         "radios.html": shell("radios.html", "Radios · Trail Dash", "Ham and GMRS radios confirmed to work with Trail Dash, and how to report yours.", radios, radios_js),
-        "support.html": shell("support.html", "Support · Rockcat Labs", "Help and contact for Trail Dash and the Trail Dash Detector.", support, support_js),
+        "support.html": shell("support.html", "Support · Rockcat Labs", "Help and contact for Trail Dash and the Dash Detector.", support, support_js),
         "privacy.html": shell("privacy.html", "Privacy Policy · Trail Dash", "The Trail Dash privacy policy.", policy()),
         "versions.html": shell("versions.html", "About · Rockcat Labs", "The story so far: how Trail Dash was built, version by version.", vbody, vjs),
         "404.html": shell("404.html", "Not found · Rockcat Labs", "Page not found.", NOT_FOUND, base='<base href="/">'),
@@ -650,7 +822,7 @@ def build():
     if OFFLINE:
         ph = OFFLINE_BODY % (EMAIL, EMAIL)
         for n in ["index.html", "trail-dash.html", "detector.html", "radios.html", "support.html", "versions.html"]:
-            page = shell(n, "Rockcat Labs", "Trail Dash and the Trail Dash Detector are coming soon.", ph)
+            page = shell(n, "Rockcat Labs", "Trail Dash and the Dash Detector are coming soon.", ph)
             if n != "index.html":
                 page = page.replace('<meta charset="utf-8">', '<meta charset="utf-8"><meta name="robots" content="noindex">', 1)
             out[n] = page

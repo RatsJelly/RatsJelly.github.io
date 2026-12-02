@@ -8,7 +8,7 @@ Site version is in SITE_VERSION; bump it on every change.
 import math, os, html, json
 import versions_page
 
-SITE_VERSION = "1.12.0"
+SITE_VERSION = "1.12.1"
 # Set True once rockcatlabs.com is bought and verified in GitHub: writes the CNAME file for the custom domain.
 USE_DOMAIN = True
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -377,13 +377,17 @@ NOTICE = '<div class="notice" role="note"><div class="wrap"><b>Coming soon.</b> 
 # OFFLINE: the owner took the site offline (Nov 29 2026). Every page shows a
 # "coming soon" placeholder except privacy.html, which Google Play needs.
 # Set to False and rebuild to bring the full site back.
-OFFLINE = False
+OFFLINE = True
+# PRIVACY_OFFLINE (owner, Dec 1 2026 5:37 PM): privacy.html also shows the placeholder until a firmer
+# Google Play release; Play doesn't need it yet. Only applies while OFFLINE.
+PRIVACY_OFFLINE = True
 OFFLINE_BODY = """<section class="band"><div class="wrap" style="text-align:center;padding:88px 0 96px">
 <h1>Rockcat Labs</h1>
 <p class="lead" style="margin:14px auto 0;max-width:560px">Trail Dash and the Dash Detector are coming soon. The full website will return closer to launch.</p>
 <p style="margin:22px auto 0">Questions? <a href="mailto:%s">%s</a></p>
-<div class="btns" style="justify-content:center;margin-top:24px"><a class="btn" href="privacy.html">Privacy policy</a></div>
+%s
 </div></section>"""
+PRIVACY_BTN = '<div class="btns" style="justify-content:center;margin-top:24px"><a class="btn" href="privacy.html">Privacy policy</a></div>'
 
 PAGES = [("trail-dash.html", "Trail Dash"), ("detector.html", "Detector"), ("radios.html", "Radios"), ("support.html", "Support"), ("privacy.html", "Privacy"), ("versions.html", "About")]
 
@@ -398,7 +402,7 @@ def meta(fname, title, desc):
             '<meta name="twitter:card" content="summary_large_image">') % (t, d, url, SITE)
 
 def shell(fname, title, desc, body, extra_js="", base=""):
-    pages = [("privacy.html", "Privacy")] if OFFLINE else PAGES
+    pages = ([] if PRIVACY_OFFLINE else [("privacy.html", "Privacy")]) if OFFLINE else PAGES
     nav = "".join('<a href="%s"%s>%s</a>' % (f, ' aria-current="page"' if f == fname else '', t) for f, t in pages)
     return """<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">%s<meta name="viewport" content="width=device-width, initial-scale=1">
@@ -413,7 +417,7 @@ def shell(fname, title, desc, body, extra_js="", base=""):
 %s
 <main>%s</main>
 <footer class="band"><div class="wrap"><a class="brand" href="index.html">%s Rockcat Labs</a>
-<a href="mailto:%s">%s</a><a href="%s">GitHub</a><a href="privacy.html">Privacy</a><span>© 2026 Rockcat Labs</span><p class="tm">Meshtastic® is a registered trademark of Meshtastic LLC. Rockcat Labs is not affiliated with or endorsed by Meshtastic.</p></div></footer>
+<a href="mailto:%s">%s</a><a href="%s">GitHub</a>%s<span>© 2026 Rockcat Labs</span><p class="tm">Meshtastic® is a registered trademark of Meshtastic LLC. Rockcat Labs is not affiliated with or endorsed by Meshtastic.</p></div></footer>
 <script>{
 for(const a of document.querySelectorAll('a[href^="mailto:"]')){a.addEventListener('click',()=>{const t=a.href.slice(7).split('?')[0];
  try{navigator.clipboard.writeText(t).then(()=>{let n=a.nextElementSibling;if(!n||!n.classList.contains('copied')){n=document.createElement('span');n.className='copied';a.after(n)}
@@ -421,7 +425,7 @@ for(const a of document.querySelectorAll('a[href^="mailto:"]')){a.addEventListen
 %s
 }</script>
 </body></html>
-""" % (base, html.escape(title), html.escape(desc), meta(fname, title, desc), CSS, MARK, nav, "" if (OFFLINE and fname != "privacy.html") else NOTICE, body, MARK, EMAIL, EMAIL, GITHUB, extra_js)
+""" % (base, html.escape(title), html.escape(desc), meta(fname, title, desc), CSS, MARK, nav, "" if (OFFLINE and (PRIVACY_OFFLINE or fname != "privacy.html")) else NOTICE, body, MARK, EMAIL, EMAIL, GITHUB, "" if (OFFLINE and PRIVACY_OFFLINE) else '<a href="privacy.html">Privacy</a>', extra_js)
 
 def copyrow(cls=""):
     return '<div class="copyrow %s">%s<a href="mailto:%s">%s</a></div>' % (cls, ICONS['mail'], EMAIL, EMAIL)
@@ -557,9 +561,9 @@ detector = ("""
 <div class="picks">
 <div class="pick"><div class="pk-l">Best unit with a screen</div><h3>Heltec WiFi LoRa 32 V4 Expansion Kit</h3>
 <p>Ready-built: the V4 in Heltec&rsquo;s case with a 2.8&Prime; touch screen. Every core find plus the LoRa finds and offline texting.</p>
-<p class="pk-p">Get the 863–928&nbsp;MHz kit with the standard V4 (not the V4-R8 Gen&nbsp;2) and the L76K GNSS option.</p>@@ALT_1@@<div class="pills"><span class="pill">Beta</span></div>@@FINDS_1@@</div>
+<p class="pk-p">Get the 863–928&nbsp;MHz kit with the standard V4 (not the V4-R8 Gen&nbsp;2) and the L76K GNSS option.</p>@@ALT_1@@<div class="pills"><span class="pill ok">Tested</span></div>@@FINDS_1@@</div>
 <div class="pick"><div class="pk-l">Best DIY build</div><h3>Heltec WiFi LoRa 32 V4 + GNSS module</h3>
-<p>Our tested board and the cheapest full-feature build: the bare V4 with Heltec&rsquo;s plug-in L76K GNSS module, in a printed case from our downloadable 3MF file (on the installer page).</p>
+<p>Our tested board and the cheapest full-feature build: the bare V4 with Heltec&rsquo;s plug-in L76K GNSS module, in a printed case: <a href="https://rockcatlabs.com/trail-dash/cases/DashDetector-V4-case-gps-coil-snapfit-v1.23.3mf" download>download the 3MF file</a>.</p>
 <p class="pk-p">Get the 863–928&nbsp;MHz standard V4 (not the V4-R8).</p>@@ALT_2@@<div class="pills"><span class="pill ok">Tested</span></div>@@FINDS_2@@</div>
 <div class="pick"><div class="pk-l">Best off-the-shelf combo</div><h3>LilyGO T-Embed CC1101 + LilyGO T-Lora Pager</h3>
 <p>Nothing to wire. The T-Embed adds tire sensors, key fobs and 433&nbsp;MHz; the Pager is a handheld with keyboard, GPS and LoRa for offline texting.</p>
@@ -594,7 +598,7 @@ detector = (detector
     "Get the 915&nbsp;MHz version.", "Beta", True, False))
   .replace("@@ALT_4@@", setup_alt("Swap the V4 for the Expansion Kit",
     ["Same coverage, ready-built", "2.8&Prime; touch screen in Heltec&rsquo;s case", "Add the L76K GNSS option"],
-    "Get the 863–928&nbsp;MHz kit with the standard V4.", "Beta", True, False))
+    "Get the 863–928&nbsp;MHz kit with the standard V4.", "Tested", True, False))
   .replace("@@FINDS_1@@", setup_finds(True, False)).replace("@@FINDS_2@@", setup_finds(True, False))
   .replace("@@FINDS_3@@", setup_finds(True, True)).replace("@@FINDS_4@@", setup_finds(True, True)))
 detector = detector.replace("@@DETAPP@@", """<section class="band" id="app"><div class="wrap"><h2>In the Trail Dash app</h2>
@@ -820,14 +824,14 @@ def build():
         "robots.txt": "User-agent: *\nAllow: /\n\nSitemap: https://rockcatlabs.com/sitemap.xml\n",
     }
     if OFFLINE:
-        ph = OFFLINE_BODY % (EMAIL, EMAIL)
-        for n in ["index.html", "trail-dash.html", "detector.html", "radios.html", "support.html", "versions.html"]:
+        ph = OFFLINE_BODY % (EMAIL, EMAIL, "" if PRIVACY_OFFLINE else PRIVACY_BTN)
+        for n in ["index.html", "trail-dash.html", "detector.html", "radios.html", "support.html", "versions.html"] + (["privacy.html"] if PRIVACY_OFFLINE else []):
             page = shell(n, "Rockcat Labs", "Trail Dash and the Dash Detector are coming soon.", ph)
             if n != "index.html":
                 page = page.replace('<meta charset="utf-8">', '<meta charset="utf-8"><meta name="robots" content="noindex">', 1)
             out[n] = page
         out["sitemap.xml"] = ('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
-            "  <url><loc>https://rockcatlabs.com/</loc></url>\n  <url><loc>https://rockcatlabs.com/privacy.html</loc></url>\n</urlset>\n")
+            "  <url><loc>https://rockcatlabs.com/</loc></url>\n" + ("" if PRIVACY_OFFLINE else "  <url><loc>https://rockcatlabs.com/privacy.html</loc></url>\n") + "</urlset>\n")
     if USE_DOMAIN:
         out["CNAME"] = "rockcatlabs.com\n"
     for name, text in out.items():

@@ -9,7 +9,7 @@ the last number rolls over at 99 (0.0.99b -> 0.1.0b). Every site version before 
 import math, os, html, json
 import versions_page
 
-SITE_VERSION = "0.0.1b"
+SITE_VERSION = "0.0.2b"
 # Set True once rockcatlabs.com is bought and verified in GitHub: writes the CNAME file for the custom domain.
 USE_DOMAIN = True
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -583,7 +583,7 @@ detector = ("""
 <p>Ready-built: the V4 in Heltec&rsquo;s case with a 2.8&Prime; touch screen. Every core find plus the LoRa finds and offline texting.</p>
 <p class="pk-p">Get the 863–928&nbsp;MHz kit with the standard V4 (not the V4-R8 Gen&nbsp;2) and the L76K GNSS option.</p>@@ALT_1@@<div class="pills"><span class="pill ok">Tested</span></div>@@FINDS_1@@</div>
 <div class="pick"><div class="pk-l">Best DIY build</div><h3>Heltec WiFi LoRa 32 V4 + GNSS module</h3>
-<p>Our tested board and the cheapest full-feature build: the bare V4 with Heltec&rsquo;s plug-in L76K GNSS module, in a printed case: <a href="https://rockcatlabs.com/trail-dash/cases/DashDetector-V4-case-gps-coil-snapfit-v1.23.3mf" download>download the 3MF file</a>.</p>
+<p>Our tested board and the cheapest full-feature build: the bare V4 with Heltec&rsquo;s plug-in L76K GNSS module, in a printed case: <a href="https://rockcatlabs.com/trail-dash/cases/DashDetector-V4-case-gps-coil-snapfit-v1.23a.3mf" download>download the 3MF file</a>.</p>
 <p class="pk-p">Get the 863–928&nbsp;MHz standard V4 (not the V4-R8).</p>@@ALT_2@@<div class="pills"><span class="pill ok">Tested</span></div>@@FINDS_2@@</div>
 <div class="pick"><div class="pk-l">Best off-the-shelf combo</div><h3>LilyGO T-Embed CC1101 + LilyGO T-Lora Pager</h3>
 <p>Nothing to wire. The T-Embed adds tire sensors, key fobs and 433&nbsp;MHz; the Pager is a handheld with keyboard, GPS and LoRa for offline texting.</p>

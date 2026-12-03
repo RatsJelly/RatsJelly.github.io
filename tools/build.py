@@ -9,7 +9,7 @@ the last number rolls over at 99 (0.0.99b -> 0.1.0b). Every site version before 
 import math, os, html, json
 import versions_page
 
-SITE_VERSION = "0.0.15b"
+SITE_VERSION = "0.0.16b"
 # Set True once rockcatlabs.com is bought and verified in GitHub: writes the CNAME file for the custom domain.
 USE_DOMAIN = True
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -511,7 +511,7 @@ home = ("""
 <section class="band hero"><div class="wrap">
 <div class="rise">
 <h1>Vehicle software and hardware for people who drive beyond the pavement.</h1>
-<p class="lead">We make Trail Dash, which puts OBD2 engine readings, vehicle angle, offline maps with information layers, and your radio on one screen and controls your connected Bluetooth and Wi-Fi devices for you. And the Dash Detector: a DIY or off-the-shelf radio running our firmware that warns you about trackers and strangers near camp, and lets your group text with no cell signal.</p>
+<p class="lead">We make Trail Dash, which puts OBD2 engine readings, vehicle angle, offline maps with information layers, and your radio on one screen and controls your connected Bluetooth and Wi-Fi devices for you. Add the Dash Detector: a DIY or off-the-shelf radio running our firmware that warns you about trackers and strangers near camp, and lets your group text with no cell signal.</p>
 <div class="btns"><a class="btn solid" href="trail-dash.html">Trail Dash</a><a class="btn" href="detector.html">Dash Detector</a></div></div>
 <div class="device">%s</div>
 </div>

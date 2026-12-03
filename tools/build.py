@@ -6,10 +6,10 @@ Edit the text here, then run:  python3 tools/build.py
 Site version is in SITE_VERSION; bump it on every change. Beta numbering from 0.0.1b (owner, 2026-12-03):
 the last number rolls over at 99 (0.0.99b -> 0.1.0b). Every site version before that is alpha (v1.12.9a and older).
 """
-import math, os, html, json
+import math, os, html, json, re
 import versions_page
 
-SITE_VERSION = "0.0.24b"
+SITE_VERSION = "0.0.25b"
 # Set True once rockcatlabs.com is bought and verified in GitHub: writes the CNAME file for the custom domain.
 USE_DOMAIN = True
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -249,7 +249,7 @@ header.top{position:sticky;top:0;z-index:9;background:var(--night);color:var(--n
 header.top .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:6px 28px;padding:14px 0}
 .brand{display:flex;align-items:center;gap:12px;font-size:20px;font-weight:650;letter-spacing:-.01em;color:var(--nightink);text-decoration:none;margin-right:auto}
 .mark{width:36px;height:36px}
-nav{display:flex;flex-wrap:wrap;gap:2px 4px}nav a{color:var(--nightmuted);text-decoration:none;padding:10px 12px;border-radius:8px;font-size:15px;font-weight:500}
+nav{display:flex;flex-wrap:wrap;gap:2px 4px;align-items:center}.navgrp{display:flex;flex-direction:column;align-items:flex-start}.navgrp a{padding-top:4px;padding-bottom:2px}.navgrp a.sub{font-size:12.5px;padding-top:0;padding-bottom:4px;line-height:1.2}nav a{color:var(--nightmuted);text-decoration:none;padding:10px 12px;border-radius:8px;font-size:15px;font-weight:500}
 nav a:hover{color:var(--nightink)}nav a[aria-current]{color:var(--nightink);box-shadow:inset 0 -2px 0 var(--tan);border-radius:0}
 .hero .wrap.plain{display:block}.hero .wrap{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(32px,5vw,72px);align-items:center}
 .device{background:var(--night);border-radius:20px;padding:clamp(18px,3vw,34px);box-shadow:0 24px 60px -30px rgba(20,17,16,.55)}
@@ -398,7 +398,7 @@ CSS += (".totop{position:fixed;right:20px;bottom:20px;z-index:50;display:inline-
         "box-shadow:0 4px 14px rgba(0,0,0,.18);opacity:0;pointer-events:none;transform:translateY(8px);transition:opacity .2s,transform .2s}"
         ".totop.show{opacity:1;pointer-events:auto;transform:none}.totop:hover{background:#8A6A43;color:#fff}"
         "@media print{.totop{display:none}}"
-        "@media(max-width:600px){header.top nav{display:flex;flex-wrap:nowrap;overflow-x:auto;width:100%;margin:0 -8px;scrollbar-width:none;-webkit-overflow-scrolling:touch;-webkit-mask-image:linear-gradient(90deg,#000 82%,transparent);mask-image:linear-gradient(90deg,#000 82%,transparent)}header.top nav::-webkit-scrollbar{display:none}header.top nav a{white-space:nowrap;flex:none}}")
+        "@media(max-width:600px){header.top nav{display:flex;flex-wrap:nowrap;overflow-x:auto;width:100%;margin:0 -8px;scrollbar-width:none;-webkit-overflow-scrolling:touch;-webkit-mask-image:linear-gradient(90deg,#000 82%,transparent);mask-image:linear-gradient(90deg,#000 82%,transparent)}header.top nav::-webkit-scrollbar{display:none}header.top nav a,header.top nav .navgrp{white-space:nowrap;flex:none}}")
 
 
 NOTICE = '<div class="notice" role="note"><div class="wrap"><b>Coming soon.</b> Trail Dash and the Dash Detector are not yet available.</div></div>'
@@ -435,6 +435,9 @@ def meta(fname, title, desc):
 def shell(fname, title, desc, body, extra_js="", base=""):
     pages = ([] if PRIVACY_OFFLINE else [("privacy.html", "Privacy")]) if OFFLINE else NAV
     nav = "".join('<a href="%s"%s>%s</a>' % (f, ' aria-current="page"' if f == fname else '', t) for f, t in pages)
+    # Installer sits on a second, smaller line under Dash Detector (owner, 2026-12-03 10:59)
+    nav = re.sub(r'(<a href="detector\.html"[^>]*>Dash Detector</a>)<a href="(https://rockcatlabs\.com/trail-dash/)">Installer</a>',
+                 r'<span class="navgrp">\1<a class="sub" href="\2">Installer</a></span>', nav)
     return """<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">%s<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>%s</title><meta name="description" content="%s"><meta name="theme-color" content="#141110"><meta name="color-scheme" content="light">

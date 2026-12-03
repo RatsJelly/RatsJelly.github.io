@@ -38,6 +38,10 @@ nav a:hover{color:var(--nightink)}nav a[aria-current]{color:var(--nightink);box-
 .btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
 .btn{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border-radius:10px;font:600 16px Inter,system-ui,sans-serif;text-decoration:none;border:1.5px solid var(--ink);color:var(--ink);cursor:pointer;background:none}
 .btn.solid{background:var(--ink);color:#fff}.btn:hover{opacity:.88}
+.needs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:12px;margin-top:22px}
+.nd{display:grid;grid-template-columns:36px 1fr;gap:2px 12px;align-items:start;background:#F5F2ED;border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.nd svg{grid-row:span 2;width:32px;height:32px;color:var(--accent)}.nd b{font-size:16px;font-weight:650;color:var(--ink)}.nd span{font-size:14px;color:var(--muted);line-height:1.45}
+.needfoot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 24px;margin-top:16px}.needfoot .copyrow{margin:0}
 .cta{display:flex;align-items:center;justify-content:space-between;gap:16px;width:100%;box-sizing:border-box;margin-top:28px;padding:16px 22px;border-radius:12px;background:var(--ink);color:#fff;text-decoration:none}
 .cta b{display:block;font-size:22px;font-weight:700;letter-spacing:-.01em}.cta small{display:block;font-size:12.5px;line-height:1.4;color:rgba(255,255,255,.78);margin-top:3px}.cta i{font-style:normal;font-size:24px;flex:none}.cta:hover{opacity:.9}
 .night .btn{border-color:var(--tan);color:var(--tan)}.night .btn.solid{background:var(--tan);color:var(--night)}
@@ -61,6 +65,8 @@ nav a:hover{color:var(--nightink)}nav a[aria-current]{color:var(--nightink);box-
 .steps li::before{content:counter(st);position:absolute;left:0;top:0;width:32px;height:32px;border-radius:50%;background:var(--ink);color:#fff;font-weight:650;font-size:15px;display:grid;place-items:center}
 .steps b{display:block;font-size:17px;font-weight:650;color:var(--ink);margin:4px 0 4px}.steps span{color:var(--muted);font-size:15.5px;line-height:1.55}
 .glossband{padding-top:clamp(28px,4vw,44px)!important;padding-bottom:clamp(28px,4vw,44px)!important}
+.glossbox+.glossbox{margin-top:0!important;border-top:0;border-top-left-radius:0;border-top-right-radius:0}
+.glossbox:has(+.glossbox){border-bottom-left-radius:0;border-bottom-right-radius:0}
 .glossbox{border:1px solid var(--line);border-radius:12px;background:#fff}
 .glossbox summary{cursor:pointer;list-style:none;display:flex;align-items:baseline;gap:12px;padding:16px 20px;font-weight:650;font-size:18px;color:var(--ink)}
 .glossbox summary::-webkit-details-marker{display:none}.glossbox summary::after{content:"+";margin-left:auto;font-size:22px;font-weight:400;color:var(--muted)}
@@ -169,7 +175,7 @@ h2{margin-bottom:10px}.eyebrow{margin-bottom:8px}.lead{margin-bottom:10px}
 .totop{position:fixed;right:20px;bottom:20px;z-index:50;display:inline-flex;align-items:center;gap:6px;padding:10px 16px;border-radius:999px;background:#141110;color:#f5f2ed;font-size:14px;font-weight:600;text-decoration:none;box-shadow:0 4px 14px rgba(0,0,0,.18);opacity:0;pointer-events:none;transform:translateY(8px);transition:opacity .2s,transform .2s}.totop.show{opacity:1;pointer-events:auto;transform:none}.totop:hover{background:#8A6A43;color:#fff}@media print{.totop{display:none}}@media(max-width:600px){header.top nav{display:flex;flex-wrap:nowrap;overflow-x:auto;width:100%;margin:0 -8px;scrollbar-width:none;-webkit-overflow-scrolling:touch;-webkit-mask-image:linear-gradient(90deg,#000 82%,transparent);mask-image:linear-gradient(90deg,#000 82%,transparent)}header.top nav::-webkit-scrollbar{display:none}header.top nav a{white-space:nowrap;flex:none}}</style>
 <script>document.addEventListener('DOMContentLoaded',()=>{for(const c of document.querySelectorAll('.stack td')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}})</script>
 </head><body id="top">
-<header class="top"><div class="wrap"><a class="brand" href="index.html"><svg class="mark" viewBox="0 0 200 200" aria-hidden="true" fill="none" stroke="#E8D0A6" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"><path d="M22,170 L40,104 L56,36 L88,76 L112,76 L144,36 L160,104 L178,170 Z"/><path d="M70,114 L90,120 M130,114 L110,120"/></svg> Rockcat Labs</a><nav aria-label="Main"><a href="trail-dash.html">Trail Dash</a><a href="detector.html">Dash Detector</a><a href="radios.html">Radios</a><a href="support.html">Support</a><a href="privacy.html" aria-current="page">Privacy</a><a href="versions.html">About</a></nav></div></header>
+<header class="top"><div class="wrap"><a class="brand" href="index.html"><svg class="mark" viewBox="0 0 200 200" aria-hidden="true" fill="none" stroke="#E8D0A6" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"><path d="M22,170 L40,104 L56,36 L88,76 L112,76 L144,36 L160,104 L178,170 Z"/><path d="M70,114 L90,120 M130,114 L110,120"/></svg> Rockcat Labs</a><nav aria-label="Main"><a href="trail-dash.html">Trail Dash</a><a href="detector.html">Dash Detector</a><a href="https://rockcatlabs.com/trail-dash/">Installer</a><a href="radios.html">Radios</a><a href="support.html">Support</a><a href="privacy.html" aria-current="page">Privacy</a><a href="versions.html">About</a></nav></div></header>
 <div class="notice" role="note"><div class="wrap"><b>Coming soon.</b> Trail Dash and the Dash Detector are not yet available.</div></div>
 <main>
 <section class="band paper"><div class="wrap"><h1>Privacy Policy</h1><p class="lead">Trail Dash and the Dash Detector, by Rockcat Labs. Effective December 2, 2026.</p>

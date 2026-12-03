@@ -9,7 +9,7 @@ the last number rolls over at 99 (0.0.99b -> 0.1.0b). Every site version before 
 import math, os, html, json
 import versions_page
 
-SITE_VERSION = "0.0.23b"
+SITE_VERSION = "0.0.24b"
 # Set True once rockcatlabs.com is bought and verified in GitHub: writes the CNAME file for the custom domain.
 USE_DOMAIN = True
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -257,6 +257,10 @@ nav a:hover{color:var(--nightink)}nav a[aria-current]{color:var(--nightink);box-
 .btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
 .btn{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border-radius:10px;font:600 16px Inter,system-ui,sans-serif;text-decoration:none;border:1.5px solid var(--ink);color:var(--ink);cursor:pointer;background:none}
 .btn.solid{background:var(--ink);color:#fff}.btn:hover{opacity:.88}
+.needs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:12px;margin-top:22px}
+.nd{display:grid;grid-template-columns:36px 1fr;gap:2px 12px;align-items:start;background:#F5F2ED;border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.nd svg{grid-row:span 2;width:32px;height:32px;color:var(--accent)}.nd b{font-size:16px;font-weight:650;color:var(--ink)}.nd span{font-size:14px;color:var(--muted);line-height:1.45}
+.needfoot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 24px;margin-top:16px}.needfoot .copyrow{margin:0}
 .cta{display:flex;align-items:center;justify-content:space-between;gap:16px;width:100%;box-sizing:border-box;margin-top:28px;padding:16px 22px;border-radius:12px;background:var(--ink);color:#fff;text-decoration:none}
 .cta b{display:block;font-size:22px;font-weight:700;letter-spacing:-.01em}.cta small{display:block;font-size:12.5px;line-height:1.4;color:rgba(255,255,255,.78);margin-top:3px}.cta i{font-style:normal;font-size:24px;flex:none}.cta:hover{opacity:.9}
 .night .btn{border-color:var(--tan);color:var(--tan)}.night .btn.solid{background:var(--tan);color:var(--night)}
@@ -280,6 +284,8 @@ nav a:hover{color:var(--nightink)}nav a[aria-current]{color:var(--nightink);box-
 .steps li::before{content:counter(st);position:absolute;left:0;top:0;width:32px;height:32px;border-radius:50%;background:var(--ink);color:#fff;font-weight:650;font-size:15px;display:grid;place-items:center}
 .steps b{display:block;font-size:17px;font-weight:650;color:var(--ink);margin:4px 0 4px}.steps span{color:var(--muted);font-size:15.5px;line-height:1.55}
 .glossband{padding-top:clamp(28px,4vw,44px)!important;padding-bottom:clamp(28px,4vw,44px)!important}
+.glossbox+.glossbox{margin-top:0!important;border-top:0;border-top-left-radius:0;border-top-right-radius:0}
+.glossbox:has(+.glossbox){border-bottom-left-radius:0;border-bottom-right-radius:0}
 .glossbox{border:1px solid var(--line);border-radius:12px;background:#fff}
 .glossbox summary{cursor:pointer;list-style:none;display:flex;align-items:baseline;gap:12px;padding:16px 20px;font-weight:650;font-size:18px;color:var(--ink)}
 .glossbox summary::-webkit-details-marker{display:none}.glossbox summary::after{content:"+";margin-left:auto;font-size:22px;font-weight:400;color:var(--muted)}
@@ -412,7 +418,9 @@ OFFLINE_BODY = """<section class="band"><div class="wrap" style="text-align:cent
 </div></section>"""
 PRIVACY_BTN = '<div class="btns" style="justify-content:center;margin-top:24px"><a class="btn" href="privacy.html">Privacy policy</a></div>'
 
+NAV = None  # set below: PAGES with the Installer tab after Dash Detector (owner, 2026-12-03 10:55)
 PAGES = [("trail-dash.html", "Trail Dash"), ("detector.html", "Dash Detector"), ("radios.html", "Radios"), ("support.html", "Support"), ("privacy.html", "Privacy"), ("versions.html", "About")]
+NAV = PAGES[:2] + [("https://rockcatlabs.com/trail-dash/", "Installer")] + PAGES[2:]
 
 SITE = "https://rockcatlabs.com/"
 def meta(fname, title, desc):
@@ -425,7 +433,7 @@ def meta(fname, title, desc):
             '<meta name="twitter:card" content="summary_large_image">') % (t, d, url, SITE)
 
 def shell(fname, title, desc, body, extra_js="", base=""):
-    pages = ([] if PRIVACY_OFFLINE else [("privacy.html", "Privacy")]) if OFFLINE else PAGES
+    pages = ([] if PRIVACY_OFFLINE else [("privacy.html", "Privacy")]) if OFFLINE else NAV
     nav = "".join('<a href="%s"%s>%s</a>' % (f, ' aria-current="page"' if f == fname else '', t) for f, t in pages)
     return """<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">%s<meta name="viewport" content="width=device-width, initial-scale=1">
@@ -604,46 +612,35 @@ trail = trail.replace("@@EXAMPLES@@", feats([
 
 detector = ("""
 <section class="band hero"><div class="wrap">
-<div class="rise"><div class="eyebrow">Companion hardware for Trail Dash</div><h1>Dash Detector</h1><p class="lead">A small add-on: a DIY or off-the-shelf radio running our firmware. It quietly listens around your vehicle or camp, tells you on your phone when a tracker follows you or a stranger&rsquo;s phone comes near, and lets your group text with no cell signal.</p>
-<p><span class="pill red">Coming soon</span><span class="pill">DIY Add-on</span><span class="pill">ESP32-S3 boards</span><span class="pill">Built-in Meshtastic</span></p>
+<div class="rise"><div class="eyebrow">Companion hardware for Trail Dash</div><h1>Dash Detector</h1><p class="lead">A small add-on: a DIY or off-the-shelf radio running our firmware. It warns your phone about trackers and strangers near camp, and lets your group text with no cell signal.</p>
+<p><span class="pill red">Coming soon</span><span class="pill">DIY Add-on</span></p>
 <a class="cta" href="%s"><span><b>Install the software</b><small>One click in Chrome or Edge on a computer, with the board plugged in by USB.</small></span><i aria-hidden="true">&rarr;</i></a></div>
 <div class="device">%s</div></div></section>
 <section class="band paper"><div class="wrap"><h2>How it works</h2>@@DSTEPS@@</div></section>
 <section class="band"><div class="wrap"><h2>What it watches for</h2>%s<p class="small muted" style="margin-top:28px">What it hears goes only to your phone and stays there.</p></div></section>
 @@DETAPP@@
-<section class="band" id="need"><div class="wrap split"><div><h2>What you need</h2><p class="need">A supported board, any USB power (a phone charger works), and your phone, which supplies the position. The Heltec V4 (standard, not the V4-R8) is our tested pick; LilyGO, Freenove, and other Heltec boards are supported too (<a href="@@BOARDS@@">see all boards</a>). <b class="avoid">Avoid other ESP32 types (plain ESP32, C3, C5, C6): only ESP32-S3 works.</b> <span>Optional: your own Meshtastic or MeshCore radio.</span><span>Other DIY boards: the Seeed XIAO ESP32S3 &amp; Wio-SX1262 kit should work but isn't supported yet (<a href="mailto:support@rockcatlabs.com?subject=Board%%20support%%3A%%20Seeed%%20XIAO%%20ESP32S3%%20%%26%%20Wio-SX1262">ask us to add it</a>).</span></p>
+<section class="band" id="need"><div class="wrap"><h2>What you need</h2>
+<div class="needs">
+<div class="nd">"""+ICONS["chip"]+"""<b>A supported board</b><span>ESP32-S3 only. <a href="@@SETUPS@@">See recommended setups</a></span></div>
+<div class="nd">"""+ICONS["power"]+"""<b>USB power</b><span>Any phone charger or car USB port</span></div>
+<div class="nd">"""+ICONS["phone"]+"""<b>Your phone</b><span>With Trail Dash; it supplies the position</span></div>
 </div>
-<div><h2>Install</h2><a class="cta" href="%s"><span><b>Open the installer</b><small>One click in Chrome or Edge on a computer, with the board plugged in by USB. After that, Trail Dash keeps it up to date.</small></span><i aria-hidden="true">&rarr;</i></a><p style="margin-top:22px">Questions:</p>%s<p class="small muted" style="margin-top:18px">The Dash Detector&rsquo;s detection work builds on <a href="https://squachwatch.com/">SquachWatch</a>. Thank you.</p></div></div>
-<div class="wrap" id="setups" style="margin-top:clamp(40px,5vw,64px)"><h2>Recommended setups</h2>
-<p class="setups-note"><b>Start with one; add more later.</b> Pair more than one and Trail Dash shares the work between them, so you can mix boards to hear more. Every LoRa board can text on Meshtastic or MeshCore.</p>
-<div class="legend" aria-hidden="true"><span><i class="d-all"></i>Every board</span><span><i class="d-lora"></i>Added by LoRa boards</span><span><i class="d-sub"></i>Added by sub-GHz boards</span></div>
-<div class="picks">
-<div class="pick"><div class="pk-l">Best unit with a screen</div><h3>Heltec WiFi LoRa 32 V4 Expansion Kit</h3>
-<p>Ready-built: the V4 in Heltec&rsquo;s case with a 2.8&Prime; touch screen. Every core find plus the LoRa finds and offline texting.</p>
-<p class="pk-p">Get the 863–928&nbsp;MHz kit with the standard V4 (not the V4-R8 Gen&nbsp;2) and the L76K GNSS option.</p>@@ALT_1@@<div class="pills"><span class="pill ok">Tested</span></div>@@FINDS_1@@</div>
-<div class="pick"><div class="pk-l">Best DIY build</div><h3>Heltec WiFi LoRa 32 V4 + GNSS module</h3>
-<p>Our tested board and the cheapest full-feature build: the bare V4 with Heltec&rsquo;s plug-in L76K GNSS module, in a printed case: <a href="https://rockcatlabs.com/trail-dash/cases/DashDetector-V4-case-gps-coil-snapfit-v1.23a.3mf" download>download the 3MF file</a>.</p>
-<p class="pk-p">Get the 863–928&nbsp;MHz standard V4 (not the V4-R8).</p>@@ALT_2@@<div class="pills"><span class="pill ok">Tested</span></div>@@FINDS_2@@</div>
-<div class="pick"><div class="pk-l">Best off-the-shelf combo</div><h3>LilyGO T-Embed CC1101 + LilyGO T-Lora Pager</h3>
-<p>Nothing to wire. The T-Embed adds tire sensors, key fobs and 433&nbsp;MHz; the Pager is a handheld with keyboard, GPS and LoRa for offline texting.</p>
-<p class="pk-p">Get the 915&nbsp;MHz SX1262 Pager (not the CC1101 or LR1121).</p>@@ALT_3@@<div class="pills"><span class="pill">Beta</span></div>@@FINDS_3@@</div>
-<div class="pick"><div class="pk-l">Best combo (most coverage)</div><h3>Heltec V4 + GNSS (DIY) + LilyGO T-Embed CC1101</h3>
-<p>LoRa and sub-GHz finds together, offline texting from the V4, and Trail Dash shares the work between both detectors.</p>
-<p class="pk-p">Get the 863–928&nbsp;MHz standard V4 and the L76K GNSS module.</p>@@ALT_4@@<div class="pills"><span class="pill">Most coverage</span></div>@@FINDS_4@@</div>
-</div></div>
+<a class="cta" href="%s" style="margin-top:22px"><span><b>Open the installer</b><small>One click in Chrome or Edge on a computer, with the board plugged in by USB. After that, Trail Dash keeps it up to date.</small></span><i aria-hidden="true">&rarr;</i></a>
+<div class="needfoot">%s<span class="small muted">Detection builds on <a href="https://squachwatch.com/">SquachWatch</a>. Thank you.</span></div>
+</div>
 </section>
 <section class="band paper glossband" id="words"><div class="wrap">@@DGLOSS@@</div></section>
 """) % (FLASHER, DETECTOR,
-       feats([('pin', 'Trackers that follow you', 'Item trackers (like AirTags) that keep showing up wherever you go, not ones simply passing by.'),
-              ('campwatch', 'Strangers near camp', 'Camp watch tells you when a phone or device that isn&rsquo;t part of your group comes close.'),
-              ('wifijam', 'Wi-Fi tricks and jamming', 'Someone knocking phones off Wi-Fi or setting up a fake hotspot to steal logins.'),
+       feats([('pin', 'Trackers that follow you', 'Tags like AirTags that keep showing up wherever you go.'),
+              ('campwatch', 'Strangers near camp', 'A phone that isn&rsquo;t part of your group comes close.'),
+              ('wifijam', 'Wi-Fi tricks and jamming', 'Fake hotspots and phones knocked off Wi-Fi.'),
               ('map', 'Drones and hidden cameras', 'Drones overhead and wireless cameras nearby.'),
-              ('cardsig', 'Card skimmers', 'Hidden card readers in gas pumps and payment machines that send data over Bluetooth.'),
-              ('camsig', 'Police and surveillance gear', 'The radio signals that patrol and surveillance equipment is known to give off.')]),
+              ('cardsig', 'Card skimmers', 'Hidden Bluetooth readers in gas pumps.'),
+              ('camsig', 'Police and surveillance gear', 'Known patrol and surveillance radio signals.')]),
        FLASHER, copyrow())
 
 BETA = '<span class="pill" style="margin:0 0 0 8px;vertical-align:middle;font-size:11px">Beta</span>'
-detector = detector.replace("@@BOARDS@@", FLASHER + "#boards")
+detector = detector.replace("@@BOARDS@@", FLASHER + "#boards").replace("@@SETUPS@@", FLASHER + "#setups")
 detector = (detector
   .replace("@@ALT_1@@", setup_alt("LilyGO T&#8209;Beam Supreme",
     ["Built-in GPS and LoRa radio: no add-on module", "1.3&Prime; OLED screen", "LoRa finds and offline texting"],
@@ -660,30 +657,28 @@ detector = (detector
   .replace("@@FINDS_1@@", setup_finds(True, False)).replace("@@FINDS_2@@", setup_finds(True, False))
   .replace("@@FINDS_3@@", setup_finds(True, True)).replace("@@FINDS_4@@", setup_finds(True, True)))
 detector = detector.replace("@@DETAPP@@", """<section class="band" id="app"><div class="wrap"><h2>What you can do with it</h2>
-<p class="lead" style="margin-bottom:26px">Arriving with the app. Beta means it works but is still being tested.</p>%s</div></section>
-<section class="band paper" id="use"><div class="wrap"><h2>Using the Dash Detector</h2>
-<p class="lead" style="margin-bottom:26px">Pair it once, then leave it plugged into USB power in your vehicle. It listens on its own and your phone tells you when something needs a look.</p>%s</div></section>""" % (
-    feats([('chat2', 'Text with no cell signal' + BETA, 'Your Dash Detector sends and receives texts by long-range radio, often a few miles, on Meshtastic or MeshCore, the two popular off-grid texting networks. No extra radio needed. Heltec V4 for now.'),
-           ('people', 'Camp text' + BETA, 'Text a friend&rsquo;s phone at camp through your Dash Detector. It tries Bluetooth, then a direct Wi-Fi link, then radio, whichever reaches. Heltec V4 for now.'),
-           ('sos', 'SOS', 'One button sends an emergency message with your position, and repeats it every five minutes until you cancel.'),
-           ('phone', 'Let a friend join' + BETA, 'Approve a second phone and choose what it can do. Guests see finds and messages but can&rsquo;t change your settings.'),
-           ('scan', 'See what&rsquo;s around you' + BETA, 'Lists the Wi-Fi networks and Bluetooth devices nearby, with anything suspicious at the top.'),
-           ('map', 'Map signals as you drive', 'Records the Wi-Fi networks and radio coverage you pass on its own map page. Off until you start it, kept on your phone, and you can export a file for WiGLE, the public Wi-Fi map.'),
-           ('shield', 'Use several together' + BETA, 'With Detector Fleet, your Dash Detectors keep in touch by encrypted radio and pass on SOS and camp alerts, so one can guard camp while you&rsquo;re out. Heltec V4 for now.'),
-           ('sat', 'Alerts over Starlink' + BETA, 'Leave a Dash Detector at your vehicle and its alerts reach your phone through the vehicle&rsquo;s Starlink, sealed so only you can read them. Heltec V4 for now.'),
-           ('lock', 'Stays up to date', 'The app tells you when an update is ready and installs it over Bluetooth. Only updates signed by us install, and a failed one keeps the old version.'),
-           ('pin', 'Your location stays private', 'Nothing sends where you are unless you turn on Share my location or tap Send with location. An SOS always includes it, so help can find you.')]),
+<p class="lead" style="margin-bottom:26px">Arriving with the app. Beta means it works but is still being tested.</p>%s<details class="glossbox" id="use"><summary>Using the Dash Detector <span>pairing, alerts, screen, camp watch</span></summary><div style="padding:4px 20px 20px">%s</div></details></div></section>""" % (
+    feats([('chat2', 'Text with no cell signal' + BETA, 'Long-range radio texts on Meshtastic or MeshCore, often a few miles. Heltec V4 for now.'),
+           ('sos', 'SOS', 'One button sends your position and repeats it until you cancel.'),
+           ('people', 'Bring a friend' + BETA, 'Approve a friend&rsquo;s phone so you can text each other at camp.'),
+           ('scan', 'See what&rsquo;s around you' + BETA, 'Nearby Wi-Fi and Bluetooth devices, suspicious ones first.'),
+           ('shield', 'Use several together' + BETA, 'Your Dash Detectors share alerts and guard camp together. Heltec V4 for now.'),
+           ('lock', 'Private by design', 'Your location goes out only when you choose. What it hears stays on your phone.')])
+      + '<details class="glossbox" style="margin-top:28px"><summary>More features <span>4 more</span></summary><div style="padding:4px 20px 20px">' +
+    feats([('map', 'Map signals as you drive', 'Records the networks you pass on your phone; export for WiGLE.'),
+           ('sat', 'Alerts over Starlink' + BETA, 'One left at your vehicle reaches your phone through Starlink. Heltec V4 for now.'),
+           ('phone', 'Guest controls' + BETA, 'Choose what each friend&rsquo;s phone is allowed to do.'),
+           ('chip', 'Stays up to date', 'Signed updates over Bluetooth; a failed one keeps the old version.')]) + '</div></details>',
     feats([('phone', 'Pair in a minute', 'In Trail Dash, open &#8942; Settings &rarr; Dash Detector (or the welcome step Have a Dash Detector?) and tap it under Your detectors. The first phone to pair owns it and reconnects by itself. After that it has its own Detector tab.'),
            ('bell', 'When it finds something', 'Your phone alerts you, and the find shows in the Detector tab and on the map. With no phone nearby, the Dash Detector&rsquo;s own screen lights up instead.'),
            ('gauge', 'Its screen', 'Shows status, recent finds and messages. It stays dark while your phone is connected, because your phone is the display.'),
-           ('power', 'One button', 'Press for the next page or to wake it. Hold 1 second for screen off, 3 seconds to turn it off. Hold 5 seconds in the first minute after power-up to forget paired phones.'),
            ('scan', 'How close is it?', 'Each find is rated from very close to very far. Treat it as a hint, not a distance: walls, bags and pockets weaken signals.'),
            ('pin', 'Trackers', '&ldquo;Owner not nearby&rdquo; means a tracker is away from the person it belongs to. If one keeps following you, take it seriously. Mark your own trackers as yours so they stop alerting.'),
            ('campwatch', 'Camp watch' + BETA, 'Tells you when a new phone shows up near camp. Turn it on from the Detector tab, or let it start by itself once you&rsquo;ve been parked for 10 minutes.')])))
 detector = detector.replace("@@DSTEPS@@", steps([
-    ("Get a board", "Buy one of the ready-made boards below. The Heltec V4 is our tested pick."),
-    ("Install from your browser", "Plug the board into a computer by USB, open our installer in Chrome or Edge, and click Install. No software to download."),
-    ("Pair with Trail Dash", "Open Trail Dash, add your Dash Detector, then leave it powered by USB in your vehicle. Updates come through the app.")]))
+    ("Get a board", "The Heltec V4 is our tested pick. Recommended setups are on the installer page."),
+    ("Install from your browser", "Plug it into a computer and click Install in Chrome or Edge."),
+    ("Pair with Trail Dash", "Add it in the app, then leave it on USB power in your vehicle.")]))
 detector = detector.replace("@@DGLOSS@@", glossary([
     ("LoRa", "Long-range, low-power radio. It carries short texts for miles without cell service or a license."),
     ("Meshtastic and MeshCore", "Two free, popular networks for texting over LoRa. Your Dash Detector can use either."),

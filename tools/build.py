@@ -9,7 +9,7 @@ the last number rolls over at 99 (0.0.99b -> 0.1.0b). Every site version before 
 import math, os, html, json
 import versions_page
 
-SITE_VERSION = "0.0.6b"
+SITE_VERSION = "0.0.7b"
 # Set True once rockcatlabs.com is bought and verified in GitHub: writes the CNAME file for the custom domain.
 USE_DOMAIN = True
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -685,15 +685,16 @@ const say=(t,c)=>{st.textContent=t;st.className='small '+(c||'')};
 const mailto=d=>{const b=d.message+'\\n\\n'+d.name+(d.email?' ('+d.email+')':'');
  location.href='mailto:'+TO+'?subject='+encodeURIComponent('Rockcat Labs: '+(d.topic||'Message'))+'&body='+encodeURIComponent(b)};
 if(!KEY)send.textContent='Open in my email app';
-const APP='Summary:\\nSteps taken:\\nExpected result:\\nActual result:\\nError message (if any):\\nDevice model and Android version:\\nTrail Dash version (Settings > About):';
-const DET='Summary:\\nBoard (for example Heltec V4):\\nSteps taken:\\nExpected result:\\nActual result:\\nDevice model and Android version:\\nTrail Dash version (Settings > About):';
-const HINTS={'Dash Detector':DET,
- 'Connected devices':'Device make and model (OBD2 adapter, sensor, dash cam, or other):\\nConnection type (Bluetooth, Wi-Fi, or USB):\\nWhat happened:\\nDevice model and Android version:\\nTrail Dash version (Settings > About):',
- 'Radio report':'Radio make and model:\\nRadio firmware version:\\nConnection type (USB-C, Bluetooth, or programming cable):\\nFunction used (control, programming, scanning, or APRS):\\nWorks, or what went wrong:\\nDevice model and Android version:\\nTrail Dash version (Settings > About):',
- 'Partnership or press':'Organization:\\nNature of your inquiry:\\nTimeline (if any):',
- 'Other':'Details:'};
+const HINTS={
+ 'Trail Dash app':'Screen or feature (dash, map, radio, alerts, Glovebox…):\\nWhat you did:\\nWhat happened:\\nWhat you expected:\\nVehicle year, make and model (if it matters):\\nPhone model and Android version:\\nTrail Dash version (Settings > About):',
+ 'Dash Detector':'Board (for example Heltec V4 or V4 touch kit):\\nFirmware version (Detector tab > Firmware):\\nInstalled with (web installer or the app):\\nWhat you did:\\nWhat happened:\\nPhone model and Android version:\\nTrail Dash version (Settings > About):',
+ 'Connected devices':'Device make and model (OBD2 adapter, sensor, dash cam…):\\nConnection (Bluetooth, Wi-Fi or USB):\\nVehicle year, make and model (for OBD2):\\nWhat you did:\\nWhat happened:\\nPhone model and Android version:\\nTrail Dash version (Settings > About):',
+ 'Radio report':'Radio make and model:\\nRadio firmware version:\\nConnection (USB-C, Bluetooth or programming cable):\\nFeature used (control, programming, scanning or APRS):\\nWorks, or what went wrong:\\nPhone model and Android version:\\nTrail Dash version (Settings > About):',
+ 'Partnership or press':'Organization:\\nYour role:\\nWhat you have in mind:\\nTimeline (if any):\\nWebsite or links:',
+ 'Other':'What it is about:\\nPage or screen (if any):\\nDetails:'};
+
 const msg=document.getElementById('cmsg'), topic=f.elements.topic;
-const hint=()=>{msg.placeholder=HINTS[topic.value]||APP};topic.addEventListener('change',hint);hint();
+const hint=()=>{msg.placeholder=HINTS[topic.value]||''};topic.addEventListener('change',hint);hint();
 f.addEventListener('submit',async e=>{e.preventDefault();const d=val();
  if(!d.name.trim()||!d.message.trim()||!/^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$/.test(d.email)){say('Please fill in your name, a valid email, and a message.','err');return}
  if(!KEY){mailto(d);return}

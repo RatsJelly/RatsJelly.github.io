@@ -78,6 +78,8 @@ def page():
             "features": types["Feature"], "design": types["Design"], "fixes": types["Fix"],
             "first_date": day(d0), "latest_date": day(d1), "first_day": days[first[1]],
             "latest": last[0], "busiest_date": day(bday), "busiest_count": bcount}
+    st = support_resolved() or 0
+    fill.update(support_tickets="{:,} support ticket{}".format(st, "" if st == 1 else "s"), support_verb="has" if st == 1 else "have")
     sec = about()
     def render(text):
         out = html.escape(text.format(**fill))

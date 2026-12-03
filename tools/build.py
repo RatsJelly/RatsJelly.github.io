@@ -9,7 +9,7 @@ the last number rolls over at 99 (0.0.99b -> 0.1.0b). Every site version before 
 import math, os, html, json
 import versions_page
 
-SITE_VERSION = "0.0.20b"
+SITE_VERSION = "0.0.21b"
 # Set True once rockcatlabs.com is bought and verified in GitHub: writes the CNAME file for the custom domain.
 USE_DOMAIN = True
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -279,6 +279,12 @@ nav a:hover{color:var(--nightink)}nav a[aria-current]{color:var(--nightink);box-
 .steps li{counter-increment:st;position:relative;padding:0 0 0 46px}
 .steps li::before{content:counter(st);position:absolute;left:0;top:0;width:32px;height:32px;border-radius:50%;background:var(--ink);color:#fff;font-weight:650;font-size:15px;display:grid;place-items:center}
 .steps b{display:block;font-size:17px;font-weight:650;color:var(--ink);margin:4px 0 4px}.steps span{color:var(--muted);font-size:15.5px;line-height:1.55}
+.glossband{padding-top:clamp(28px,4vw,44px)!important;padding-bottom:clamp(28px,4vw,44px)!important}
+.glossbox{border:1px solid var(--line);border-radius:12px;background:#fff}
+.glossbox summary{cursor:pointer;list-style:none;display:flex;align-items:baseline;gap:12px;padding:16px 20px;font-weight:650;font-size:18px;color:var(--ink)}
+.glossbox summary::-webkit-details-marker{display:none}.glossbox summary::after{content:"+";margin-left:auto;font-size:22px;font-weight:400;color:var(--muted)}
+.glossbox[open] summary::after{content:"−"}.glossbox summary span{font-size:14px;font-weight:400;color:var(--muted)}
+.glossbox .gloss{margin:0;padding:0 20px 18px}
 .gloss{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:14px 32px;margin:22px 0 0}
 .gloss div{border-top:1px solid var(--line);padding-top:12px}.gloss dt{font-weight:650;color:var(--ink);font-size:15.5px}.gloss dd{margin:3px 0 0;color:var(--muted);font-size:15px;line-height:1.55}
 .split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,5vw,72px);align-items:start}
@@ -460,7 +466,8 @@ def steps(items):
 
 def glossary(items):
     """'Words you'll see': [(word, plain meaning)]."""
-    return '<dl class="gloss">' + "".join('<div><dt>%s</dt><dd>%s</dd></div>' % t for t in items) + '</dl>'
+    return ('<details class="glossbox"><summary>Words you&rsquo;ll see <span>%d terms explained</span></summary><dl class="gloss">' % len(items)
+            + "".join('<div><dt>%s</dt><dd>%s</dd></div>' % t for t in items) + '</dl></details>')
 
 def radio_list(groups, note=""):
     """'Supported radios' dropdown (owner, 2026-12-01 9:26 AM). groups: [(heading or None, [(name, tested), ...])].
@@ -561,10 +568,10 @@ trail = ("""
 <tr><td>Dash Detector</td><td>Beta</td></tr></tbody></table>
 <p class="small muted" style="margin-top:12px">Confirmed radios drop their Beta tag through the <a href="radios.html">tested-radios list</a>, with no app update.</p></div>
 </div></section>
-<section class="band paper"><div class="wrap"><h2>Words you&rsquo;ll see</h2>@@TDGLOSS@@</div></section>
 <section class="band"><div class="wrap split"><div><h2>Private by design</h2><p>Your vehicles, trips, documents and radio logs stay on your phone. When a map or weather service needs to know where you are, it only gets a rough area (about 1 km).</p>
 <a class="btn" href="privacy.html">Read the privacy policy</a></div>
 <div><h2>Questions?</h2><p>Write to us any time, or use Report a problem in the app.</p>%s</div></div></section>
+<section class="band paper glossband"><div class="wrap">@@TDGLOSS@@</div></section>
 """) % (app_icon('appicon', 't'), TAGLINE, PHONE,
        feats([('gauge', 'See what your engine is doing', 'Live readings like coolant temperature and battery voltage, and check-engine codes explained in plain words. Needs a Bluetooth OBD2 adapter.'),
               ('tilt', 'Know before it gets too steep', 'Shows how far you&rsquo;re leaning side to side and nose up or down, and warns you early. If you roll over, it can call for help unless you cancel.'),
@@ -604,7 +611,6 @@ detector = ("""
 <section class="band paper"><div class="wrap"><h2>How it works</h2>@@DSTEPS@@</div></section>
 <section class="band"><div class="wrap"><h2>What it watches for</h2>%s<p class="small muted" style="margin-top:28px">What it hears goes only to your phone and stays there.</p></div></section>
 @@DETAPP@@
-<section class="band paper" id="words"><div class="wrap"><h2>Words you&rsquo;ll see</h2>@@DGLOSS@@</div></section>
 <section class="band" id="need"><div class="wrap split"><div><h2>What you need</h2><p class="need">A supported board, any USB power (a phone charger works), and your phone, which supplies the position. The Heltec V4 (standard, not the V4-R8) is our tested pick; LilyGO, Freenove, and other Heltec boards are supported too (<a href="@@BOARDS@@">see all boards</a>). <b class="avoid">Avoid other ESP32 types (plain ESP32, C3, C5, C6): only ESP32-S3 works.</b> <span>Optional: your own Meshtastic or MeshCore radio.</span><span>Other DIY boards: the Seeed XIAO ESP32S3 &amp; Wio-SX1262 kit should work but isn't supported yet (<a href="mailto:support@rockcatlabs.com?subject=Board%%20support%%3A%%20Seeed%%20XIAO%%20ESP32S3%%20%%26%%20Wio-SX1262">ask us to add it</a>).</span></p>
 </div>
 <div><h2>Install</h2><p>Install the Dash Detector software from your browser in one click: use Chrome or Edge on a computer, with the board plugged in by USB. After that, Trail Dash keeps it up to date.</p><div class="btns"><a class="btn solid" href="%s">Open the installer</a></div><p style="margin-top:22px">Questions:</p>%s<p class="small muted" style="margin-top:18px">The Dash Detector&rsquo;s detection work builds on <a href="https://squachwatch.com/">SquachWatch</a>. Thank you.</p></div></div>
@@ -626,6 +632,7 @@ detector = ("""
 <p class="pk-p">Get the 863–928&nbsp;MHz standard V4 and the L76K GNSS module.</p>@@ALT_4@@<div class="pills"><span class="pill">Most coverage</span></div>@@FINDS_4@@</div>
 </div></div>
 </section>
+<section class="band paper glossband" id="words"><div class="wrap">@@DGLOSS@@</div></section>
 """) % (FLASHER, DETECTOR,
        feats([('pin', 'Trackers that follow you', 'Item trackers (like AirTags) that keep showing up wherever you go, not ones simply passing by.'),
               ('campwatch', 'Strangers near camp', 'Camp watch tells you when a phone or device that isn&rsquo;t part of your group comes close.'),

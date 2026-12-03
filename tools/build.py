@@ -9,7 +9,7 @@ the last number rolls over at 99 (0.0.99b -> 0.1.0b). Every site version before 
 import math, os, html, json
 import versions_page
 
-SITE_VERSION = "0.0.5b"
+SITE_VERSION = "0.0.6b"
 # Set True once rockcatlabs.com is bought and verified in GitHub: writes the CNAME file for the custom domain.
 USE_DOMAIN = True
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -659,7 +659,7 @@ support = ("""
 <form class="cform" id="cform" novalidate>
 <div class="row2"><label>Name<input name="name" autocomplete="name" required maxlength="100"></label>
 <label>Email<input name="email" type="email" autocomplete="email" required maxlength="200"></label></div>
-<label>What is it about?<select name="topic"><option>Trail Dash app</option><option>Dash Detector</option><option>Radio report</option><option>Partnership or press</option><option>Other</option></select></label>
+<label>What is it about?<select name="topic"><option>Trail Dash app</option><option>Dash Detector</option><option>Connected devices</option><option>Radio report</option><option>Partnership or press</option><option>Other</option></select></label>
 
 <label>Message<textarea name="message" id="cmsg" rows="10" required maxlength="5000"></textarea></label>
 <input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
@@ -688,6 +688,7 @@ if(!KEY)send.textContent='Open in my email app';
 const APP='Summary:\\nSteps taken:\\nExpected result:\\nActual result:\\nError message (if any):\\nDevice model and Android version:\\nTrail Dash version (Settings > About):';
 const DET='Summary:\\nBoard (for example Heltec V4):\\nSteps taken:\\nExpected result:\\nActual result:\\nDevice model and Android version:\\nTrail Dash version (Settings > About):';
 const HINTS={'Dash Detector':DET,
+ 'Connected devices':'Device make and model (OBD2 adapter, sensor, dash cam, or other):\\nConnection type (Bluetooth, Wi-Fi, or USB):\\nWhat happened:\\nDevice model and Android version:\\nTrail Dash version (Settings > About):',
  'Radio report':'Radio make and model:\\nRadio firmware version:\\nConnection type (USB-C, Bluetooth, or programming cable):\\nFunction used (control, programming, scanning, or APRS):\\nWorks, or what went wrong:\\nDevice model and Android version:\\nTrail Dash version (Settings > About):',
  'Partnership or press':'Organization:\\nNature of your inquiry:\\nTimeline (if any):',
  'Other':'Details:'};

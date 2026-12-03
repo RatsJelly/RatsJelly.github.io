@@ -9,7 +9,7 @@ the last number rolls over at 99 (0.0.99b -> 0.1.0b). Every site version before 
 import math, os, html, json
 import versions_page
 
-SITE_VERSION = "0.0.19b"
+SITE_VERSION = "0.0.20b"
 # Set True once rockcatlabs.com is bought and verified in GitHub: writes the CNAME file for the custom domain.
 USE_DOMAIN = True
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -604,7 +604,11 @@ detector = ("""
 <section class="band paper"><div class="wrap"><h2>How it works</h2>@@DSTEPS@@</div></section>
 <section class="band"><div class="wrap"><h2>What it watches for</h2>%s<p class="small muted" style="margin-top:28px">What it hears goes only to your phone and stays there.</p></div></section>
 @@DETAPP@@
-<section class="band paper" id="setups"><div class="wrap"><h2>Recommended setups</h2>
+<section class="band paper" id="words"><div class="wrap"><h2>Words you&rsquo;ll see</h2>@@DGLOSS@@</div></section>
+<section class="band" id="need"><div class="wrap split"><div><h2>What you need</h2><p class="need">A supported board, any USB power (a phone charger works), and your phone, which supplies the position. The Heltec V4 (standard, not the V4-R8) is our tested pick; LilyGO, Freenove, and other Heltec boards are supported too (<a href="@@BOARDS@@">see all boards</a>). <b class="avoid">Avoid other ESP32 types (plain ESP32, C3, C5, C6): only ESP32-S3 works.</b> <span>Optional: your own Meshtastic or MeshCore radio.</span><span>Other DIY boards: the Seeed XIAO ESP32S3 &amp; Wio-SX1262 kit should work but isn't supported yet (<a href="mailto:support@rockcatlabs.com?subject=Board%%20support%%3A%%20Seeed%%20XIAO%%20ESP32S3%%20%%26%%20Wio-SX1262">ask us to add it</a>).</span></p>
+</div>
+<div><h2>Install</h2><p>Install the Dash Detector software from your browser in one click: use Chrome or Edge on a computer, with the board plugged in by USB. After that, Trail Dash keeps it up to date.</p><div class="btns"><a class="btn solid" href="%s">Open the installer</a></div><p style="margin-top:22px">Questions:</p>%s<p class="small muted" style="margin-top:18px">The Dash Detector&rsquo;s detection work builds on <a href="https://squachwatch.com/">SquachWatch</a>. Thank you.</p></div></div>
+<div class="wrap" id="setups" style="margin-top:clamp(40px,5vw,64px)"><h2>Recommended setups</h2>
 <p class="setups-note"><b>Start with one; add more later.</b> Pair more than one and Trail Dash shares the work between them, so you can mix boards to hear more. Every LoRa board can text on Meshtastic or MeshCore.</p>
 <div class="legend" aria-hidden="true"><span><i class="d-all"></i>Every board</span><span><i class="d-lora"></i>Added by LoRa boards</span><span><i class="d-sub"></i>Added by sub-GHz boards</span></div>
 <div class="picks">
@@ -620,11 +624,8 @@ detector = ("""
 <div class="pick"><div class="pk-l">Best combo (most coverage)</div><h3>Heltec V4 + GNSS (DIY) + LilyGO T-Embed CC1101</h3>
 <p>LoRa and sub-GHz finds together, offline texting from the V4, and Trail Dash shares the work between both detectors.</p>
 <p class="pk-p">Get the 863–928&nbsp;MHz standard V4 and the L76K GNSS module.</p>@@ALT_4@@<div class="pills"><span class="pill">Most coverage</span></div>@@FINDS_4@@</div>
-</div></div></section>
-<section class="band paper" id="words"><div class="wrap"><h2>Words you&rsquo;ll see</h2>@@DGLOSS@@</div></section>
-<section class="band" id="need"><div class="wrap split"><div><h2>What you need</h2><p class="need">A supported board, any USB power (a phone charger works), and your phone, which supplies the position. The Heltec V4 (standard, not the V4-R8) is our tested pick; LilyGO, Freenove, and other Heltec boards are supported too (<a href="@@BOARDS@@">see all boards</a>). <b class="avoid">Avoid other ESP32 types (plain ESP32, C3, C5, C6): only ESP32-S3 works.</b> <span>Optional: your own Meshtastic or MeshCore radio.</span><span>Other DIY boards: the Seeed XIAO ESP32S3 &amp; Wio-SX1262 kit should work but isn't supported yet (<a href="mailto:support@rockcatlabs.com?subject=Board%%20support%%3A%%20Seeed%%20XIAO%%20ESP32S3%%20%%26%%20Wio-SX1262">ask us to add it</a>).</span></p>
-</div>
-<div><h2>Install</h2><p>Install the Dash Detector software from your browser in one click: use Chrome or Edge on a computer, with the board plugged in by USB. After that, Trail Dash keeps it up to date.</p><div class="btns"><a class="btn solid" href="%s">Open the installer</a></div><p style="margin-top:22px">Questions:</p>%s<p class="small muted" style="margin-top:18px">The Dash Detector&rsquo;s detection work builds on <a href="https://squachwatch.com/">SquachWatch</a>. Thank you.</p></div></div></section>
+</div></div>
+</section>
 """) % (FLASHER, DETECTOR,
        feats([('pin', 'Trackers that follow you', 'Item trackers (like AirTags) that keep showing up wherever you go, not ones simply passing by.'),
               ('campwatch', 'Strangers near camp', 'Camp watch tells you when a phone or device that isn&rsquo;t part of your group comes close.'),

@@ -9,7 +9,7 @@ the last number rolls over at 99 (0.0.99b -> 0.1.0b). Every site version before 
 import math, os, html, json
 import versions_page
 
-SITE_VERSION = "0.0.18b"
+SITE_VERSION = "0.0.19b"
 # Set True once rockcatlabs.com is bought and verified in GitHub: writes the CNAME file for the custom domain.
 USE_DOMAIN = True
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -257,6 +257,8 @@ nav a:hover{color:var(--nightink)}nav a[aria-current]{color:var(--nightink);box-
 .btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
 .btn{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border-radius:10px;font:600 16px Inter,system-ui,sans-serif;text-decoration:none;border:1.5px solid var(--ink);color:var(--ink);cursor:pointer;background:none}
 .btn.solid{background:var(--ink);color:#fff}.btn:hover{opacity:.88}
+.cta{display:flex;align-items:center;justify-content:space-between;gap:16px;width:100%;box-sizing:border-box;margin-top:28px;padding:16px 22px;border-radius:12px;background:var(--ink);color:#fff;text-decoration:none}
+.cta b{display:block;font-size:18px;font-weight:650}.cta small{display:block;font-size:14px;line-height:1.45;color:rgba(255,255,255,.78);margin-top:3px}.cta i{font-style:normal;font-size:24px;flex:none}.cta:hover{opacity:.9}
 .night .btn{border-color:var(--tan);color:var(--tan)}.night .btn.solid{background:var(--tan);color:var(--night)}
 .pill{display:inline-block;font-size:13px;font-weight:600;padding:5px 11px;border-radius:99px;border:1px solid var(--line);background:#fff;color:var(--muted);margin:0 6px 8px 0}
 .pill.red{color:var(--accent);border-color:#D8C6AA}
@@ -597,8 +599,7 @@ detector = ("""
 <section class="band hero"><div class="wrap">
 <div class="rise"><div class="eyebrow">Companion hardware for Trail Dash</div><h1>Dash Detector</h1><p class="lead">A small add-on: a DIY or off-the-shelf radio running our firmware. It quietly listens around your vehicle or camp, tells you on your phone when a tracker follows you or a stranger&rsquo;s phone comes near, and lets your group text with no cell signal.</p>
 <p><span class="pill red">Coming soon</span><span class="pill">DIY Add-on</span><span class="pill">ESP32-S3 boards</span><span class="pill">Built-in Meshtastic</span></p>
-<div class="btns"><a class="btn solid" href="%s">Install the software</a></div>
-<p class="small" style="margin-top:12px">One click in Chrome or Edge on a computer, with the board plugged in by USB.</p></div>
+<a class="cta" href="%s"><span><b>Install the software</b><small>One click in Chrome or Edge on a computer, with the board plugged in by USB.</small></span><i aria-hidden="true">&rarr;</i></a></div>
 <div class="device">%s</div></div></section>
 <section class="band paper"><div class="wrap"><h2>How it works</h2>@@DSTEPS@@</div></section>
 <section class="band"><div class="wrap"><h2>What it watches for</h2>%s<p class="small muted" style="margin-top:28px">What it hears goes only to your phone and stays there.</p></div></section>

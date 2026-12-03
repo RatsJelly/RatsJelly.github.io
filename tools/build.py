@@ -9,7 +9,7 @@ the last number rolls over at 99 (0.0.99b -> 0.1.0b). Every site version before 
 import math, os, html, json, re
 import versions_page
 
-SITE_VERSION = "0.0.26b"
+SITE_VERSION = "0.0.27b"
 # Set True once rockcatlabs.com is bought and verified in GitHub: writes the CNAME file for the custom domain.
 USE_DOMAIN = True
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -249,7 +249,7 @@ header.top{position:sticky;top:0;z-index:9;background:var(--night);color:var(--n
 header.top .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:6px 28px;padding:14px 0}
 .brand{display:flex;align-items:center;gap:12px;font-size:20px;font-weight:650;letter-spacing:-.01em;color:var(--nightink);text-decoration:none;margin-right:auto}
 .mark{width:36px;height:36px}
-nav{display:flex;flex-wrap:wrap;gap:2px 4px;align-items:center}.navgrp{display:flex;flex-direction:column;align-items:flex-end}.navgrp a{padding-top:4px;padding-bottom:2px}.navgrp a.sub{font-size:12.5px;padding-top:0;padding-bottom:4px;line-height:1.2}nav a{color:var(--nightmuted);text-decoration:none;padding:10px 12px;border-radius:8px;font-size:15px;font-weight:500}
+nav{display:flex;flex-wrap:wrap;gap:2px 4px;align-items:flex-start}.navgrp{display:flex;flex-direction:column;align-items:flex-end}.navgrp a.sub{font-size:12.5px;padding:0 12px 6px;margin-top:-8px;line-height:1.2}nav a{color:var(--nightmuted);text-decoration:none;padding:10px 12px;border-radius:8px;font-size:15px;font-weight:500}
 nav a:hover{color:var(--nightink)}nav a[aria-current]{color:var(--nightink);box-shadow:inset 0 -2px 0 var(--tan);border-radius:0}
 .hero .wrap.plain{display:block}.hero .wrap{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(32px,5vw,72px);align-items:center}
 .device{background:var(--night);border-radius:20px;padding:clamp(18px,3vw,34px);box-shadow:0 24px 60px -30px rgba(20,17,16,.55)}

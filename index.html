@@ -78,7 +78,7 @@ nav a:hover{color:var(--nightink)}nav a[aria-current]{color:var(--nightink);box-
 .split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,5vw,72px);align-items:start}
 .copyrow{display:flex;flex-wrap:wrap;align-items:center;gap:12px;font-size:clamp(19px,2.2vw,24px);font-weight:600}
 .copyrow .ic{color:var(--accent)}.night .copyrow .ic{color:var(--tan)}
-.copied{font-size:13px;font-weight:500;color:var(--muted);margin-left:10px}footer .copied{color:var(--nightmuted)}
+.copybtn{font:500 13px/1 Inter,system-ui,sans-serif;color:var(--muted);background:none;border:1px solid var(--line,#d9d3ca);border-radius:6px;padding:6px 10px;cursor:pointer}.copybtn:hover{color:var(--ink,#1c1a18)}.night .copybtn{color:var(--nightmuted);border-color:rgba(255,255,255,.25)}
 table{border-collapse:collapse;width:100%;font-size:16px}th,td{text-align:left;padding:12px 14px 12px 0;border-bottom:1px solid var(--line);vertical-align:top}
 th{font-size:14px;font-weight:600;color:var(--muted)}
 .cform{display:grid;gap:16px}.cform label{display:grid;gap:6px;font-size:15px;font-weight:600}
@@ -190,9 +190,8 @@ h2{margin-bottom:10px}.eyebrow{margin-bottom:8px}.lead{margin-bottom:10px}
 <script>{
 {const t=document.getElementById('totop');const f=()=>t.classList.toggle('show',scrollY>700);addEventListener('scroll',f,{passive:true});f();
  t.addEventListener('click',e=>{e.preventDefault();scrollTo({top:0,behavior:'smooth'});document.querySelector('header .brand')?.focus({preventScroll:true})})}
-for(const a of document.querySelectorAll('a[href^="mailto:"]')){a.addEventListener('click',()=>{const t=a.href.slice(7).split('?')[0];
- try{navigator.clipboard.writeText(t).then(()=>{let n=a.nextElementSibling;if(!n||!n.classList.contains('copied')){n=document.createElement('span');n.className='copied';a.after(n)}
-  n.textContent='Address copied';clearTimeout(n._t);n._t=setTimeout(()=>n.remove(),2500)}).catch(()=>{})}catch(e){}})}
+for(const b of document.querySelectorAll('.copybtn')){b.addEventListener('click',()=>{const t=b.dataset.copy;
+ try{navigator.clipboard.writeText(t).then(()=>{b.textContent='Copied';clearTimeout(b._t);b._t=setTimeout(()=>b.textContent='Copy address',2500)}).catch(()=>{})}catch(e){}})}
 
 }</script>
 </body></html>

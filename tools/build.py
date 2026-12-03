@@ -8,7 +8,7 @@ Site version is in SITE_VERSION; bump it on every change.
 import math, os, html, json
 import versions_page
 
-SITE_VERSION = "1.12.4"
+SITE_VERSION = "1.12.5"
 # Set True once rockcatlabs.com is bought and verified in GitHub: writes the CNAME file for the custom domain.
 USE_DOMAIN = True
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -627,12 +627,13 @@ support = ("""
 <h1>Support</h1><p class="lead">Use the form below or email us.</p>%s
 </div></section>
 <section class="band paper" id="contact"><div class="wrap split">
-<div><h2>Send us a message</h2><p class="muted">Choose a topic; the message box shows which details help most.</p>
+<div><h2>Send us a message</h2><p class="muted">Choose a topic and the part of the app; the message box shows which details help most.</p>
 <p class="small muted">Messages go to %s. We only use what you send to answer you.</p></div>
 <form class="cform" id="cform" novalidate>
 <div class="row2"><label>Name<input name="name" autocomplete="name" required maxlength="100"></label>
 <label>Email<input name="email" type="email" autocomplete="email" required maxlength="200"></label></div>
-<label>Topic<select name="topic"><option>Question</option><option>Bug report</option><option>Radio report</option><option>Partnership or press</option><option>Other</option></select></label>
+<div class="row2"><label>Topic<select name="topic"><option>Question</option><option>Bug report</option><option>Radio report</option><option>Partnership or press</option><option>Other</option></select></label>
+<label>Part of the app<select name="area"><optgroup label="Trail Dash"><option>Trail Dash (general)</option><option>Dash and gauges</option><option>Vehicle and OBD2</option><option>Trail map</option><option>Radio</option><option>Messages and mesh</option><option>Alerts</option><option>Glovebox</option><option>Camp and gear</option><option>Automation triggers</option><option>Android Auto</option></optgroup><optgroup label="Dash Detector"><option>Dash Detector (general)</option><option>Detector install and updates</option><option>Detector pairing</option></optgroup><optgroup label="Other"><option>Website</option><option>Not sure</option></optgroup></select></label></div>
 <label>Message<textarea name="message" id="cmsg" rows="10" required maxlength="5000"></textarea></label>
 <input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
 <div class="btns" style="margin-top:6px"><button class="btn solid" type="submit" id="csend">Send message</button></div>
@@ -655,7 +656,7 @@ const f=document.getElementById('cform'), st=document.getElementById('cstatus'),
 const val=()=>Object.fromEntries(new FormData(f));
 const say=(t,c)=>{st.textContent=t;st.className='small '+(c||'')};
 const mailto=d=>{const b=d.message+'\\n\\n'+d.name+(d.email?' ('+d.email+')':'');
- location.href='mailto:'+TO+'?subject='+encodeURIComponent('Rockcat Labs: '+(d.topic||'Message'))+'&body='+encodeURIComponent(b)};
+ location.href='mailto:'+TO+'?subject='+encodeURIComponent('Rockcat Labs: '+(d.topic||'Message')+(d.area?' · '+d.area:''))+'&body='+encodeURIComponent(b)};
 if(!KEY)send.textContent='Open in my email app';
 const HINTS={
  'Question':'Trail Dash version (Settings > About):\\nDevice model and Android version:\\nRadio make and model (if applicable):\\nSteps taken:\\nObserved behavior:\\nExpected behavior:\\nQuestion:',
@@ -671,7 +672,7 @@ f.addEventListener('submit',async e=>{e.preventDefault();const d=val();
  if(d.botcheck)return;
  send.disabled=true;say('Sending…');
  try{const r=await fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},
-   body:JSON.stringify({access_key:KEY,subject:'Rockcat Labs: '+d.topic,from_name:'rockcatlabs.com',name:d.name,email:d.email,replyto:d.email,topic:d.topic,message:d.message})});
+   body:JSON.stringify({access_key:KEY,subject:'Rockcat Labs: '+d.topic+' · '+d.area,from_name:'rockcatlabs.com',name:d.name,email:d.email,replyto:d.email,topic:d.topic,area:d.area,message:d.message})});
   const j=await r.json().catch(()=>({}));
   if(r.ok&&j.success!==false){f.reset();say('Thanks, your message was sent. We will reply by email.','ok')}
   else throw new Error()}

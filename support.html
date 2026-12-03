@@ -54,6 +54,12 @@ nav a:hover{color:var(--nightink)}nav a[aria-current]{color:var(--nightink);box-
 .product .ic{background:var(--night);color:var(--tan);padding:16px;stroke-width:2}
 .product .go{color:var(--accent);font-weight:600;margin-top:auto}
 .appicon{width:88px;height:88px;border-radius:20px;box-shadow:0 10px 24px -12px rgba(0,0,0,.45)}
+.steps{list-style:none;counter-reset:st;margin:26px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:18px 28px}
+.steps li{counter-increment:st;position:relative;padding:0 0 0 46px}
+.steps li::before{content:counter(st);position:absolute;left:0;top:0;width:32px;height:32px;border-radius:50%;background:var(--ink);color:#fff;font-weight:650;font-size:15px;display:grid;place-items:center}
+.steps b{display:block;font-size:17px;font-weight:650;color:var(--ink);margin:4px 0 4px}.steps span{color:var(--muted);font-size:15.5px;line-height:1.55}
+.gloss{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:14px 32px;margin:22px 0 0}
+.gloss div{border-top:1px solid var(--line);padding-top:12px}.gloss dt{font-weight:650;color:var(--ink);font-size:15.5px}.gloss dd{margin:3px 0 0;color:var(--muted);font-size:15px;line-height:1.55}
 .split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,5vw,72px);align-items:start}
 .copyrow{display:flex;flex-wrap:wrap;align-items:center;gap:12px;font-size:clamp(19px,2.2vw,24px);font-weight:600}
 .copyrow .ic{color:var(--accent)}.night .copyrow .ic{color:var(--tan)}

@@ -9,7 +9,7 @@ the last number rolls over at 99 (0.0.99b -> 0.1.0b). Every site version before 
 import math, os, html, json
 import versions_page
 
-SITE_VERSION = "0.0.8b"
+SITE_VERSION = "0.0.10b"
 # Set True once rockcatlabs.com is bought and verified in GitHub: writes the CNAME file for the custom domain.
 USE_DOMAIN = True
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -273,6 +273,12 @@ nav a:hover{color:var(--nightink)}nav a[aria-current]{color:var(--nightink);box-
 .product .ic{background:var(--night);color:var(--tan);padding:16px;stroke-width:2}
 .product .go{color:var(--accent);font-weight:600;margin-top:auto}
 .appicon{width:88px;height:88px;border-radius:20px;box-shadow:0 10px 24px -12px rgba(0,0,0,.45)}
+.steps{list-style:none;counter-reset:st;margin:26px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:18px 28px}
+.steps li{counter-increment:st;position:relative;padding:0 0 0 46px}
+.steps li::before{content:counter(st);position:absolute;left:0;top:0;width:32px;height:32px;border-radius:50%;background:var(--ink);color:#fff;font-weight:650;font-size:15px;display:grid;place-items:center}
+.steps b{display:block;font-size:17px;font-weight:650;color:var(--ink);margin:4px 0 4px}.steps span{color:var(--muted);font-size:15.5px;line-height:1.55}
+.gloss{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:14px 32px;margin:22px 0 0}
+.gloss div{border-top:1px solid var(--line);padding-top:12px}.gloss dt{font-weight:650;color:var(--ink);font-size:15.5px}.gloss dd{margin:3px 0 0;color:var(--muted);font-size:15px;line-height:1.55}
 .split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,5vw,72px);align-items:start}
 .copyrow{display:flex;flex-wrap:wrap;align-items:center;gap:12px;font-size:clamp(19px,2.2vw,24px);font-weight:600}
 .copyrow .ic{color:var(--accent)}.night .copyrow .ic{color:var(--tan)}
@@ -446,6 +452,14 @@ def feats(items):
     # an item may carry a 4th part: extra HTML under the text (e.g. a Supported radios dropdown)
     return '<div class="grid">' + "".join('<div class="feat">%s<h3>%s</h3><p>%s</p>%s</div>' % (ICONS[t[0]], t[1], t[2], t[3] if len(t) > 3 else "") for t in items) + '</div>'
 
+def steps(items):
+    """Numbered 'how to start' steps: [(title, text)]."""
+    return '<ol class="steps">' + "".join('<li><b>%s</b><span>%s</span></li>' % t for t in items) + '</ol>'
+
+def glossary(items):
+    """'Words you'll see': [(word, plain meaning)]."""
+    return '<dl class="gloss">' + "".join('<div><dt>%s</dt><dd>%s</dd></div>' % t for t in items) + '</dl>'
+
 def radio_list(groups, note=""):
     """'Supported radios' dropdown (owner, 2026-12-01 9:26 AM). groups: [(heading or None, [(name, tested), ...])].
     Lists come from the app's RigModels (v2.4.40): Cap.SCAN for the scanner, the control head for control."""
@@ -491,13 +505,13 @@ CONTROL_RADIOS = [("Full control head", [("Kenwood TH-D75A/E", True), ("Kenwood 
     ("Elecraft KX2 / KX3 / K3", False), ("Xiegu G90", False)])]
 
 # ---------------------------------------------------------------- pages
-TAGLINE = "One vehicle dashboard for daily driving, off-roading, and camping. It also has triggers: when a reading, a radio call, or your gear changes, Trail Dash alerts you or takes action."
+TAGLINE = "Your phone becomes a dash for your vehicle: engine readings, how steep you are, offline maps and your radio on one screen. Tell it what to watch for, and it warns you or acts for you."
 
 home = ("""
 <section class="band hero"><div class="wrap">
 <div class="rise">
 <h1>Vehicle software and hardware for people who drive beyond the pavement.</h1>
-<p class="lead">We build Trail Dash, a dashboard app for daily driving, off-roading, and camping, and the Dash Detector, a companion device that watches for wireless threats around the vehicle and serves as your offline camp security.</p>
+<p class="lead">We make Trail Dash, an app that turns your phone into a dash for your vehicle, and the Dash Detector, a small add-on that warns you about trackers and other gadgets nearby and lets your group text with no cell signal.</p>
 <div class="btns"><a class="btn solid" href="trail-dash.html">Trail Dash</a><a class="btn" href="detector.html">Dash Detector</a></div></div>
 <div class="device">%s</div>
 </div>
@@ -510,9 +524,9 @@ home = ("""
 <section class="band paper"><div class="wrap">
 <div class="eyebrow">Products</div><h2>Two products, one dashboard</h2>
 <div class="products" style="margin-top:28px">
-<a class="product" href="trail-dash.html">%s<div><h3>Trail Dash</h3><p>Engine gauges, pitch and roll, radios, power, and trail maps on one screen, built for Android Auto beside Google Maps.</p>
+<a class="product" href="trail-dash.html">%s<div><h3>Trail Dash</h3><p>See your engine readings, how steep you are, offline maps and your radio on one screen, on your phone or your car&rsquo;s screen beside Google Maps.</p>
 <p><span class="pill">Android</span><span class="pill">Android Auto</span><span class="pill red">Coming soon to Google Play</span></p></div><span class="go">Product overview →</span></a>
-<a class="product" href="detector.html">%s<div><h3>Dash Detector <span class="pill" style="margin:0 0 0 6px;vertical-align:middle">DIY Add-on</span></h3><p>A compact device that detects trackers, drones, hidden cameras, and other wireless threats, and texts over Meshtastic with no cell signal.</p>
+<a class="product" href="detector.html">%s<div><h3>Dash Detector <span class="pill" style="margin:0 0 0 6px;vertical-align:middle">DIY Add-on</span></h3><p>A small device you set up from a ready-made board. It tells you when a tracker follows you or a stranger&rsquo;s phone comes near camp, and lets your group text with no cell signal.</p>
 <p><span class="pill">ESP32-S3 boards</span><span class="pill red">Coming soon</span></p></div><span class="go">Product overview →</span></a>
 </div></div></section>
 <section class="band"><div class="wrap"><div class="eyebrow">Principles</div><h2>How we build</h2><div style="margin-top:32px">%s</div></div></section>
@@ -531,11 +545,12 @@ trail = ("""
 <p class="small">Not yet available. A paid app with no ads, accounts, or subscriptions. iPhone version in development.</p></div>
 <div><div class="device">%s</div><p class="caption">Sample screen: Trail Dash on the right, Google Maps on the left, in Android Auto split screen.</p></div>
 </div></section>
-<section class="band paper"><div class="wrap"><h2>Everything on one dash</h2>%s</div></section>
-<section class="band"><div class="wrap"><h2>Built for real trips</h2><p class="lead">A few of the moments Trail Dash is made for.</p>@@EXAMPLES@@</div></section>
+<section class="band paper"><div class="wrap"><h2>Get started in three steps</h2>@@TDSTEPS@@</div></section>
+<section class="band"><div class="wrap"><h2>What it does for you</h2>%s</div></section>
+<section class="band paper"><div class="wrap"><h2>Built for real trips</h2><p class="lead">A few of the moments Trail Dash is made for.</p>@@EXAMPLES@@</div></section>
 <section class="band"><div class="wrap split">
-<div><h2>Multiple vehicles</h2><p>Set up each of your vehicles once. From then on, Trail Dash recognizes which one you're in when its Bluetooth or OBD2 adapter connects, and switches to that vehicle's gauges, trips, and records.</p>
-<p>No screens to mount and no wiring: just your phone and a small Bluetooth OBD2 adapter. Most ELM327-based adapters work.</p>
+<div><h2>More than one vehicle</h2><p>Set up each vehicle once. After that, Trail Dash knows which one you&rsquo;re in as soon as its adapter or Bluetooth connects, and shows that vehicle&rsquo;s readings, trips and records.</p>
+<p>Nothing to mount or wire: just your phone and a small Bluetooth OBD2 adapter that plugs in under the dash. Most adapters labelled &ldquo;ELM327&rdquo; work.</p>
 <p class="small muted">Works with most cars and light trucks: US 1996+, Canada 1998+, Europe 2001+ (gas) or 2004+ (diesel).</p></div>
 <div><h2>What's still Beta</h2><table class="stack"><thead><tr><th>Feature</th><th>Status</th></tr></thead><tbody>
 <tr><td>Android Auto</td><td>Ready</td></tr>
@@ -544,20 +559,32 @@ trail = ("""
 <tr><td>Dash Detector</td><td>Beta</td></tr></tbody></table>
 <p class="small muted" style="margin-top:12px">Confirmed radios drop their Beta tag through the <a href="radios.html">tested-radios list</a>, with no app update.</p></div>
 </div></section>
-<section class="band paper"><div class="wrap split"><div><h2>Private by design</h2><p>Your vehicles, tracks, documents, and radio logs stay on your phone. Online services receive your location rounded to about 1 km.</p>
+<section class="band paper"><div class="wrap"><h2>Words you&rsquo;ll see</h2>@@TDGLOSS@@</div></section>
+<section class="band"><div class="wrap split"><div><h2>Private by design</h2><p>Your vehicles, trips, documents and radio logs stay on your phone. When a map or weather service needs to know where you are, it only gets a rough area (about 1 km).</p>
 <a class="btn" href="privacy.html">Read the privacy policy</a></div>
 <div><h2>Questions?</h2><p>Write to us any time, or use Report a problem in the app.</p>%s</div></div></section>
 """) % (app_icon('appicon', 't'), TAGLINE, PHONE,
-       feats([('gauge', 'Gauges and OBD2', 'Live engine data from a Bluetooth OBD2 adapter, plain-language trouble codes, and trip and fuel records.'),
-              ('tilt', 'Pitch and roll', 'Tilt warnings before things get steep, plus an optional rollover beacon you can cancel.'),
-              ('auto', 'Made for Android Auto', 'Runs beside Google Maps in split screen and can show its next turn.'),
-              ('radio', 'Ham and GMRS radio', 'Full radio control and programming over USB-C or Bluetooth, APRS, Winlink email, mesh messaging, and a map of reachable repeaters.'),
-              ('trigger', 'Triggers and automation', 'Choose a reading, a radio call, or a Bluetooth or Wi-Fi device, and what should happen: an alert, a switch, or a Tasker task. Example: an ice warning near freezing.'),
-              ('power', 'Power and camp', 'Victron power, Starlink Mini, Switch-Pros switches, dash cams, and fridge, propane, and tire sensors.'),
-              ('map', 'Trails and conditions', 'Offline maps, trails, public land, campsites, weather alerts, fires, stream levels, road conditions and cameras, and aircraft overhead.'),
-              ('glove', 'Glovebox', 'Encrypted documents and photos, emergency contacts, incident notes, and recall checks for your VIN.'),
-              ('detector', 'Pairs with the Dash Detector', 'Add the Dash Detector for wireless threat alerts on your dash and Meshtastic messaging with no cell signal.')]),
+       feats([('gauge', 'See what your engine is doing', 'Live readings like coolant temperature and battery voltage, and check-engine codes explained in plain words. Needs a Bluetooth OBD2 adapter.'),
+              ('tilt', 'Know before it gets too steep', 'Shows how far you&rsquo;re leaning side to side and nose up or down, and warns you early. If you roll over, it can call for help unless you cancel.'),
+              ('auto', 'On your car&rsquo;s screen', 'Works with Android Auto, side by side with Google Maps, and can show your next turn.'),
+              ('radio', 'Your radio, from your phone', 'Tune and set up ham and GMRS two-way radios, find repeaters you can reach, and send email or your position by radio where phones don&rsquo;t work.'),
+              ('trigger', 'Let it watch for you', 'Pick something to watch (a reading, a radio call, or a device turning on) and what should happen: a warning, a switch, or another app task. Example: warn me about ice near freezing.'),
+              ('power', 'Camp power at a glance', 'Battery and solar, Starlink, power switches, dash cams, and fridge, propane and tire sensors in one place.'),
+              ('map', 'Maps that work offline', 'Trails, public land, campsites, weather alerts, wildfires, river levels, road conditions and cameras, even with no signal once downloaded.'),
+              ('glove', 'Your papers in one safe place', 'The Glovebox keeps registration, insurance and photos locked on your phone, with emergency contacts and safety-recall checks for your vehicle.'),
+              ('detector', 'Add a Dash Detector', 'Warns you about trackers and other gadgets near you, and lets your group text with no cell signal.')]),
        copyrow())
+trail = trail.replace("@@TDSTEPS@@", steps([
+    ("Install Trail Dash", "Get it on your Android phone. It also runs on your car&rsquo;s screen through Android Auto."),
+    ("Plug in an adapter (optional)", "A small Bluetooth OBD2 adapter goes in the port under your dash, so Trail Dash can read your engine."),
+    ("Pick what you see", "Choose your vehicle and the readings, maps and buttons you want on screen. Change them any time.")]))
+trail = trail.replace("@@TDGLOSS@@", glossary([
+    ("OBD2 adapter", "A small plug for the port under your dash (most US cars and trucks from 1996 on). It lets your phone read engine data and check-engine codes."),
+    ("Android Auto", "Shows phone apps on your car&rsquo;s built-in screen. Trail Dash runs there beside Google Maps."),
+    ("Ham and GMRS radio", "Two-way radios that reach farther than phones in the backcountry. GMRS needs a simple license; ham radio needs a test."),
+    ("APRS and Winlink", "Ways to send your position or an email by radio when there is no cell service (ham license needed)."),
+    ("Trigger", "A rule you set: when this happens, do that. For example, warn me when it&rsquo;s near freezing."),
+    ("Beta", "Works, but is still being tested. Beta tags come off once owners confirm a feature or radio.")]))
 trail = trail.replace("@@EXAMPLES@@", feats([
     ('trigger', 'An icy morning', 'The outside temperature drops near freezing on your way over the pass. Your trigger fires and Trail Dash warns you about ice before the road gets slick.'),
     ('chat2', 'No cell signal', 'Your group splits up past the last bar of service. Offline maps keep working, and with a Dash Detector you can still text each other over Meshtastic.'),
@@ -568,15 +595,16 @@ trail = trail.replace("@@EXAMPLES@@", feats([
 
 detector = ("""
 <section class="band hero"><div class="wrap">
-<div class="rise"><div class="eyebrow">Companion hardware for Trail Dash</div><h1>Dash Detector</h1><p class="lead">The Dash Detector is a compact device that monitors wireless signals around your vehicle and alerts you to threats in Trail Dash. Build one from an off-the-shelf board.</p>
+<div class="rise"><div class="eyebrow">Companion hardware for Trail Dash</div><h1>Dash Detector</h1><p class="lead">A small add-on you set up from a ready-made board. It quietly listens around your vehicle or camp, tells you on your phone when a tracker follows you or a stranger&rsquo;s phone comes near, and lets your group text with no cell signal.</p>
 <p><span class="pill red">Coming soon</span><span class="pill">DIY Add-on</span><span class="pill">ESP32-S3 boards</span><span class="pill">Built-in Meshtastic</span></p>
-<div class="btns"><a class="btn solid" href="%s">Install the firmware</a></div>
+<div class="btns"><a class="btn solid" href="%s">Install the software</a></div>
 <p class="small" style="margin-top:12px">One click in Chrome or Edge on a computer, with the board plugged in by USB.</p></div>
 <div class="device">%s</div></div></section>
-<section class="band paper"><div class="wrap"><h2>What it watches for</h2>%s<p class="small muted" style="margin-top:28px">Everything it sees goes to Trail Dash over Bluetooth and stays on your phone.</p></div></section>
+<section class="band paper"><div class="wrap"><h2>How it works</h2>@@DSTEPS@@</div></section>
+<section class="band"><div class="wrap"><h2>What it watches for</h2>%s<p class="small muted" style="margin-top:28px">What it hears goes only to your phone and stays there.</p></div></section>
 @@DETAPP@@
 <section class="band paper" id="setups"><div class="wrap"><h2>Recommended setups</h2>
-<p class="setups-note"><b>Dash Detectors work together.</b> Pair more than one and Trail Dash shares the work between them, so you can mix boards for more coverage. Every LoRa board also speaks Meshtastic; add a second board running stock Meshtastic if you want a dedicated node.</p>
+<p class="setups-note"><b>Start with one; add more later.</b> Pair more than one and Trail Dash shares the work between them, so you can mix boards to hear more. Every LoRa board can text on Meshtastic or MeshCore.</p>
 <div class="legend" aria-hidden="true"><span><i class="d-all"></i>Every board</span><span><i class="d-lora"></i>Added by LoRa boards</span><span><i class="d-sub"></i>Added by sub-GHz boards</span></div>
 <div class="picks">
 <div class="pick"><div class="pk-l">Best unit with a screen</div><h3>Heltec WiFi LoRa 32 V4 Expansion Kit</h3>
@@ -592,16 +620,17 @@ detector = ("""
 <p>LoRa and sub-GHz finds together, offline texting from the V4, and Trail Dash shares the work between both detectors.</p>
 <p class="pk-p">Get the 863–928&nbsp;MHz standard V4 and the L76K GNSS module.</p>@@ALT_4@@<div class="pills"><span class="pill">Most coverage</span></div>@@FINDS_4@@</div>
 </div></div></section>
-<section class="band" id="need"><div class="wrap split"><div><h2>What you need</h2><p class="need">A supported ESP32-S3 board, any USB power, and your phone, which supplies position. The Heltec V4 (standard, not the V4-R8) is our tested pick; LilyGO, Freenove, and other Heltec boards are supported too (<a href="@@BOARDS@@">see all boards</a>). <b class="avoid">Avoid other ESP32 types (plain ESP32, C3, C5, C6): only ESP32-S3 works.</b> <span>Optional: a Meshtastic or MeshCore radio for private channels.</span><span>Other DIY boards: the Seeed XIAO ESP32S3 &amp; Wio-SX1262 kit should work but isn't supported yet (<a href="mailto:support@rockcatlabs.com?subject=Board%%20support%%3A%%20Seeed%%20XIAO%%20ESP32S3%%20%%26%%20Wio-SX1262">ask us to add it</a>).</span></p>
+<section class="band paper" id="words"><div class="wrap"><h2>Words you&rsquo;ll see</h2>@@DGLOSS@@</div></section>
+<section class="band" id="need"><div class="wrap split"><div><h2>What you need</h2><p class="need">A supported board, any USB power (a phone charger works), and your phone, which supplies the position. The Heltec V4 (standard, not the V4-R8) is our tested pick; LilyGO, Freenove, and other Heltec boards are supported too (<a href="@@BOARDS@@">see all boards</a>). <b class="avoid">Avoid other ESP32 types (plain ESP32, C3, C5, C6): only ESP32-S3 works.</b> <span>Optional: your own Meshtastic or MeshCore radio.</span><span>Other DIY boards: the Seeed XIAO ESP32S3 &amp; Wio-SX1262 kit should work but isn't supported yet (<a href="mailto:support@rockcatlabs.com?subject=Board%%20support%%3A%%20Seeed%%20XIAO%%20ESP32S3%%20%%26%%20Wio-SX1262">ask us to add it</a>).</span></p>
 </div>
-<div><h2>Install</h2><p>Install the firmware from your browser in one click: use Chrome or Edge on a computer, with the board plugged in by USB. After that, Trail Dash handles updates.</p><div class="btns"><a class="btn solid" href="%s">Open the installer</a></div><p style="margin-top:22px">Questions:</p>%s<p class="small muted" style="margin-top:18px">The Dash Detector&rsquo;s detection work builds on <a href="https://squachwatch.com/">SquachWatch</a>. Thank you.</p></div></div></section>
+<div><h2>Install</h2><p>Install the Dash Detector software from your browser in one click: use Chrome or Edge on a computer, with the board plugged in by USB. After that, Trail Dash keeps it up to date.</p><div class="btns"><a class="btn solid" href="%s">Open the installer</a></div><p style="margin-top:22px">Questions:</p>%s<p class="small muted" style="margin-top:18px">The Dash Detector&rsquo;s detection work builds on <a href="https://squachwatch.com/">SquachWatch</a>. Thank you.</p></div></div></section>
 """) % (FLASHER, DETECTOR,
-       feats([('pin', 'Trackers that follow you', 'Bluetooth tags that keep showing up wherever you go, not just ones passing by.'),
-              ('wifijam', 'Wi-Fi attacks and jamming', 'Signs that someone is knocking devices off Wi-Fi or faking networks, such as a WiFi Pineapple.'),
+       feats([('pin', 'Trackers that follow you', 'Item trackers (like AirTags) that keep showing up wherever you go, not ones simply passing by.'),
+              ('campwatch', 'Strangers near camp', 'Camp watch tells you when a phone or device that isn&rsquo;t part of your group comes close.'),
+              ('wifijam', 'Wi-Fi tricks and jamming', 'Someone knocking phones off Wi-Fi or setting up a fake hotspot to steal logins.'),
               ('map', 'Drones and hidden cameras', 'Drones overhead and wireless cameras nearby.'),
-              ('cardsig', 'Card skimmers', 'Bluetooth (BLE) skimmers hidden in pumps and card readers.'),
-              ('camsig', 'Police and surveillance gear', 'Known wireless signatures of patrol equipment and surveillance devices.'),
-              ('campwatch', 'Camp watch', 'Alerts you when a phone or other device that isn\'t part of your group comes near camp.')]),
+              ('cardsig', 'Card skimmers', 'Hidden card readers in gas pumps and payment machines that send data over Bluetooth.'),
+              ('camsig', 'Police and surveillance gear', 'The radio signals that patrol and surveillance equipment is known to give off.')]),
        FLASHER, copyrow())
 
 BETA = '<span class="pill" style="margin:0 0 0 8px;vertical-align:middle;font-size:11px">Beta</span>'
@@ -621,33 +650,39 @@ detector = (detector
     "Get the 863–928&nbsp;MHz kit with the standard V4.", "Tested", True, False))
   .replace("@@FINDS_1@@", setup_finds(True, False)).replace("@@FINDS_2@@", setup_finds(True, False))
   .replace("@@FINDS_3@@", setup_finds(True, True)).replace("@@FINDS_4@@", setup_finds(True, True)))
-detector = detector.replace("@@DETAPP@@", """<section class="band" id="app"><div class="wrap"><h2>In the Trail Dash app</h2>
-<p class="lead" style="margin-bottom:26px">Arriving with the app. Features marked Beta are still being tested.</p>%s</div></section>
+detector = detector.replace("@@DETAPP@@", """<section class="band" id="app"><div class="wrap"><h2>What you can do with it</h2>
+<p class="lead" style="margin-bottom:26px">Arriving with the app. Beta means it works but is still being tested.</p>%s</div></section>
 <section class="band paper" id="use"><div class="wrap"><h2>Using the Dash Detector</h2>
-<p class="lead" style="margin-bottom:26px">Pair it once, then leave it on USB power in your vehicle. It listens in the background and alerts you in Trail Dash.</p>%s</div></section>""" % (
-    feats([('chat2', 'Built-in Meshtastic' + BETA, 'The Dash Detector&rsquo;s own LoRa radio speaks Meshtastic: channels, encrypted direct messages, nearby nodes, waypoints, and traceroute, with no cell signal and no extra radio. Owner and guest phones chat through it. The internet bridge (MQTT) is off by default.'),
-           ('mesh', 'Meshtastic and MeshCore radios' + BETA, 'Pair either kind of radio with Trail Dash over Bluetooth for private channels, direct messages, and alerts to your group. Your position is shared only if you turn it on, and each send asks Exact or Approximate.'),
-           ('sos', 'SOS', 'Send an emergency message with your position. It repeats every five minutes until you cancel it.'),
-           ('people', 'Guest phone' + BETA, 'Approve a second phone. Guests see finds and messages but can\'t change settings.'),
-           ('scan', 'Nearby signals' + BETA, 'Lists nearby Wi-Fi networks and Bluetooth devices, flags suspicious ones first (attack tools, evil twins, look-alikes), and shows how busy 900&nbsp;MHz and each Wi-Fi channel are.'),
-           ('chip', 'Built-in flasher' + BETA, 'Install Dash Detector firmware on a board from your phone over USB.'),
-           ('lock', 'Signed updates' + BETA, 'The app tells you when a detector needs an update. Update by Bluetooth or USB; updates are signed, and a failed one keeps the old version.'),
-           ('detector', 'More than one Dash Detector', 'Pair several and the app shares the work between them.'),
-           ('shield', 'Detector Fleet' + BETA, 'Your own Dash Detectors check in with each other over encrypted LoRa, relay SOS and camp watch alerts, and take commands from your phone. Off by default. Heltec V4 only for now.'),
-           ('sat', 'Starlink gateway' + BETA, 'A Dash Detector left at your vehicle passes encrypted alerts and texts to your phone over the vehicle&rsquo;s Starlink Wi-Fi. Off until you set it up. Heltec V4 only for now.'),
-           ('map', 'Wardrive map', 'Maps the Wi-Fi networks and LoRa coverage you pass. Off by default, kept on your phone, and exportable as CSV or KML.'),
-           ('mesh', 'Full MeshCore', 'Channels, direct messages, contacts and adverts with your own MeshCore radio.'),
-           ('people', 'Guest permissions', 'Choose what each guest phone can do on your Dash Detector.'),
-           ('pin', 'Share my location', 'One master switch, off by default, stops every automatic position send. Send with location and SOS still include it.'),
-           ('chip', 'Firmware card', 'The Detector tab shows each Dash Detector&rsquo;s firmware, updates it, and can flash stock Meshtastic in one tap.')]),
+<p class="lead" style="margin-bottom:26px">Pair it once, then leave it plugged into USB power in your vehicle. It listens on its own and your phone tells you when something needs a look.</p>%s</div></section>""" % (
+    feats([('chat2', 'Text with no cell signal' + BETA, 'Your Dash Detector sends and receives texts by long-range radio, often a few miles, on Meshtastic or MeshCore, the two popular off-grid texting networks. No extra radio needed. Heltec V4 for now.'),
+           ('people', 'Camp text' + BETA, 'Text a friend&rsquo;s phone at camp through your Dash Detector. It tries Bluetooth, then a direct Wi-Fi link, then radio, whichever reaches. Heltec V4 for now.'),
+           ('sos', 'SOS', 'One button sends an emergency message with your position, and repeats it every five minutes until you cancel.'),
+           ('phone', 'Let a friend join' + BETA, 'Approve a second phone and choose what it can do. Guests see finds and messages but can&rsquo;t change your settings.'),
+           ('scan', 'See what&rsquo;s around you' + BETA, 'Lists the Wi-Fi networks and Bluetooth devices nearby, with anything suspicious at the top.'),
+           ('map', 'Map signals as you drive', 'Records the Wi-Fi networks and radio coverage you pass on its own map page. Off until you start it, kept on your phone, and you can export a file for WiGLE, the public Wi-Fi map.'),
+           ('shield', 'Use several together' + BETA, 'With Detector Fleet, your Dash Detectors keep in touch by encrypted radio and pass on SOS and camp alerts, so one can guard camp while you&rsquo;re out. Heltec V4 for now.'),
+           ('sat', 'Alerts over Starlink' + BETA, 'Leave a Dash Detector at your vehicle and its alerts reach your phone through the vehicle&rsquo;s Starlink, sealed so only you can read them. Heltec V4 for now.'),
+           ('lock', 'Stays up to date', 'The app tells you when an update is ready and installs it over Bluetooth. Only updates signed by us install, and a failed one keeps the old version.'),
+           ('pin', 'Your location stays private', 'Nothing sends where you are unless you turn on Share my location or tap Send with location. An SOS always includes it, so help can find you.')]),
     feats([('phone', 'Pair in a minute', 'In Trail Dash, open &#8942; Settings &rarr; Dash Detector (or the welcome step Have a Dash Detector?) and tap it under Your detectors. The first phone to pair owns it and reconnects by itself. After that it has its own Detector tab.'),
-           ('bell', 'When it finds something', 'Your phone alerts you and the find appears in Heard nearby and on the map. With no phone connected, the Dash Detector&rsquo;s screen wakes instead.'),
-           ('gauge', 'Screen', 'Shows status, recent finds, and messages. It stays dark while your phone is connected, since the app is the display.'),
+           ('bell', 'When it finds something', 'Your phone alerts you, and the find shows in the Detector tab and on the map. With no phone nearby, the Dash Detector&rsquo;s own screen lights up instead.'),
+           ('gauge', 'Its screen', 'Shows status, recent finds and messages. It stays dark while your phone is connected, because your phone is the display.'),
            ('power', 'One button', 'Press for the next page or to wake it. Hold 1 second for screen off, 3 seconds to turn it off. Hold 5 seconds in the first minute after power-up to forget paired phones.'),
-           ('scan', 'Near and far', 'Each find is rated from very close to very far. It is a guide, not a distance: walls and pockets weaken signals.'),
-           ('pin', 'Trackers', '&ldquo;Owner not nearby&rdquo; means a tracker is away from its owner. If one keeps following you, take it seriously. Mark your own as known and they show as &ldquo;My&hellip;&rdquo;.'),
-           ('campwatch', 'Camp watch' + BETA, 'Alerts you when a new phone shows up near camp. Turn it on from the Detector tab, or let it start by itself after you have been parked for 10 minutes.'),
-           ('shield', 'Your location stays private', 'It sends your messages, encrypted status between your own Dash Detectors, and your position only when you choose. Full Meshtastic node mode, off by default, lets it relay and announce like any Meshtastic node.')])))
+           ('scan', 'How close is it?', 'Each find is rated from very close to very far. Treat it as a hint, not a distance: walls, bags and pockets weaken signals.'),
+           ('pin', 'Trackers', '&ldquo;Owner not nearby&rdquo; means a tracker is away from the person it belongs to. If one keeps following you, take it seriously. Mark your own trackers as yours so they stop alerting.'),
+           ('campwatch', 'Camp watch' + BETA, 'Tells you when a new phone shows up near camp. Turn it on from the Detector tab, or let it start by itself once you&rsquo;ve been parked for 10 minutes.')])))
+detector = detector.replace("@@DSTEPS@@", steps([
+    ("Get a board", "Buy one of the ready-made boards below. The Heltec V4 is our tested pick."),
+    ("Install from your browser", "Plug the board into a computer by USB, open our installer in Chrome or Edge, and click Install. No software to download."),
+    ("Pair with Trail Dash", "Open Trail Dash, add your Dash Detector, then leave it powered by USB in your vehicle. Updates come through the app.")]))
+detector = detector.replace("@@DGLOSS@@", glossary([
+    ("LoRa", "Long-range, low-power radio. It carries short texts for miles without cell service or a license."),
+    ("Meshtastic and MeshCore", "Two free, popular networks for texting over LoRa. Your Dash Detector can use either."),
+    ("Board", "A small ready-made circuit board with a radio and screen. The Dash Detector software runs on it; no soldering needed."),
+    ("ESP32-S3", "The chip inside the supported boards. Only S3 boards work, so check the name before you buy."),
+    ("GNSS (GPS) module", "An optional plug-in that gives the board its own position. Without it, your phone supplies the position."),
+    ("Wardrive and WiGLE", "Wardriving means mapping the Wi-Fi networks you pass. WiGLE is a public map you can choose to share that file with."),
+    ("Beta", "Works, but is still being tested.")]))
 
 support = ("""
 <section class="band"><div class="wrap">
@@ -726,7 +761,7 @@ RADIO_MAILTO = "mailto:%s?subject=%s&body=%s" % (EMAIL, quote("Problem with my r
 radios = ("""
 <section class="band"><div class="wrap">
 <div class="eyebrow">Trail Dash</div><h1>Radios</h1>
-<p class="lead">Trail Dash controls and programs ham and GMRS radios through an Android port of <a href="https://www.chirpmyradio.com/">CHIRP</a>, and its full digital radio interface is built into the Trail Map. Radios show a Beta tag in the app until an owner confirms they work.</p>
+<p class="lead">Use your ham or GMRS two-way radio from your phone: change channels, load channel lists, hear what&rsquo;s busy nearby, and send your position or email by radio where phones don&rsquo;t work. Plug the radio in by USB-C or connect by Bluetooth. Radios show a Beta tag until an owner confirms they work.</p>
 </div></section>
 <section class="band paper"><div class="wrap"><h2>What it does</h2>%s</div></section>
 <section class="band" id="list"><div class="wrap split">
@@ -742,14 +777,14 @@ radios = ("""
 </div></section>
 <section class="band"><div class="wrap"><h2>Credits</h2><p>Radio programming in Trail Dash is an Android port of <a href="https://www.chirpmyradio.com/">CHIRP</a>, the free, open-source radio programming tool built by its volunteer community and used under the GNU General Public License v3. Thank you to the CHIRP project and everyone who has added support for so many radios.</p></div></section>
 """) % (feats([
-    ('radio', 'Radio control', 'Tune, switch bands, and run dual-receive radios from the phone over USB-C or Bluetooth. Works with select radios.', radio_list(CONTROL_RADIOS, 'Hold to talk from the app works on all of these except the TH-D72.')),
-    ('chip', 'Programming (CHIRP)', 'Read and write channel lists with an Android port of CHIRP, with no laptop needed.'),
-    ('scan', 'Live scanner', 'A heat-map waterfall shows activity as it happens, including local fire, police, and EMS channels. Tap a busy channel to tune it. Works with select radios.', radio_list(SCAN_RADIOS)),
-    ('aprs', 'APRS', 'Send and receive positions through the built-in sound modem or a KISS TNC, plus SmartBeaconing and a digipeater. Works with select radios.', radio_list(APRS_RADIOS)),
-    ('mail', 'Winlink email', 'Email with attachments over radio, with no cell signal needed. Works with select radios.', radio_list(WINLINK_RADIOS)),
-    ('tower', 'Repeaters and coverage', 'Nearby repeaters on the Trail Map, a coverage map built from what you hear, and a line-of-sight view.'),
-    ('sat', 'Satellites', 'Pass tracking on the Trail Map, with satellite backup for emergency APRS. Works with select radios.', radio_list(SCAN_RADIOS)),
-    ('trigger', 'Radio triggers', 'Turn radio traffic into alerts and automations, including emergency triggers.'),
+    ('radio', 'Radio control', 'Change channels and bands, and listen to two at once, right from your phone. Works with the radios listed.', radio_list(CONTROL_RADIOS, 'Hold to talk from the app works on all of these except the TH-D72.')),
+    ('chip', 'Programming (CHIRP)', 'Load a list of channels onto your radio from your phone, with no laptop or cable kit. Uses CHIRP, the free radio programming tool.'),
+    ('scan', 'Live scanner', 'A live picture shows which channels are busy right now, including local fire, police and EMS. Tap a busy one to listen. Works with the radios listed.', radio_list(SCAN_RADIOS)),
+    ('aprs', 'APRS', 'Share your position with other radio users and see theirs on the map, with no cell service. Ham license needed. Works with the radios listed.', radio_list(APRS_RADIOS)),
+    ('mail', 'Winlink email', 'Send and receive email, even with attachments, by radio when there&rsquo;s no cell signal. Ham license needed. Works with the radios listed.', radio_list(WINLINK_RADIOS)),
+    ('tower', 'Repeaters and coverage', 'Shows the repeaters (hilltop relay stations) you can reach on the map, where your radio has worked, and what the hills block.'),
+    ('sat', 'Satellites', 'Shows when ham satellites pass overhead, and can send an emergency position through one. Works with the radios listed.', radio_list(SCAN_RADIOS)),
+    ('trigger', 'Radio triggers', 'Get an alert, or have Trail Dash act, when a call you care about comes in, such as an emergency call.'),
 ]), GITHUB + "/blob/HEAD/tested-radios.json", ICONS['check'], ICONS['check'], ICONS['check'], html.escape(RADIO_MAILTO), copyrow())
 
 radios_js = """
@@ -805,21 +840,21 @@ def policy():
 <li>Radio and mesh features send what you choose to send, and only after you set them up.</li>
 <li>The app sends us nothing; we only hear from you when you choose to email us.</li></ul>
 <h2 id="phone">What stays on your phone</h2>
-<p>Vehicles, VINs, trips, tracks, Glovebox documents, emergency contacts, radio settings, and alerts. Glovebox documents and saved logins are encrypted, and sensitive items are excluded from Android cloud backup. What the Dash Detector hears stays on your phone too: nearby devices, Meshtastic and MeshCore nodes (names and the positions they broadcast), LoRa tags, and phones' Wi-Fi searches (network names are hashed on the Dash Detector, never shown or logged). So do the Nearby Wi-Fi and Bluetooth lists, band activity, and each device's sightings log with the places it was seen. Saved Meshtastic channels and their keys are stored encrypted on your phone and never leave it. The wardrive map (off by default: Wi-Fi networks with their security type, and LoRa coverage), the sightings log and the radio contact log stay on your phone too, until you share or save them as a CSV, KML or ADIF file.</p>
+<p>Vehicles, VINs, trips, tracks, Glovebox documents, emergency contacts, radio settings, and alerts. Glovebox documents and saved logins are encrypted, and sensitive items are excluded from Android cloud backup. What the Dash Detector hears stays on your phone too: nearby devices, Meshtastic and MeshCore nodes (names and the positions they broadcast), LoRa tags, and phones' Wi-Fi searches (network names are hashed on the Dash Detector, never shown or logged). So do the Nearby Wi-Fi and Bluetooth lists, band activity, and each device's sightings log with the places it was seen. Saved Meshtastic channels and their keys are stored encrypted on your phone and never leave it. The wardrive map (off by default: Wi-Fi networks with their security type, LoRa coverage and, if you turn it on, nearby Bluetooth devices), the sightings log and the radio contact log stay on your phone too, until you share or save them as a WiGLE CSV, CSV, KML or ADIF file.</p>
 <h2 id="online">What goes online</h2>
-<p>Trail Dash connects directly to these public services, all over HTTPS except APRS-IS, the Open Glider Network and the internet bridge on Meshtastic's public server. Each sees your IP address, like any web request.</p>
+<p>Trail Dash connects directly to these public services, all over HTTPS except APRS-IS, the Open Glider Network, and the internet bridge if you point it at a server of your own without TLS. Each sees your IP address, like any web request.</p>
 <table class="stack"><thead><tr><th>For</th><th>Service</th><th>What it gets</th></tr></thead><tbody>%(t1)s</tbody></table>
 <p style="margin-top:16px">The radio lists are public data files, checked before use. Confirmed radios keep their tested settings. Refresh this area on the map asks the same services about the area the map is showing. Two optional features also go online once you turn them on: the internet bridge and the Starlink gateway (see What you send on purpose).</p>
 <h2 id="public">What you send on purpose</h2>
 <ul><li><b>APRS and Winlink.</b> With a call sign entered, your call sign and position are broadcast over the air and to APRS-IS (visible on sites like aprs.fi), including the cancelable rollover beacon. Each can be turned off in Settings.</li>
 <li><b>Mesh</b> (through the Dash Detector). Your messages and chosen alerts go over LoRa radio, not the internet, to your private Meshtastic channel. They are encrypted with the channel key, reach only people on that channel, and never come to us. Your position goes with them only if you choose to share it, as Exact or Approximate (about 1 mile); an SOS always includes it so your group can find you. Turn alerts off in Settings &gt; Dash Detector &gt; Mesh, and stop position sharing with Share my location.</li>
-<li><b>Share my location.</b> One switch, off by default, stops every automatic position send: the Dash Detector's timed position and nearby-radio reports, the phone's position to a Meshtastic radio, APRS automatic beacons, places in automatic alert texts, map pins sent through the internet bridge, and a MeshCore radio's advert. Send with location (when you tap it) and an SOS still include your position.</li>
+<li><b>Share my location.</b> One switch, off by default, stops every automatic position send: the Dash Detector's timed position and nearby-radio reports, the phone's position to a Meshtastic radio or a T-Deck Plus Dash Detector, APRS automatic beacons, places in automatic alert texts, map pins sent through the internet bridge, and a MeshCore radio's advert. Send with location (when you tap it) and an SOS still include your position.</li>
 <li><b>Your own Meshtastic radio.</b> When you pair your own Meshtastic radio over Bluetooth, the app sends it your phone's position every 30 seconds only if you turn on Share the phone's position (off by default), as Exact or Approximate (about 1 mile); the radio shares it on the mesh as its own, your mesh messages and, only if Post alerts to the mesh is on, the Dash Detector's tracker, attack, jamming and police alerts. They go out on the channel set on your radio. On a stock radio's default public channel the key is widely known, so anyone on that channel can read them; a private channel keeps them to its members. Nothing comes to us.</li>
-<li><b>Internet bridge (MQTT).</b> Off by default. When you turn it on, your texts on your channels go to Meshtastic's public server (mqtt.meshtastic.org, plain MQTT on port 1883) or to a server you choose (TLS optional), encrypted with the channel key; on the public channel that key is widely known, so anyone can read them. Map pins in them are Approximate by default, or Exact, or removed. Your radio's node number goes with them. Only if you also turn on Uplink texts I hear from others do other people's public-channel texts go too. Texts from the internet show in Messages, and are re-sent over LoRa only if you turn that on. Logins for your own server are kept encrypted on your phone. Nothing comes to us.</li>
+<li><b>Internet bridge (MQTT).</b> Off by default. When you turn it on, your texts on your channels go to Meshtastic's public server (mqtt.meshtastic.org, over TLS on port 8883) or to a server you choose (TLS optional), encrypted with the channel key; on the public channel that key is widely known, so anyone can read them. Map pins in them are Approximate by default, or Exact, or removed. Your radio's node number goes with them. Only if you also turn on Uplink texts I hear from others do other people's public-channel texts go too, and then only those whose sender's radio allows it (Meshtastic's OK to MQTT setting). Texts from the internet show in Messages, and are re-sent over LoRa only if you turn that on. Logins for your own server are kept encrypted on your phone. Nothing comes to us.</li>
 <li><b>Detector texts.</b> With a Dash Detector on a LoRa board, your texts, the name you choose and, only when you press the pin button, your GPS position go out over LoRa radio. On Meshtastic's public channel anyone nearby with a Meshtastic radio can read them; a private channel uses its own key (kept encrypted on your phone), and direct messages are end-to-end encrypted. Names and positions other people share stay on your phone, and nothing comes to us. If you turn on Full Meshtastic node (off by default), the Dash Detector also relays other people's messages, announces its name every 3 hours and its battery level every 30 minutes, and sends your position only if you pick a schedule (every 15, 30 or 60 minutes), Exact or Approximate (Approximate by default). It can also report which radios it hears nearby every 3 hours, and hold the last 30 texts for radios that were out of range (private channels only, by default). A waypoint you send has its own Exact or Approximate choice.</li>
-<li><b>MeshCore.</b> When you pair your own MeshCore radio, the app sends it your direct and channel messages and, only if you turn it on, the Dash Detector's alerts to a MeshCore channel. Your radio's advert carries your position only if you turn that on (Approximate or Exact), and Send with location adds it to a single message. Contacts' names and shared positions stay on your phone, and nothing comes to us.</li>
-<li><b>Several Dash Detectors and guest phones.</b> The app tells each connected Dash Detector whether your phone has a GPS fix, without sending the position, and sends your position every minute to a T-Deck Plus Dash Detector, which keeps it in memory and shares it only when you press Send. Your Dash Detectors always relay each other's finds over LoRa, protected by a shared key. Another phone joins your Dash Detector as a guest only after you tap Allow; its messages pass through the Dash Detector. None of this reaches us.</li>
-<li><b>Detector Fleet.</b> Off by default. Your own Dash Detectors send each other camp watch, tracker and attack alerts, status and positions over LoRa, encrypted and authenticated with keys made from your fleet key; other Meshtastic radios pass them on without being able to read them. Nothing comes to us.</li>
+<li><b>MeshCore.</b> When you pair your own MeshCore radio, the app sends it your direct and channel messages and, only if you turn it on, the Dash Detector's alerts to a MeshCore channel. Your radio's advert carries your position only if you turn that on (Approximate or Exact), and Send with location adds it to a single message. The Dash Detector can also be a MeshCore radio itself: your MeshCore texts and direct messages go out over LoRa (direct messages are end-to-end encrypted; anyone who knows MeshCore's Public channel or a #hashtag channel can read texts there). On its own it sends only delivery receipts, repeats of other people's MeshCore messages while MeshCore is its job, and its name (never a place) every 3 hours; your position goes only when you press Announce with location or Send with location. Contacts' names and shared positions stay on your phone, and nothing comes to us.</li>
+<li><b>Several Dash Detectors and guest phones.</b> The app tells each connected Dash Detector whether your phone has a GPS fix, without sending the position, and, while Share my location is on, sends your position every minute to a T-Deck Plus Dash Detector, which keeps it in memory and shares it only when you press Send. Your Dash Detectors always relay each other's finds over LoRa, protected by a shared key. Another phone joins your Dash Detector as a guest only after you tap Allow, and can do only what you allow (texts under its name, fleet alerts, fleet commands, its own SOS); its messages pass through the Dash Detector, and it never sends a location except in its own SOS. None of this reaches us.</li>
+<li><b>Detector Fleet.</b> Off by default. Once you turn it on, your own Dash Detectors keep in touch over LoRa by themselves: each sends its status (battery, settings and, only if you choose, its position) about every 30 minutes, a newly added Dash Detector gets the others' status and your list of known devices (as coded IDs), each message is passed on once, and a sentry sends camp watch, tracker and attack alerts and reports of devices that pass (tripwire, with no location). All of it is encrypted and authenticated with keys made from your fleet key; other Meshtastic radios pass it on without being able to read it. An SOS goes out over every Dash Detector of your fleet with your exact position. When a guest's phone is out of Bluetooth range, camp texts between you go over the fleet too, with the guest's name and no place. Nothing comes to us.</li>
 <li><b>Starlink gateway.</b> Off until you set it up. A Dash Detector left at your vehicle joins its Starlink Wi-Fi (the Wi-Fi name and password you enter go to that Dash Detector over your paired link and are kept there) and passes alerts, status, commands and texts through a private, randomly named topic on ntfy.sh, which your phone checks every minute. Everything on that topic is encrypted and authenticated with your fleet key before it leaves your phone or Dash Detector, so ntfy.sh sees only the topic name and your IP address. If you choose, the gateway Dash Detector also sends your private-channel texts to Meshtastic's server over TLS. Nothing comes to us.</li>
 <li><b>Radio reports.</b> "Works on my radio" and "Report a problem" open your own email app. Nothing is sent until you press Send.</li></ul>
 <p>Paired gear (OBD2 adapter, radios, the Dash Detector, sensors) talks only to your phone, and the Dash Detector's device list stays there. So does what the Dash Detector's add-on radios pick up (key fobs, tire pressure sensors, including other vehicles', NFC tags and IR signals) and your phone's own paired Bluetooth devices: shown and kept only on your phone.</p>

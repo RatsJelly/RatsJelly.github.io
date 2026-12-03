@@ -8,7 +8,7 @@ Site version is in SITE_VERSION; bump it on every change.
 import math, os, html, json
 import versions_page
 
-SITE_VERSION = "1.12.8"
+SITE_VERSION = "1.12.9"
 # Set True once rockcatlabs.com is bought and verified in GitHub: writes the CNAME file for the custom domain.
 USE_DOMAIN = True
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -624,7 +624,7 @@ detector = detector.replace("@@DETAPP@@", """<section class="band" id="app"><div
 <p class="lead" style="margin-bottom:26px">Arriving with the app. Features marked Beta are still being tested.</p>%s</div></section>
 <section class="band paper" id="use"><div class="wrap"><h2>Using the Dash Detector</h2>
 <p class="lead" style="margin-bottom:26px">Pair it once, then leave it on USB power in your vehicle. It listens in the background and alerts you in Trail Dash.</p>%s</div></section>""" % (
-    feats([('chat2', 'Built-in Meshtastic' + BETA, 'The Dash Detector&rsquo;s own LoRa radio speaks Meshtastic: channels, encrypted direct messages, nearby nodes, waypoints, and traceroute, with no cell signal and no extra radio. Owner and guest phones chat through it. The internet bridge (MQTT) is off by default. Needs firmware 2.81+.'),
+    feats([('chat2', 'Built-in Meshtastic' + BETA, 'The Dash Detector&rsquo;s own LoRa radio speaks Meshtastic: channels, encrypted direct messages, nearby nodes, waypoints, and traceroute, with no cell signal and no extra radio. Owner and guest phones chat through it. The internet bridge (MQTT) is off by default.'),
            ('mesh', 'Meshtastic and MeshCore radios' + BETA, 'Pair either kind of radio with Trail Dash over Bluetooth for private channels, direct messages, and alerts to your group. Your position is shared only if you turn it on, and each send asks Exact or Approximate.'),
            ('sos', 'SOS', 'Send an emergency message with your position. It repeats every five minutes until you cancel it.'),
            ('people', 'Guest phone' + BETA, 'Approve a second phone. Guests see finds and messages but can\'t change settings.'),
@@ -632,8 +632,8 @@ detector = detector.replace("@@DETAPP@@", """<section class="band" id="app"><div
            ('chip', 'Built-in flasher' + BETA, 'Install Dash Detector firmware on a board from your phone over USB.'),
            ('lock', 'Signed updates' + BETA, 'The app tells you when a detector needs an update. Update by Bluetooth or USB; updates are signed, and a failed one keeps the old version.'),
            ('detector', 'More than one Dash Detector', 'Pair several and the app shares the work between them.'),
-           ('shield', 'Detector Fleet' + BETA, 'Your own Dash Detectors check in with each other over encrypted LoRa, relay SOS and camp watch alerts, and take commands from your phone. Off by default. Needs firmware 2.94+ (Heltec V4 today).'),
-           ('sat', 'Starlink gateway' + BETA, 'A Dash Detector left at your vehicle passes encrypted alerts and texts to your phone over the vehicle&rsquo;s Starlink Wi-Fi. Off until you set it up. Needs firmware 2.95+ (Heltec V4 today).'),
+           ('shield', 'Detector Fleet' + BETA, 'Your own Dash Detectors check in with each other over encrypted LoRa, relay SOS and camp watch alerts, and take commands from your phone. Off by default. Heltec V4 only for now.'),
+           ('sat', 'Starlink gateway' + BETA, 'A Dash Detector left at your vehicle passes encrypted alerts and texts to your phone over the vehicle&rsquo;s Starlink Wi-Fi. Off until you set it up. Heltec V4 only for now.'),
            ('map', 'Wardrive map', 'Maps the Wi-Fi networks and LoRa coverage you pass. Off by default, kept on your phone, and exportable as CSV or KML.'),
            ('mesh', 'Full MeshCore', 'Channels, direct messages, contacts and adverts with your own MeshCore radio.'),
            ('people', 'Guest permissions', 'Choose what each guest phone can do on your Dash Detector.'),

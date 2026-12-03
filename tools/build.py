@@ -9,7 +9,7 @@ the last number rolls over at 99 (0.0.99b -> 0.1.0b). Every site version before 
 import math, os, html, json
 import versions_page
 
-SITE_VERSION = "0.0.12b"
+SITE_VERSION = "0.0.13b"
 # Set True once rockcatlabs.com is bought and verified in GitHub: writes the CNAME file for the custom domain.
 USE_DOMAIN = True
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -505,7 +505,7 @@ CONTROL_RADIOS = [("Full control head", [("Kenwood TH-D75A/E", True), ("Kenwood 
     ("Elecraft KX2 / KX3 / K3", False), ("Xiegu G90", False)])]
 
 # ---------------------------------------------------------------- pages
-TAGLINE = "Your phone becomes a dash for your vehicle: engine readings, vehicle angle, offline maps with information layers, and your radio on one screen. Tell it what to watch for, and it warns you or acts for you."
+TAGLINE = "Your phone becomes a dash for your vehicle: engine readings, vehicle angle, offline maps with information layers, and your radio on one screen. Tell it what to watch for, and it warns you or acts for you by controlling your connected Bluetooth and Wi-Fi devices."
 
 home = ("""
 <section class="band hero"><div class="wrap">

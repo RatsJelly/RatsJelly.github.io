@@ -9,7 +9,7 @@ the last number rolls over at 99 (0.0.99b -> 0.1.0b). Every site version before 
 import math, os, html, json
 import versions_page
 
-SITE_VERSION = "0.0.4b"
+SITE_VERSION = "0.0.5b"
 # Set True once rockcatlabs.com is bought and verified in GitHub: writes the CNAME file for the custom domain.
 USE_DOMAIN = True
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -659,7 +659,7 @@ support = ("""
 <form class="cform" id="cform" novalidate>
 <div class="row2"><label>Name<input name="name" autocomplete="name" required maxlength="100"></label>
 <label>Email<input name="email" type="email" autocomplete="email" required maxlength="200"></label></div>
-<label>What is it about?<select name="topic"><optgroup label="Trail Dash"><option>Trail Dash (general)</option><option>Dash and vehicle</option><option>Maps and trails</option><option>Radio and messages</option><option>Alerts and automation</option></optgroup><optgroup label="Dash Detector"><option>Dash Detector (general)</option><option>Dash Detector install and updates</option><option>Dash Detector pairing</option></optgroup><optgroup label="Other"><option>Radio report</option><option>Website</option><option>Partnership or press</option><option>Something else</option></optgroup></select></label>
+<label>What is it about?<select name="topic"><option>Trail Dash app</option><option>Dash Detector</option><option>Radio report</option><option>Partnership or press</option><option>Other</option></select></label>
 
 <label>Message<textarea name="message" id="cmsg" rows="10" required maxlength="5000"></textarea></label>
 <input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
@@ -687,11 +687,10 @@ const mailto=d=>{const b=d.message+'\\n\\n'+d.name+(d.email?' ('+d.email+')':'')
 if(!KEY)send.textContent='Open in my email app';
 const APP='Summary:\\nSteps taken:\\nExpected result:\\nActual result:\\nError message (if any):\\nDevice model and Android version:\\nTrail Dash version (Settings > About):';
 const DET='Summary:\\nBoard (for example Heltec V4):\\nSteps taken:\\nExpected result:\\nActual result:\\nDevice model and Android version:\\nTrail Dash version (Settings > About):';
-const HINTS={
- 'Dash Detector (general)':DET,'Dash Detector install and updates':DET,'Dash Detector pairing':DET,
+const HINTS={'Dash Detector':DET,
  'Radio report':'Radio make and model:\\nRadio firmware version:\\nConnection type (USB-C, Bluetooth, or programming cable):\\nFunction used (control, programming, scanning, or APRS):\\nWorks, or what went wrong:\\nDevice model and Android version:\\nTrail Dash version (Settings > About):',
- 'Website':'Page:\\nWhat you saw:\\nBrowser and device:',
- 'Partnership or press':'Organization:\\nNature of your inquiry:\\nTimeline (if any):'};
+ 'Partnership or press':'Organization:\\nNature of your inquiry:\\nTimeline (if any):',
+ 'Other':'Details:'};
 const msg=document.getElementById('cmsg'), topic=f.elements.topic;
 const hint=()=>{msg.placeholder=HINTS[topic.value]||APP};topic.addEventListener('change',hint);hint();
 f.addEventListener('submit',async e=>{e.preventDefault();const d=val();

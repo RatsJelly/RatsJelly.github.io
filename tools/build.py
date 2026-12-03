@@ -8,7 +8,7 @@ Site version is in SITE_VERSION; bump it on every change.
 import math, os, html, json
 import versions_page
 
-SITE_VERSION = "1.12.1"
+SITE_VERSION = "1.12.2"
 # Set True once rockcatlabs.com is bought and verified in GitHub: writes the CNAME file for the custom domain.
 USE_DOMAIN = True
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -445,7 +445,7 @@ def radio_list(groups, note=""):
             '%s</div></details>' % (body, ('<p class="rl-note">%s</p>' % note) if note else ""))
 
 FINDS_ALL = ["Trackers that follow you", "Drones and hidden cameras", "Wi-Fi attacks and jamming", "Card skimmers", "Police and surveillance gear", "Camp watch", "SOS and off-grid messages via Meshtastic", "Updates from your phone"]
-FINDS_LORA = ["Mesh radios", "LoRa trackers", "900 MHz jamming", "Offline texting over its own LoRa radio (Beta)"]
+FINDS_LORA = ["Mesh radios", "LoRa trackers", "900 MHz jamming", "Built-in Meshtastic messaging (Beta)"]
 FINDS_SUB = ["Key fobs", "Tire and 433 MHz sensors", "Tripwires on door and window sensors", "315 / 433 / 900 MHz activity and jamming"]
 
 def setup_alt(name, facts, get, status, lora, sub, label="Alternative"):
@@ -500,7 +500,7 @@ home = ("""
 <div class="products" style="margin-top:28px">
 <a class="product" href="trail-dash.html">%s<div><h3>Trail Dash</h3><p>Engine gauges, pitch and roll, radios, power, and trail maps on one screen, built for Android Auto beside Google Maps.</p>
 <p><span class="pill">Android</span><span class="pill">Android Auto</span><span class="pill red">Coming soon to Google Play</span></p></div><span class="go">Product overview →</span></a>
-<a class="product" href="detector.html">%s<div><h3>Dash Detector <span class="pill" style="margin:0 0 0 6px;vertical-align:middle">DIY Add-on</span></h3><p>A compact device that detects trackers, drones, hidden cameras, and other wireless threats, and lets your group text and share alerts with no cell signal.</p>
+<a class="product" href="detector.html">%s<div><h3>Dash Detector <span class="pill" style="margin:0 0 0 6px;vertical-align:middle">DIY Add-on</span></h3><p>A compact device that detects trackers, drones, hidden cameras, and other wireless threats, and texts over Meshtastic with no cell signal.</p>
 <p><span class="pill">ESP32-S3 boards</span><span class="pill red">Coming soon</span></p></div><span class="go">Product overview →</span></a>
 </div></div></section>
 <section class="band"><div class="wrap"><div class="eyebrow">Principles</div><h2>How we build</h2><div style="margin-top:32px">%s</div></div></section>
@@ -538,25 +538,25 @@ trail = ("""
        feats([('gauge', 'Gauges and OBD2', 'Live engine data from a Bluetooth OBD2 adapter, plain-language trouble codes, and trip and fuel records.'),
               ('tilt', 'Pitch and roll', 'Tilt warnings before things get steep, plus an optional rollover beacon you can cancel.'),
               ('auto', 'Made for Android Auto', 'Runs beside Google Maps in split screen and can show its next turn.'),
-              ('radio', 'Ham and GMRS radio', 'Radio control and programming over USB-C or Bluetooth, APRS, Winlink email, and a map of reachable repeaters.'),
+              ('radio', 'Ham and GMRS radio', 'Full radio control and programming over USB-C or Bluetooth, APRS, Winlink email, mesh messaging, and a map of reachable repeaters.'),
               ('trigger', 'Triggers and automation', 'Turn vehicle readings, radio traffic, and Bluetooth or Wi-Fi gear into triggers for alerts and automations, including emergency triggers.'),
               ('power', 'Power and camp', 'Victron power, Starlink Mini, Switch-Pros switches, dash cams, and fridge, propane, and tire sensors.'),
-              ('map', 'Trails and conditions', 'Offline maps, trails, public land, campsites, weather alerts, fires, and stream levels.'),
+              ('map', 'Trails and conditions', 'Offline maps, trails, public land, campsites, weather alerts, fires, stream levels, road conditions and cameras, and aircraft overhead.'),
               ('glove', 'Glovebox', 'Encrypted documents and photos, emergency contacts, incident notes, and recall checks for your VIN.'),
-              ('detector', 'Pairs with the Detector', 'Add the Dash Detector and its warnings show up right on your dash.')]),
+              ('detector', 'Pairs with the Detector', 'Add the Dash Detector for wireless threat alerts on your dash and Meshtastic messaging with no cell signal.')]),
        copyrow())
 
 detector = ("""
 <section class="band hero"><div class="wrap">
 <div class="rise"><div class="eyebrow">Companion hardware for Trail Dash</div><h1>Dash Detector</h1><p class="lead">A compact device that monitors wireless signals around your vehicle and alerts you to threats in Trail Dash. Build one from an off-the-shelf board.</p>
-<p><span class="pill red">Coming soon</span><span class="pill">DIY Add-on</span><span class="pill">ESP32-S3 boards</span><span class="pill">Offline texting</span></p>
+<p><span class="pill red">Coming soon</span><span class="pill">DIY Add-on</span><span class="pill">ESP32-S3 boards</span><span class="pill">Built-in Meshtastic</span></p>
 <div class="btns"><a class="btn solid" href="%s">Install the firmware</a></div>
 <p class="small" style="margin-top:12px">One click in Chrome or Edge on a computer, with the board plugged in by USB.</p></div>
 <div class="device">%s</div></div></section>
 <section class="band paper"><div class="wrap"><h2>What it watches for</h2>%s<p class="small muted" style="margin-top:28px">Everything it sees goes to Trail Dash over Bluetooth and stays on your phone.</p></div></section>
 @@DETAPP@@
 <section class="band paper" id="setups"><div class="wrap"><h2>Recommended setups</h2>
-<p class="setups-note"><b>Yes, Dash Detectors work together.</b> Pair more than one and Trail Dash shares the work between them, so you can mix boards for more coverage. Want full Meshtastic too? Add a second board running stock Meshtastic.</p>
+<p class="setups-note"><b>Yes, Dash Detectors work together.</b> Pair more than one and Trail Dash shares the work between them, so you can mix boards for more coverage. Every LoRa board also speaks Meshtastic; add a second board running stock Meshtastic if you want a dedicated node.</p>
 <div class="legend" aria-hidden="true"><span><i class="d-all"></i>Every board</span><span><i class="d-lora"></i>Added by LoRa boards</span><span><i class="d-sub"></i>Added by sub-GHz boards</span></div>
 <div class="picks">
 <div class="pick"><div class="pk-l">Best unit with a screen</div><h3>Heltec WiFi LoRa 32 V4 Expansion Kit</h3>
@@ -604,22 +604,23 @@ detector = (detector
 detector = detector.replace("@@DETAPP@@", """<section class="band" id="app"><div class="wrap"><h2>In the Trail Dash app</h2>
 <p class="lead" style="margin-bottom:26px">Arriving with the app. Features marked Beta are still being tested.</p>%s</div></section>
 <section class="band paper" id="use"><div class="wrap"><h2>Using the Detector</h2>
-<p class="lead" style="margin-bottom:26px">Pair it once, then leave it on USB power in your vehicle. It listens in the background and alerts you in Trail Dash and on its own screen.</p>%s</div></section>""" % (
-    feats([('chat2', 'Offline texting' + BETA, 'Text other Dash Detectors and Meshtastic radios from the Detector\'s own LoRa radio, with no cell signal and no extra hardware. Owner and guest phones also chat through it.'),
-           ('mesh', 'Meshtastic and MeshCore radios' + BETA, 'Pair either kind of radio with Trail Dash over Bluetooth for private channels, direct messages, and alerts to your group. A Meshtastic radio also shares your position (Settings &rarr; Meshtastic).'),
+<p class="lead" style="margin-bottom:26px">Pair it once, then leave it on USB power in your vehicle. It listens in the background and alerts you in Trail Dash.</p>%s</div></section>""" % (
+    feats([('chat2', 'Built-in Meshtastic' + BETA, 'The Detector&rsquo;s own LoRa radio speaks Meshtastic: channels, encrypted direct messages, nearby nodes, waypoints, and traceroute, with no cell signal and no extra radio. Owner and guest phones chat through it.'),
+           ('mesh', 'Meshtastic and MeshCore radios' + BETA, 'Pair either kind of radio with Trail Dash over Bluetooth for private channels, direct messages, and alerts to your group. Your position is shared only if you turn it on, and each send asks Exact or Approximate.'),
            ('sos', 'SOS', 'Send an emergency message with your position. It repeats every five minutes until you cancel it.'),
            ('people', 'Guest phone' + BETA, 'Approve a second phone. Guests see finds and messages but can\'t change settings.'),
-           ('chip', 'Built-in flasher' + BETA, 'Flash a board from your phone over USB with Dash Detector or stock Meshtastic. Switch back any time in Firmware &rarr; Flash.'),
-           ('lock', 'Signed updates' + BETA, 'Update by Bluetooth or install by USB from Firmware. Updates are signed, and a failed one keeps the old version.'),
+           ('scan', 'Nearby signals' + BETA, 'Lists nearby Wi-Fi networks and Bluetooth devices, flags suspicious ones first (attack tools, evil twins, look-alikes), and shows how busy 900&nbsp;MHz and each Wi-Fi channel are.'),
+           ('chip', 'Built-in flasher' + BETA, 'Install Dash Detector on a board from your phone over USB. A stock Meshtastic install is in Glovebox &rarr; Toolkit.'),
+           ('lock', 'Signed updates' + BETA, 'The app tells you when a detector needs an update. Update by Bluetooth or USB; updates are signed, and a failed one keeps the old version.'),
            ('detector', 'More than one detector', 'Pair several and the app shares the work between them.')]),
     feats([('phone', 'Pair in a minute', 'In Trail Dash, open Alerts &rarr; Detector and tap it under Your detectors. The first phone to pair owns it and reconnects by itself. Adjust it in Settings &rarr; Dash Detector.'),
-           ('bell', 'When it finds something', 'Your phone alerts you, the Detector&rsquo;s screen wakes, and the find appears in Heard nearby and on the map.'),
-           ('gauge', 'Screen', 'Four pages: Status, Heard nearby, LoRa, and This detector. It dims after 45 seconds, turns off after 3 minutes, and wakes for alerts.'),
-           ('power', 'One button', 'Press for the next page. Hold 1 second to turn the screen off or on. Hold 10 seconds in the first 2 minutes after power-up to forget paired phones.'),
+           ('bell', 'When it finds something', 'Your phone alerts you and the find appears in Heard nearby and on the map. With no phone connected, the Detector&rsquo;s screen wakes instead.'),
+           ('gauge', 'Screen', 'Shows status, recent finds, and messages. It stays dark while your phone is connected, since the app is the display.'),
+           ('power', 'One button', 'Press for the next page or to wake it. Hold 1 second for screen off, 3 seconds to turn it off. Hold 5 seconds in the first minute after power-up to forget paired phones.'),
            ('scan', 'Near and far', 'Each find is rated from very close to very far. It is a guide, not a distance: walls and pockets weaken signals.'),
            ('pin', 'Trackers', '&ldquo;Owner not nearby&rdquo; means a tracker is away from its owner. If one keeps following you, take it seriously. Mark your own as known and they show as &ldquo;My&hellip;&rdquo;.'),
            ('campwatch', 'Camp watch' + BETA, 'Alerts you when a new phone shows up near camp. Turn it on in Alerts &rarr; Detector, or let it start by itself after you have been parked for 10 minutes.'),
-           ('shield', 'Listens only', 'It never transmits on its own. Its LoRa radio sends only when you press Send.')])))
+           ('shield', 'Transmits only when you send', 'Its LoRa radio sends only your messages and pins. Optional Full Meshtastic node mode, off by default, lets it relay and announce like any Meshtastic node.')])))
 
 support = ("""
 <section class="band"><div class="wrap">
@@ -763,7 +764,7 @@ def policy():
     t1 = "".join("<tr><td>%s</td><td>%s</td><td>%s</td></tr>" % tuple(map(html.escape, r)) for r in rows)
     t2 = "".join("<tr><td>%s</td><td>%s</td></tr>" % tuple(map(html.escape, r)) for r in perms)
     return """
-<section class="band paper"><div class="wrap"><h1>Privacy Policy</h1><p class="lead">Trail Dash and the Dash Detector, by Rockcat Labs. Effective December 1, 2026.</p>
+<section class="band paper"><div class="wrap"><h1>Privacy Policy</h1><p class="lead">Trail Dash and the Dash Detector, by Rockcat Labs. Effective December 2, 2026.</p>
 <nav class="toc" aria-label="Sections"><a href="#summary">Short version</a><a href="#phone">On your phone</a><a href="#online">What goes online</a><a href="#public">What you send</a><a href="#permissions">Permissions</a><a href="#contact">Contact</a></nav></div></section>
 <section class="band policy"><div class="wrap">
 <h2 id="summary">The short version</h2>
@@ -773,18 +774,18 @@ def policy():
 <li>Radio and mesh features send what you choose to send, and only after you set them up.</li>
 <li>The app sends us nothing; we only hear from you when you choose to email us.</li></ul>
 <h2 id="phone">What stays on your phone</h2>
-<p>Vehicles, VINs, trips, tracks, Glovebox documents, emergency contacts, radio settings, and alerts. Glovebox documents and saved logins are encrypted, and sensitive items are excluded from Android cloud backup. What the Detector hears stays on your phone too: nearby devices, Meshtastic and MeshCore nodes (names and the positions they broadcast), LoRa tags, and phones' Wi-Fi searches (network names are hashed on the Detector, never shown or logged).</p>
+<p>Vehicles, VINs, trips, tracks, Glovebox documents, emergency contacts, radio settings, and alerts. Glovebox documents and saved logins are encrypted, and sensitive items are excluded from Android cloud backup. What the Detector hears stays on your phone too: nearby devices, Meshtastic and MeshCore nodes (names and the positions they broadcast), LoRa tags, and phones' Wi-Fi searches (network names are hashed on the Detector, never shown or logged). So do the Nearby Wi-Fi and Bluetooth lists, band activity, and each device's sightings log with the places it was seen. Saved Meshtastic channels and their keys are stored encrypted on your phone and never leave it.</p>
 <h2 id="online">What goes online</h2>
 <p>Trail Dash connects directly to these public services, all over HTTPS except APRS-IS and the Open Glider Network. Each sees your IP address, like any web request.</p>
 <table class="stack"><thead><tr><th>For</th><th>Service</th><th>What it gets</th></tr></thead><tbody>%(t1)s</tbody></table>
-<p style="margin-top:16px">The radio lists are public data files, checked before use. Confirmed radios keep their tested settings.</p>
+<p style="margin-top:16px">The radio lists are public data files, checked before use. Confirmed radios keep their tested settings. Refresh this area on the map asks the same services about the area the map is showing.</p>
 <h2 id="public">What you send on purpose</h2>
 <ul><li><b>APRS and Winlink.</b> With a call sign entered, your call sign and position are broadcast over the air and to APRS-IS (visible on sites like aprs.fi), including the cancelable rollover beacon. Each can be turned off in Settings.</li>
-<li><b>Mesh</b> (through the Detector and its Meshtastic board). Your messages and chosen alerts go over LoRa radio, not the internet, to your private Meshtastic channel. They are encrypted with the channel key, reach only people on that channel, and never come to us. They include your exact position so your group can find you; your phone's position is used only as a backup to the Meshtastic board's GPS. Turn off alerts or phone position sharing in Settings &gt; Dash Detector &gt; Mesh.</li>
-<li><b>Your own Meshtastic radio.</b> When you pair your own Meshtastic radio over Bluetooth, the app sends it your phone's exact position every 30 seconds (Share the phone's position, on by default; the radio shares it on the mesh as its own), your mesh messages and, only if Post alerts to the mesh is on, the Detector's tracker, attack, jamming and police alerts. They go out on the channel set on your radio. On a stock radio's default public channel the key is widely known, so anyone on that channel can read them; a private channel keeps them to its members. Nothing comes to us.</li>
-<li><b>Detector texts.</b> With a Dash Detector on a LoRa board, your texts, the name you choose and, only when you press the pin button, your GPS position go out over LoRa radio. On Meshtastic's public channel anyone nearby with a Meshtastic radio can read them; a private channel uses its own key (kept encrypted on your phone), and direct messages are end-to-end encrypted. Names and positions other people share stay on your phone, and nothing comes to us.</li>
+<li><b>Mesh</b> (through the Dash Detector). Your messages and chosen alerts go over LoRa radio, not the internet, to your private Meshtastic channel. They are encrypted with the channel key, reach only people on that channel, and never come to us. Your position goes with them only if you choose to share it, as Exact or Approximate (about 1 mile); an SOS always includes it so your group can find you. Turn off alerts or phone position sharing in Settings &gt; Dash Detector &gt; Mesh.</li>
+<li><b>Your own Meshtastic radio.</b> When you pair your own Meshtastic radio over Bluetooth, the app sends it your phone's position every 30 seconds only if you turn on Share the phone's position (off by default), as Exact or Approximate (about 1 mile); the radio shares it on the mesh as its own, your mesh messages and, only if Post alerts to the mesh is on, the Detector's tracker, attack, jamming and police alerts. They go out on the channel set on your radio. On a stock radio's default public channel the key is widely known, so anyone on that channel can read them; a private channel keeps them to its members. Nothing comes to us.</li>
+<li><b>Detector texts.</b> With a Dash Detector on a LoRa board, your texts, the name you choose and, only when you press the pin button, your GPS position go out over LoRa radio. On Meshtastic's public channel anyone nearby with a Meshtastic radio can read them; a private channel uses its own key (kept encrypted on your phone), and direct messages are end-to-end encrypted. Names and positions other people share stay on your phone, and nothing comes to us. If you turn on Full Meshtastic node (off by default), the Detector also relays other people's messages, announces its name every 3 hours and its battery level every 30 minutes, and sends your position only if you pick a schedule (every 15, 30 or 60 minutes), Exact or Approximate.</li>
 <li><b>MeshCore.</b> When you pair your own MeshCore radio, the app sends it your direct and channel messages and, only if you turn it on, the Detector's alerts to a MeshCore channel. Contacts' names and shared positions stay on your phone, and nothing comes to us.</li>
-<li><b>Several detectors and guest phones.</b> The app sends your phone's position to each connected Detector wired to a Meshtastic board, which posts its own mesh alerts, and every minute to a T-Deck Plus Detector, which keeps it in memory and shares it only when you press Send. With Pass on far detectors on, your detectors relay each other's finds over LoRa, protected by a shared key. Another phone joins your Detector as a guest only after you tap Allow; its messages pass through the Detector. None of this reaches us.</li>
+<li><b>Several detectors and guest phones.</b> The app tells each connected Detector whether your phone has a GPS fix, without sending the position, and sends your position every minute to a T-Deck Plus Detector, which keeps it in memory and shares it only when you press Send. Your detectors always relay each other's finds over LoRa, protected by a shared key. Another phone joins your Detector as a guest only after you tap Allow; its messages pass through the Detector. None of this reaches us.</li>
 <li><b>Radio reports.</b> "Works on my radio" and "Report a problem" open your own email app. Nothing is sent until you press Send.</li></ul>
 <p>Paired gear (OBD2 adapter, radios, the Detector, sensors) talks only to your phone, and the Detector's device list stays there. So does what the Detector's add-on radios pick up (key fobs, tire pressure sensors, including other vehicles', NFC tags and IR signals) and your phone's own paired Bluetooth devices: shown and kept only on your phone.</p>
 <h2 id="permissions">Permissions</h2>

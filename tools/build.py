@@ -9,7 +9,7 @@ the last number rolls over at 99 (0.0.99b -> 0.1.0b). Every site version before 
 import math, os, html, json
 import versions_page
 
-SITE_VERSION = "0.0.10b"
+SITE_VERSION = "0.0.11b"
 # Set True once rockcatlabs.com is bought and verified in GitHub: writes the CNAME file for the custom domain.
 USE_DOMAIN = True
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -526,7 +526,7 @@ home = ("""
 <div class="products" style="margin-top:28px">
 <a class="product" href="trail-dash.html">%s<div><h3>Trail Dash</h3><p>See your engine readings, how steep you are, offline maps and your radio on one screen, on your phone or your car&rsquo;s screen beside Google Maps.</p>
 <p><span class="pill">Android</span><span class="pill">Android Auto</span><span class="pill red">Coming soon to Google Play</span></p></div><span class="go">Product overview →</span></a>
-<a class="product" href="detector.html">%s<div><h3>Dash Detector <span class="pill" style="margin:0 0 0 6px;vertical-align:middle">DIY Add-on</span></h3><p>A small device you set up from a ready-made board. It tells you when a tracker follows you or a stranger&rsquo;s phone comes near camp, and lets your group text with no cell signal.</p>
+<a class="product" href="detector.html">%s<div><h3>Dash Detector <span class="pill" style="margin:0 0 0 6px;vertical-align:middle">DIY Add-on</span></h3><p>A small add-on: a DIY or off-the-shelf radio running our firmware. It tells you when a tracker follows you or a stranger&rsquo;s phone comes near camp, and lets your group text with no cell signal.</p>
 <p><span class="pill">ESP32-S3 boards</span><span class="pill red">Coming soon</span></p></div><span class="go">Product overview →</span></a>
 </div></div></section>
 <section class="band"><div class="wrap"><div class="eyebrow">Principles</div><h2>How we build</h2><div style="margin-top:32px">%s</div></div></section>
@@ -595,7 +595,7 @@ trail = trail.replace("@@EXAMPLES@@", feats([
 
 detector = ("""
 <section class="band hero"><div class="wrap">
-<div class="rise"><div class="eyebrow">Companion hardware for Trail Dash</div><h1>Dash Detector</h1><p class="lead">A small add-on you set up from a ready-made board. It quietly listens around your vehicle or camp, tells you on your phone when a tracker follows you or a stranger&rsquo;s phone comes near, and lets your group text with no cell signal.</p>
+<div class="rise"><div class="eyebrow">Companion hardware for Trail Dash</div><h1>Dash Detector</h1><p class="lead">A small add-on: a DIY or off-the-shelf radio running our firmware. It quietly listens around your vehicle or camp, tells you on your phone when a tracker follows you or a stranger&rsquo;s phone comes near, and lets your group text with no cell signal.</p>
 <p><span class="pill red">Coming soon</span><span class="pill">DIY Add-on</span><span class="pill">ESP32-S3 boards</span><span class="pill">Built-in Meshtastic</span></p>
 <div class="btns"><a class="btn solid" href="%s">Install the software</a></div>
 <p class="small" style="margin-top:12px">One click in Chrome or Edge on a computer, with the board plugged in by USB.</p></div>

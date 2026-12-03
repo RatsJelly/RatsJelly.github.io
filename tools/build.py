@@ -9,7 +9,7 @@ the last number rolls over at 99 (0.0.99b -> 0.1.0b). Every site version before 
 import math, os, html, json
 import versions_page
 
-SITE_VERSION = "0.0.22b"
+SITE_VERSION = "0.0.23b"
 # Set True once rockcatlabs.com is bought and verified in GitHub: writes the CNAME file for the custom domain.
 USE_DOMAIN = True
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -258,7 +258,7 @@ nav a:hover{color:var(--nightink)}nav a[aria-current]{color:var(--nightink);box-
 .btn{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border-radius:10px;font:600 16px Inter,system-ui,sans-serif;text-decoration:none;border:1.5px solid var(--ink);color:var(--ink);cursor:pointer;background:none}
 .btn.solid{background:var(--ink);color:#fff}.btn:hover{opacity:.88}
 .cta{display:flex;align-items:center;justify-content:space-between;gap:16px;width:100%;box-sizing:border-box;margin-top:28px;padding:16px 22px;border-radius:12px;background:var(--ink);color:#fff;text-decoration:none}
-.cta b{display:block;font-size:18px;font-weight:650}.cta small{display:block;font-size:14px;line-height:1.45;color:rgba(255,255,255,.78);margin-top:3px}.cta i{font-style:normal;font-size:24px;flex:none}.cta:hover{opacity:.9}
+.cta b{display:block;font-size:22px;font-weight:700;letter-spacing:-.01em}.cta small{display:block;font-size:12.5px;line-height:1.4;color:rgba(255,255,255,.78);margin-top:3px}.cta i{font-style:normal;font-size:24px;flex:none}.cta:hover{opacity:.9}
 .night .btn{border-color:var(--tan);color:var(--tan)}.night .btn.solid{background:var(--tan);color:var(--night)}
 .pill{display:inline-block;font-size:13px;font-weight:600;padding:5px 11px;border-radius:99px;border:1px solid var(--line);background:#fff;color:var(--muted);margin:0 6px 8px 0}
 .pill.red{color:var(--accent);border-color:#D8C6AA}

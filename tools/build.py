@@ -9,7 +9,7 @@ the last number rolls over at 99 (0.0.99b -> 0.1.0b). Every site version before 
 import math, os, html, json
 import versions_page
 
-SITE_VERSION = "0.0.7b"
+SITE_VERSION = "0.0.8b"
 # Set True once rockcatlabs.com is bought and verified in GitHub: writes the CNAME file for the custom domain.
 USE_DOMAIN = True
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -659,7 +659,7 @@ support = ("""
 <form class="cform" id="cform" novalidate>
 <div class="row2"><label>Name<input name="name" autocomplete="name" required maxlength="100"></label>
 <label>Email<input name="email" type="email" autocomplete="email" required maxlength="200"></label></div>
-<label>What is it about?<select name="topic"><option>Trail Dash app</option><option>Dash Detector</option><option>Connected devices</option><option>Radio report</option><option>Partnership or press</option><option>Other</option></select></label>
+<label>What is it about?<select name="topic"><option>Trail Dash app</option><option>User interface</option><option>Dash Detector</option><option>Connected devices</option><option>Radio report</option><option>Partnership or press</option><option>Other</option></select></label>
 
 <label>Message<textarea name="message" id="cmsg" rows="10" required maxlength="5000"></textarea></label>
 <input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
@@ -687,6 +687,7 @@ const mailto=d=>{const b=d.message+'\\n\\n'+d.name+(d.email?' ('+d.email+')':'')
 if(!KEY)send.textContent='Open in my email app';
 const HINTS={
  'Trail Dash app':'Screen or feature (dash, map, radio, alerts, Glovebox…):\\nWhat you did:\\nWhat happened:\\nWhat you expected:\\nVehicle year, make and model (if it matters):\\nPhone model and Android version:\\nTrail Dash version (Settings > About):',
+ 'User interface':'Screen or menu:\\nWhat looks wrong or is hard to use:\\nWhat you expected:\\nPortrait or landscape (phone or Android Auto):\\nLight or dark theme, and any larger text or display size setting:\\nPhone model and Android version:\\nTrail Dash version (Settings > About):\\nA screenshot helps: attach it in your email app.',
  'Dash Detector':'Board (for example Heltec V4 or V4 touch kit):\\nFirmware version (Detector tab > Firmware):\\nInstalled with (web installer or the app):\\nWhat you did:\\nWhat happened:\\nPhone model and Android version:\\nTrail Dash version (Settings > About):',
  'Connected devices':'Device make and model (OBD2 adapter, sensor, dash cam…):\\nConnection (Bluetooth, Wi-Fi or USB):\\nVehicle year, make and model (for OBD2):\\nWhat you did:\\nWhat happened:\\nPhone model and Android version:\\nTrail Dash version (Settings > About):',
  'Radio report':'Radio make and model:\\nRadio firmware version:\\nConnection (USB-C, Bluetooth or programming cable):\\nFeature used (control, programming, scanning or APRS):\\nWorks, or what went wrong:\\nPhone model and Android version:\\nTrail Dash version (Settings > About):',

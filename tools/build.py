@@ -9,7 +9,7 @@ the last number rolls over at 99 (0.0.99b -> 0.1.0b). Every site version before 
 import math, os, html, json
 import versions_page
 
-SITE_VERSION = "0.0.2b"
+SITE_VERSION = "0.0.3b"
 # Set True once rockcatlabs.com is bought and verified in GitHub: writes the CNAME file for the custom domain.
 USE_DOMAIN = True
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -660,7 +660,7 @@ support = ("""
 <div class="row2"><label>Name<input name="name" autocomplete="name" required maxlength="100"></label>
 <label>Email<input name="email" type="email" autocomplete="email" required maxlength="200"></label></div>
 <div class="row2"><label>Topic<select name="topic"><option>Question</option><option>Bug report</option><option>Radio report</option><option>Partnership or press</option><option>Other</option></select></label>
-<label>Part of the app<select name="area"><optgroup label="Trail Dash"><option>Trail Dash (general)</option><option>Dash and gauges</option><option>Vehicle and OBD2</option><option>Trail map</option><option>Radio</option><option>Messages and mesh</option><option>Alerts</option><option>Glovebox</option><option>Camp and gear</option><option>Automation triggers</option><option>Android Auto</option></optgroup><optgroup label="Dash Detector"><option>Dash Detector (general)</option><option>Dash Detector install and updates</option><option>Dash Detector pairing</option></optgroup><optgroup label="Other"><option>Website</option><option>Not sure</option></optgroup></select></label></div>
+<label>Part of the app<select name="area"><optgroup label="Trail Dash"><option>Trail Dash (general)</option><option>Dash and vehicle</option><option>Maps and trails</option><option>Radio and messages</option><option>Alerts and automation</option></optgroup><optgroup label="Dash Detector"><option>Dash Detector (general)</option><option>Dash Detector install and updates</option><option>Dash Detector pairing</option></optgroup><optgroup label="Other"><option>Website</option><option>Not sure</option></optgroup></select></label></div>
 <label>Message<textarea name="message" id="cmsg" rows="10" required maxlength="5000"></textarea></label>
 <input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
 <div class="btns" style="margin-top:6px"><button class="btn solid" type="submit" id="csend">Send message</button></div>

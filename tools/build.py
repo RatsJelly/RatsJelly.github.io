@@ -9,7 +9,7 @@ the last number rolls over at 99 (0.0.99b -> 0.1.0b). Every site version before 
 import math, os, html, json
 import versions_page
 
-SITE_VERSION = "0.0.14b"
+SITE_VERSION = "0.0.15b"
 # Set True once rockcatlabs.com is bought and verified in GitHub: writes the CNAME file for the custom domain.
 USE_DOMAIN = True
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -505,13 +505,13 @@ CONTROL_RADIOS = [("Full control head", [("Kenwood TH-D75A/E", True), ("Kenwood 
     ("Elecraft KX2 / KX3 / K3", False), ("Xiegu G90", False)])]
 
 # ---------------------------------------------------------------- pages
-TAGLINE = "Your phone becomes a dash for your vehicle: engine readings, vehicle angle, offline maps with information layers, and your radio on one screen. Tell it what to watch for, and it warns you or acts for you by controlling your connected Bluetooth and Wi-Fi devices."
+TAGLINE = "Your phone becomes a dash for your vehicle: OBD2 engine readings, vehicle angle, offline maps with information layers, and your radio on one screen. Tell it what to watch for, and it warns you or acts for you by controlling your connected Bluetooth and Wi-Fi devices."
 
 home = ("""
 <section class="band hero"><div class="wrap">
 <div class="rise">
 <h1>Vehicle software and hardware for people who drive beyond the pavement.</h1>
-<p class="lead">We make Trail Dash, which puts engine readings, vehicle angle, offline maps with information layers, and your radio on one screen and controls your connected Bluetooth and Wi-Fi devices for you. And the Dash Detector: a DIY or off-the-shelf radio running our firmware that warns you about trackers and strangers near camp, and lets your group text with no cell signal.</p>
+<p class="lead">We make Trail Dash, which puts OBD2 engine readings, vehicle angle, offline maps with information layers, and your radio on one screen and controls your connected Bluetooth and Wi-Fi devices for you. And the Dash Detector: a DIY or off-the-shelf radio running our firmware that warns you about trackers and strangers near camp, and lets your group text with no cell signal.</p>
 <div class="btns"><a class="btn solid" href="trail-dash.html">Trail Dash</a><a class="btn" href="detector.html">Dash Detector</a></div></div>
 <div class="device">%s</div>
 </div>
@@ -524,7 +524,7 @@ home = ("""
 <section class="band paper"><div class="wrap">
 <div class="eyebrow">Products</div><h2>Two products, one dashboard</h2>
 <div class="products" style="margin-top:28px">
-<a class="product" href="trail-dash.html">%s<div><h3>Trail Dash</h3><p>Engine readings, vehicle angle, offline maps with information layers, and your radio on one screen, on your phone or your car&rsquo;s screen beside Google Maps.</p>
+<a class="product" href="trail-dash.html">%s<div><h3>Trail Dash</h3><p>OBD2 engine readings, vehicle angle, offline maps with information layers, and your radio on one screen, on your phone or your car&rsquo;s screen beside Google Maps.</p>
 <p><span class="pill">Android</span><span class="pill">Android Auto</span><span class="pill red">Coming soon to Google Play</span></p></div><span class="go">Product overview →</span></a>
 <a class="product" href="detector.html">%s<div><h3>Dash Detector <span class="pill" style="margin:0 0 0 6px;vertical-align:middle">DIY Add-on</span></h3><p>A small add-on: a DIY or off-the-shelf radio running our firmware. It tells you when a tracker follows you or a stranger&rsquo;s phone comes near camp, and lets your group text with no cell signal.</p>
 <p><span class="pill">ESP32-S3 boards</span><span class="pill red">Coming soon</span></p></div><span class="go">Product overview →</span></a>

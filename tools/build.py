@@ -8,11 +8,11 @@ Site version is in SITE_VERSION; bump it on every change.
 import math, os, html, json
 import versions_page
 
-SITE_VERSION = "1.12.7"
+SITE_VERSION = "1.12.8"
 # Set True once rockcatlabs.com is bought and verified in GitHub: writes the CNAME file for the custom domain.
 USE_DOMAIN = True
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-EMAIL = "rockcatlabs@gmail.com"
+EMAIL = "support@rockcatlabs.com"
 # Web3Forms access key for the support form (public by design; messages go to EMAIL). Empty = the form opens the visitor's email app instead.
 WEB3FORMS_KEY = ""
 GITHUB = "https://github.com/RatsJelly/trail-dash"
@@ -591,7 +591,7 @@ detector = ("""
 <p>LoRa and sub-GHz finds together, offline texting from the V4, and Trail Dash shares the work between both detectors.</p>
 <p class="pk-p">Get the 863–928&nbsp;MHz standard V4 and the L76K GNSS module.</p>@@ALT_4@@<div class="pills"><span class="pill">Most coverage</span></div>@@FINDS_4@@</div>
 </div></div></section>
-<section class="band" id="need"><div class="wrap split"><div><h2>What you need</h2><p class="need">A supported ESP32-S3 board, any USB power, and your phone, which supplies position. The Heltec V4 (standard, not the V4-R8) is our tested pick; LilyGO, Freenove, and other Heltec boards are supported too (<a href="@@BOARDS@@">see all boards</a>). <b class="avoid">Avoid other ESP32 types (plain ESP32, C3, C5, C6): only ESP32-S3 works.</b> <span>Optional: a Meshtastic or MeshCore radio for private channels.</span><span>Other DIY boards: the Seeed XIAO ESP32S3 &amp; Wio-SX1262 kit should work but isn't supported yet (<a href="mailto:rockcatlabs@gmail.com?subject=Board%%20support%%3A%%20Seeed%%20XIAO%%20ESP32S3%%20%%26%%20Wio-SX1262">ask us to add it</a>).</span></p>
+<section class="band" id="need"><div class="wrap split"><div><h2>What you need</h2><p class="need">A supported ESP32-S3 board, any USB power, and your phone, which supplies position. The Heltec V4 (standard, not the V4-R8) is our tested pick; LilyGO, Freenove, and other Heltec boards are supported too (<a href="@@BOARDS@@">see all boards</a>). <b class="avoid">Avoid other ESP32 types (plain ESP32, C3, C5, C6): only ESP32-S3 works.</b> <span>Optional: a Meshtastic or MeshCore radio for private channels.</span><span>Other DIY boards: the Seeed XIAO ESP32S3 &amp; Wio-SX1262 kit should work but isn't supported yet (<a href="mailto:support@rockcatlabs.com?subject=Board%%20support%%3A%%20Seeed%%20XIAO%%20ESP32S3%%20%%26%%20Wio-SX1262">ask us to add it</a>).</span></p>
 </div>
 <div><h2>Install</h2><p>Install the firmware from your browser in one click: use Chrome or Edge on a computer, with the board plugged in by USB. After that, Trail Dash handles updates.</p><div class="btns"><a class="btn solid" href="%s">Open the installer</a></div><p style="margin-top:22px">Questions:</p>%s<p class="small muted" style="margin-top:18px">The Dash Detector&rsquo;s detection work builds on <a href="https://squachwatch.com/">SquachWatch</a>. Thank you.</p></div></div></section>
 """) % (FLASHER, DETECTOR,

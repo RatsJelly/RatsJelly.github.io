@@ -27,6 +27,14 @@ def about():
         if k != "milestones": out[k] = " ".join(out[k].split())
     return out
 
+def support_resolved():
+    """Support tickets resolved (tools/support.json, written by tools/update_support.py); None if missing."""
+    try:
+        with open(os.path.join(HERE, "support.json"), encoding="utf-8") as f:
+            return int(json.load(f)["resolved"])
+    except (OSError, ValueError, KeyError):
+        return None
+
 def nice_date(d):
     dt = datetime.date.fromisoformat(d)
     return dt.strftime("%b ") + str(dt.day)
@@ -48,7 +56,7 @@ CSS = """
 .miles b{display:block;font-size:16px;font-weight:600;color:var(--ink)}
 .miles span{font-size:14px;color:var(--muted)}
 @media(max-width:860px){.story-grid{grid-template-columns:minmax(0,1fr)}.miles{position:static}}
-@media(max-width:600px){.vstats{grid-template-columns:1fr 1fr}.story p{font-size:17px}}
+@media(max-width:600px){.vstats{grid-template-columns:1fr 1fr}.vstats div:nth-child(odd):last-child{grid-column:1/-1}.story p{font-size:17px}}
 """
 
 def page():
@@ -96,7 +104,7 @@ def page():
 <div><b>%s</b><span>versions</span></div>
 <div><b>%d</b><span>new features</span></div>
 <div><b>%d</b><span>design refinements</span></div>
-<div><b>%d</b><span>fixes</span></div>
+<div><b>%d</b><span>fixes</span></div>%s
 </div>
 </div></section>
 <section class="band paper"><div class="wrap story-grid"><div class="story">
@@ -105,6 +113,7 @@ def page():
 <aside class="miles" aria-label="Milestones"><h2>Milestones</h2><ol>%s</ol></aside>
 </div></section>
 """ % (html.escape(sec["heading"]), html.escape(sec["tagline"]), "{:,}".format(n), types["Feature"], types["Design"], types["Fix"],
+       "" if support_resolved() is None else '\n<div><b>%d</b><span>support tickets resolved</span></div>' % support_resolved(),
        "\n".join("<p>%s</p>" % p for p in paras), miles_html)
 
     js = ""

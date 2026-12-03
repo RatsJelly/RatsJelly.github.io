@@ -9,7 +9,7 @@ the last number rolls over at 99 (0.0.99b -> 0.1.0b). Every site version before 
 import math, os, html, json
 import versions_page
 
-SITE_VERSION = "0.0.21b"
+SITE_VERSION = "0.0.22b"
 # Set True once rockcatlabs.com is bought and verified in GitHub: writes the CNAME file for the custom domain.
 USE_DOMAIN = True
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -613,7 +613,7 @@ detector = ("""
 @@DETAPP@@
 <section class="band" id="need"><div class="wrap split"><div><h2>What you need</h2><p class="need">A supported board, any USB power (a phone charger works), and your phone, which supplies the position. The Heltec V4 (standard, not the V4-R8) is our tested pick; LilyGO, Freenove, and other Heltec boards are supported too (<a href="@@BOARDS@@">see all boards</a>). <b class="avoid">Avoid other ESP32 types (plain ESP32, C3, C5, C6): only ESP32-S3 works.</b> <span>Optional: your own Meshtastic or MeshCore radio.</span><span>Other DIY boards: the Seeed XIAO ESP32S3 &amp; Wio-SX1262 kit should work but isn't supported yet (<a href="mailto:support@rockcatlabs.com?subject=Board%%20support%%3A%%20Seeed%%20XIAO%%20ESP32S3%%20%%26%%20Wio-SX1262">ask us to add it</a>).</span></p>
 </div>
-<div><h2>Install</h2><p>Install the Dash Detector software from your browser in one click: use Chrome or Edge on a computer, with the board plugged in by USB. After that, Trail Dash keeps it up to date.</p><div class="btns"><a class="btn solid" href="%s">Open the installer</a></div><p style="margin-top:22px">Questions:</p>%s<p class="small muted" style="margin-top:18px">The Dash Detector&rsquo;s detection work builds on <a href="https://squachwatch.com/">SquachWatch</a>. Thank you.</p></div></div>
+<div><h2>Install</h2><a class="cta" href="%s"><span><b>Open the installer</b><small>One click in Chrome or Edge on a computer, with the board plugged in by USB. After that, Trail Dash keeps it up to date.</small></span><i aria-hidden="true">&rarr;</i></a><p style="margin-top:22px">Questions:</p>%s<p class="small muted" style="margin-top:18px">The Dash Detector&rsquo;s detection work builds on <a href="https://squachwatch.com/">SquachWatch</a>. Thank you.</p></div></div>
 <div class="wrap" id="setups" style="margin-top:clamp(40px,5vw,64px)"><h2>Recommended setups</h2>
 <p class="setups-note"><b>Start with one; add more later.</b> Pair more than one and Trail Dash shares the work between them, so you can mix boards to hear more. Every LoRa board can text on Meshtastic or MeshCore.</p>
 <div class="legend" aria-hidden="true"><span><i class="d-all"></i>Every board</span><span><i class="d-lora"></i>Added by LoRa boards</span><span><i class="d-sub"></i>Added by sub-GHz boards</span></div>

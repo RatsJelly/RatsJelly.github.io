@@ -29,7 +29,7 @@ Trail Dash has reached {versions} versions. These include {features} new feature
 The Glovebox came first, with document storage, safety recall checks, and an accident checklist. Radio support followed: programming for more than 560 models, APRS, Winlink email, a live-waterfall scanner, satellite tracking, and convoy tracking. Along the way, the phone itself became the gauge, removing the need for additional hardware. Midway through, the app was renamed Trail Dash. The most recent updates added guest access and private messaging, automatic hand-off between detectors, a sighting history for trackers, and wildfire details on the trail map.
 
 == Paragraph 4 (stays the same: open source)
-Trail Dash builds on established open-source projects, including CHIRP for radio programming, OBDb for vehicle data, MapLibre for mapping, and SquachWatch-CYD for the Detector firmware. In keeping with that foundation, Trail Dash is itself open source under the GNU General Public License v3, and its source code will be published on [GitHub](https://github.com/RatsJelly/trail-dash).
+Trail Dash builds on established open-source projects, including CHIRP for radio programming, OBDb for vehicle data, MapLibre for mapping, and SquachWatch-CYD for the Dash Detector firmware. In keeping with that foundation, Trail Dash is itself open source under the GNU General Public License v3, and its source code will be published on [GitHub](https://github.com/RatsJelly/trail-dash).
 
 == Milestones
 # One per line: first date | last date | title | description

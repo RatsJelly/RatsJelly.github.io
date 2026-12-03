@@ -152,16 +152,19 @@ h2{margin-bottom:10px}.eyebrow{margin-bottom:8px}.lead{margin-bottom:10px}
 .alt-b .alt-g{margin:0 0 8px;font-size:13.5px;color:var(--ink)}.alt-b .alt-s{margin:0;display:flex;align-items:center;gap:10px;flex-wrap:wrap}.alt-b .alt-s .pill{margin:0}
 @media(prefers-reduced-motion:reduce){.alt summary::after{transition:none}}
 @media(prefers-reduced-motion:no-preference){.rise{animation:rise .4s ease-out both}@keyframes rise{from{transform:translateY(14px);opacity:0}}}
-</style>
+.totop{position:fixed;right:20px;bottom:20px;z-index:50;display:inline-flex;align-items:center;gap:6px;padding:10px 16px;border-radius:999px;background:#141110;color:#f5f2ed;font-size:14px;font-weight:600;text-decoration:none;box-shadow:0 4px 14px rgba(0,0,0,.18);opacity:0;pointer-events:none;transform:translateY(8px);transition:opacity .2s,transform .2s}.totop.show{opacity:1;pointer-events:auto;transform:none}.totop:hover{background:#8A6A43;color:#fff}@media print{.totop{display:none}}@media(max-width:600px){header.top nav{display:flex;flex-wrap:nowrap;overflow-x:auto;width:100%;margin:0 -8px;scrollbar-width:none;-webkit-overflow-scrolling:touch;-webkit-mask-image:linear-gradient(90deg,#000 82%,transparent);mask-image:linear-gradient(90deg,#000 82%,transparent)}header.top nav::-webkit-scrollbar{display:none}header.top nav a{white-space:nowrap;flex:none}}</style>
 <script>document.addEventListener('DOMContentLoaded',()=>{for(const c of document.querySelectorAll('.stack td')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}})</script>
-</head><body>
+</head><body id="top">
 <header class="top"><div class="wrap"><a class="brand" href="index.html"><svg class="mark" viewBox="0 0 200 200" aria-hidden="true" fill="none" stroke="#E8D0A6" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"><path d="M22,170 L40,104 L56,36 L88,76 L112,76 L144,36 L160,104 L178,170 Z"/><path d="M70,114 L90,120 M130,114 L110,120"/></svg> Rockcat Labs</a><nav aria-label="Main"></nav></div></header>
 
 <main><section class="band" style="min-height:50vh"><div class="wrap"><h1>Off the map</h1>
 <p class="lead">That page isn't here. Try the <a href="index.html">home page</a> or <a href="support.html">support</a>.</p></div></section></main>
 <footer class="band"><div class="wrap"><a class="brand" href="index.html"><svg class="mark" viewBox="0 0 200 200" aria-hidden="true" fill="none" stroke="#E8D0A6" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"><path d="M22,170 L40,104 L56,36 L88,76 L112,76 L144,36 L160,104 L178,170 Z"/><path d="M70,114 L90,120 M130,114 L110,120"/></svg> Rockcat Labs</a>
 <a href="mailto:rockcatlabs@gmail.com">rockcatlabs@gmail.com</a><a href="https://github.com/RatsJelly/trail-dash">GitHub</a><span>© 2026 Rockcat Labs</span><p class="tm">Meshtastic® is a registered trademark of Meshtastic LLC. Rockcat Labs is not affiliated with or endorsed by Meshtastic.</p></div></footer>
+<a href="#top" class="totop" id="totop" aria-label="Back to top">&uarr; Top</a>
 <script>{
+{const t=document.getElementById('totop');const f=()=>t.classList.toggle('show',scrollY>700);addEventListener('scroll',f,{passive:true});f();
+ t.addEventListener('click',e=>{e.preventDefault();scrollTo({top:0,behavior:'smooth'});document.querySelector('header .brand')?.focus({preventScroll:true})})}
 for(const a of document.querySelectorAll('a[href^="mailto:"]')){a.addEventListener('click',()=>{const t=a.href.slice(7).split('?')[0];
  try{navigator.clipboard.writeText(t).then(()=>{let n=a.nextElementSibling;if(!n||!n.classList.contains('copied')){n=document.createElement('span');n.className='copied';a.after(n)}
   n.textContent='Address copied';clearTimeout(n._t);n._t=setTimeout(()=>n.remove(),2500)}).catch(()=>{})}catch(e){}})}

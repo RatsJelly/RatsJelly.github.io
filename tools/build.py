@@ -8,7 +8,7 @@ Site version is in SITE_VERSION; bump it on every change.
 import math, os, html, json
 import versions_page
 
-SITE_VERSION = "1.12.5"
+SITE_VERSION = "1.12.6"
 # Set True once rockcatlabs.com is bought and verified in GitHub: writes the CNAME file for the custom domain.
 USE_DOMAIN = True
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -371,6 +371,14 @@ h2{margin-bottom:10px}.eyebrow{margin-bottom:8px}.lead{margin-bottom:10px}
 @media(prefers-reduced-motion:reduce){.alt summary::after{transition:none}}
 @media(prefers-reduced-motion:no-preference){.rise{animation:rise .4s ease-out both}@keyframes rise{from{transform:translateY(14px);opacity:0}}}
 """
+# Back-to-top button on every page (owner's reviewer, 2026-12-03: an easy way back inside long pages like Privacy)
+CSS += (".totop{position:fixed;right:20px;bottom:20px;z-index:50;display:inline-flex;align-items:center;gap:6px;padding:10px 16px;"
+        "border-radius:999px;background:#141110;color:#f5f2ed;font-size:14px;font-weight:600;text-decoration:none;"
+        "box-shadow:0 4px 14px rgba(0,0,0,.18);opacity:0;pointer-events:none;transform:translateY(8px);transition:opacity .2s,transform .2s}"
+        ".totop.show{opacity:1;pointer-events:auto;transform:none}.totop:hover{background:#8A6A43;color:#fff}"
+        "@media print{.totop{display:none}}"
+        "@media(max-width:600px){header.top nav{display:flex;flex-wrap:nowrap;overflow-x:auto;width:100%;margin:0 -8px;scrollbar-width:none;-webkit-overflow-scrolling:touch;-webkit-mask-image:linear-gradient(90deg,#000 82%,transparent);mask-image:linear-gradient(90deg,#000 82%,transparent)}header.top nav::-webkit-scrollbar{display:none}header.top nav a{white-space:nowrap;flex:none}}")
+
 
 NOTICE = '<div class="notice" role="note"><div class="wrap"><b>Coming soon.</b> Trail Dash and the Dash Detector are not yet available.</div></div>'
 
@@ -389,7 +397,7 @@ OFFLINE_BODY = """<section class="band"><div class="wrap" style="text-align:cent
 </div></section>"""
 PRIVACY_BTN = '<div class="btns" style="justify-content:center;margin-top:24px"><a class="btn" href="privacy.html">Privacy policy</a></div>'
 
-PAGES = [("trail-dash.html", "Trail Dash"), ("detector.html", "Detector"), ("radios.html", "Radios"), ("support.html", "Support"), ("privacy.html", "Privacy"), ("versions.html", "About")]
+PAGES = [("trail-dash.html", "Trail Dash"), ("detector.html", "Dash Detector"), ("radios.html", "Radios"), ("support.html", "Support"), ("privacy.html", "Privacy"), ("versions.html", "About")]
 
 SITE = "https://rockcatlabs.com/"
 def meta(fname, title, desc):
@@ -412,13 +420,16 @@ def shell(fname, title, desc, body, extra_js="", base=""):
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;650;700&display=swap">
 <style>%s</style>
 <script>document.addEventListener('DOMContentLoaded',()=>{for(const c of document.querySelectorAll('.stack td')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}})</script>
-</head><body>
+</head><body id="top">
 <header class="top"><div class="wrap"><a class="brand" href="index.html">%s Rockcat Labs</a><nav aria-label="Main">%s</nav></div></header>
 %s
 <main>%s</main>
 <footer class="band"><div class="wrap"><a class="brand" href="index.html">%s Rockcat Labs</a>
 <a href="mailto:%s">%s</a><a href="%s">GitHub</a>%s<span>© 2026 Rockcat Labs</span><p class="tm">Meshtastic® is a registered trademark of Meshtastic LLC. Rockcat Labs is not affiliated with or endorsed by Meshtastic.</p></div></footer>
+<a href="#top" class="totop" id="totop" aria-label="Back to top">&uarr; Top</a>
 <script>{
+{const t=document.getElementById('totop');const f=()=>t.classList.toggle('show',scrollY>700);addEventListener('scroll',f,{passive:true});f();
+ t.addEventListener('click',e=>{e.preventDefault();scrollTo({top:0,behavior:'smooth'});document.querySelector('header .brand')?.focus({preventScroll:true})})}
 for(const a of document.querySelectorAll('a[href^="mailto:"]')){a.addEventListener('click',()=>{const t=a.href.slice(7).split('?')[0];
  try{navigator.clipboard.writeText(t).then(()=>{let n=a.nextElementSibling;if(!n||!n.classList.contains('copied')){n=document.createElement('span');n.className='copied';a.after(n)}
   n.textContent='Address copied';clearTimeout(n._t);n._t=setTimeout(()=>n.remove(),2500)}).catch(()=>{})}catch(e){}})}
@@ -479,7 +490,7 @@ CONTROL_RADIOS = [("Full control head", [("Kenwood TH-D75A/E", True), ("Kenwood 
     ("Elecraft KX2 / KX3 / K3", False), ("Xiegu G90", False)])]
 
 # ---------------------------------------------------------------- pages
-TAGLINE = "One vehicle dashboard for daily driving, off-roading, and camping. Beyond gauges and maps, it turns vehicle readings, radio traffic, and Bluetooth or Wi-Fi gear into triggers for automation on the road and off-grid."
+TAGLINE = "One vehicle dashboard for daily driving, off-roading, and camping. It also has triggers: when a reading, a radio call, or your gear changes, Trail Dash alerts you or takes action."
 
 home = ("""
 <section class="band hero"><div class="wrap">
@@ -520,6 +531,7 @@ trail = ("""
 <div><div class="device">%s</div><p class="caption">Sample screen: Trail Dash on the right, Google Maps on the left, in Android Auto split screen.</p></div>
 </div></section>
 <section class="band paper"><div class="wrap"><h2>Everything on one dash</h2>%s</div></section>
+<section class="band"><div class="wrap"><h2>Built for real trips</h2><p class="lead">A few of the moments Trail Dash is made for.</p>@@EXAMPLES@@</div></section>
 <section class="band"><div class="wrap split">
 <div><h2>Multiple vehicles</h2><p>Set up each of your vehicles once. From then on, Trail Dash recognizes which one you're in when its Bluetooth or OBD2 adapter connects, and switches to that vehicle's gauges, trips, and records.</p>
 <p>No screens to mount and no wiring: just your phone and a small Bluetooth OBD2 adapter. Most ELM327-based adapters work.</p>
@@ -539,16 +551,23 @@ trail = ("""
               ('tilt', 'Pitch and roll', 'Tilt warnings before things get steep, plus an optional rollover beacon you can cancel.'),
               ('auto', 'Made for Android Auto', 'Runs beside Google Maps in split screen and can show its next turn.'),
               ('radio', 'Ham and GMRS radio', 'Full radio control and programming over USB-C or Bluetooth, APRS, Winlink email, mesh messaging, and a map of reachable repeaters.'),
-              ('trigger', 'Triggers and automation', 'Turn vehicle readings, radio traffic, and Bluetooth or Wi-Fi gear into triggers for alerts and automations, including emergency triggers.'),
+              ('trigger', 'Triggers and automation', 'Choose a reading, a radio call, or a Bluetooth or Wi-Fi device, and what should happen: an alert, a switch, or a Tasker task. Example: an ice warning near freezing.'),
               ('power', 'Power and camp', 'Victron power, Starlink Mini, Switch-Pros switches, dash cams, and fridge, propane, and tire sensors.'),
               ('map', 'Trails and conditions', 'Offline maps, trails, public land, campsites, weather alerts, fires, stream levels, road conditions and cameras, and aircraft overhead.'),
               ('glove', 'Glovebox', 'Encrypted documents and photos, emergency contacts, incident notes, and recall checks for your VIN.'),
-              ('detector', 'Pairs with the Detector', 'Add the Dash Detector for wireless threat alerts on your dash and Meshtastic messaging with no cell signal.')]),
+              ('detector', 'Pairs with the Dash Detector', 'Add the Dash Detector for wireless threat alerts on your dash and Meshtastic messaging with no cell signal.')]),
        copyrow())
+trail = trail.replace("@@EXAMPLES@@", feats([
+    ('trigger', 'An icy morning', 'The outside temperature drops near freezing on your way over the pass. Your trigger fires and Trail Dash warns you about ice before the road gets slick.'),
+    ('chat2', 'No cell signal', 'Your group splits up past the last bar of service. Offline maps keep working, and with a Dash Detector you can still text each other over Meshtastic.'),
+    ('campwatch', 'A night at camp', 'You turn in for the night. Camp watch on the Dash Detector alerts you if a new phone or tracker shows up near your site.'),
+    ('tilt', 'A steep, loaded climb', 'Coolant, battery voltage, and pitch and roll sit on one screen, with a warning before the angle gets uncomfortable.'),
+    ('auto', 'The daily drive', 'Trail Dash runs beside Google Maps in Android Auto, so your gauges and next turn share the same screen on the way to work.'),
+    ('glove', 'A recall notice', 'Trail Dash checks your VIN for safety recalls and keeps your registration, insurance, and emergency contacts in the encrypted Glovebox.')]))
 
 detector = ("""
 <section class="band hero"><div class="wrap">
-<div class="rise"><div class="eyebrow">Companion hardware for Trail Dash</div><h1>Dash Detector</h1><p class="lead">A compact device that monitors wireless signals around your vehicle and alerts you to threats in Trail Dash. Build one from an off-the-shelf board.</p>
+<div class="rise"><div class="eyebrow">Companion hardware for Trail Dash</div><h1>Dash Detector</h1><p class="lead">The Dash Detector is a compact device that monitors wireless signals around your vehicle and alerts you to threats in Trail Dash. Build one from an off-the-shelf board.</p>
 <p><span class="pill red">Coming soon</span><span class="pill">DIY Add-on</span><span class="pill">ESP32-S3 boards</span><span class="pill">Built-in Meshtastic</span></p>
 <div class="btns"><a class="btn solid" href="%s">Install the firmware</a></div>
 <p class="small" style="margin-top:12px">One click in Chrome or Edge on a computer, with the board plugged in by USB.</p></div>
@@ -556,7 +575,7 @@ detector = ("""
 <section class="band paper"><div class="wrap"><h2>What it watches for</h2>%s<p class="small muted" style="margin-top:28px">Everything it sees goes to Trail Dash over Bluetooth and stays on your phone.</p></div></section>
 @@DETAPP@@
 <section class="band paper" id="setups"><div class="wrap"><h2>Recommended setups</h2>
-<p class="setups-note"><b>Yes, Dash Detectors work together.</b> Pair more than one and Trail Dash shares the work between them, so you can mix boards for more coverage. Every LoRa board also speaks Meshtastic; add a second board running stock Meshtastic if you want a dedicated node.</p>
+<p class="setups-note"><b>Dash Detectors work together.</b> Pair more than one and Trail Dash shares the work between them, so you can mix boards for more coverage. Every LoRa board also speaks Meshtastic; add a second board running stock Meshtastic if you want a dedicated node.</p>
 <div class="legend" aria-hidden="true"><span><i class="d-all"></i>Every board</span><span><i class="d-lora"></i>Added by LoRa boards</span><span><i class="d-sub"></i>Added by sub-GHz boards</span></div>
 <div class="picks">
 <div class="pick"><div class="pk-l">Best unit with a screen</div><h3>Heltec WiFi LoRa 32 V4 Expansion Kit</h3>
@@ -574,7 +593,7 @@ detector = ("""
 </div></div></section>
 <section class="band" id="need"><div class="wrap split"><div><h2>What you need</h2><p class="need">A supported ESP32-S3 board, any USB power, and your phone, which supplies position. The Heltec V4 (standard, not the V4-R8) is our tested pick; LilyGO, Freenove, and other Heltec boards are supported too (<a href="@@BOARDS@@">see all boards</a>). <b class="avoid">Avoid other ESP32 types (plain ESP32, C3, C5, C6): only ESP32-S3 works.</b> <span>Optional: a Meshtastic or MeshCore radio for private channels.</span><span>Other DIY boards: the Seeed XIAO ESP32S3 &amp; Wio-SX1262 kit should work but isn't supported yet (<a href="mailto:rockcatlabs@gmail.com?subject=Board%%20support%%3A%%20Seeed%%20XIAO%%20ESP32S3%%20%%26%%20Wio-SX1262">ask us to add it</a>).</span></p>
 </div>
-<div><h2>Install</h2><p>Install the firmware from your browser in one click: use Chrome or Edge on a computer, with the board plugged in by USB. After that, Trail Dash handles updates.</p><div class="btns"><a class="btn solid" href="%s">Open the installer</a></div><p style="margin-top:22px">Questions:</p>%s<p class="small muted" style="margin-top:18px">The Detector&rsquo;s detection work builds on <a href="https://squachwatch.com/">SquachWatch</a>. Thank you.</p></div></div></section>
+<div><h2>Install</h2><p>Install the firmware from your browser in one click: use Chrome or Edge on a computer, with the board plugged in by USB. After that, Trail Dash handles updates.</p><div class="btns"><a class="btn solid" href="%s">Open the installer</a></div><p style="margin-top:22px">Questions:</p>%s<p class="small muted" style="margin-top:18px">The Dash Detector&rsquo;s detection work builds on <a href="https://squachwatch.com/">SquachWatch</a>. Thank you.</p></div></div></section>
 """) % (FLASHER, DETECTOR,
        feats([('pin', 'Trackers that follow you', 'Bluetooth tags that keep showing up wherever you go, not just ones passing by.'),
               ('wifijam', 'Wi-Fi attacks and jamming', 'Signs that someone is knocking devices off Wi-Fi or faking networks, such as a WiFi Pineapple.'),
@@ -603,9 +622,9 @@ detector = (detector
   .replace("@@FINDS_3@@", setup_finds(True, True)).replace("@@FINDS_4@@", setup_finds(True, True)))
 detector = detector.replace("@@DETAPP@@", """<section class="band" id="app"><div class="wrap"><h2>In the Trail Dash app</h2>
 <p class="lead" style="margin-bottom:26px">Arriving with the app. Features marked Beta are still being tested.</p>%s</div></section>
-<section class="band paper" id="use"><div class="wrap"><h2>Using the Detector</h2>
+<section class="band paper" id="use"><div class="wrap"><h2>Using the Dash Detector</h2>
 <p class="lead" style="margin-bottom:26px">Pair it once, then leave it on USB power in your vehicle. It listens in the background and alerts you in Trail Dash.</p>%s</div></section>""" % (
-    feats([('chat2', 'Built-in Meshtastic' + BETA, 'The Detector&rsquo;s own LoRa radio speaks Meshtastic: channels, encrypted direct messages, nearby nodes, waypoints, and traceroute, with no cell signal and no extra radio. Owner and guest phones chat through it.'),
+    feats([('chat2', 'Built-in Meshtastic' + BETA, 'The Dash Detector&rsquo;s own LoRa radio speaks Meshtastic: channels, encrypted direct messages, nearby nodes, waypoints, and traceroute, with no cell signal and no extra radio. Owner and guest phones chat through it.'),
            ('mesh', 'Meshtastic and MeshCore radios' + BETA, 'Pair either kind of radio with Trail Dash over Bluetooth for private channels, direct messages, and alerts to your group. Your position is shared only if you turn it on, and each send asks Exact or Approximate.'),
            ('sos', 'SOS', 'Send an emergency message with your position. It repeats every five minutes until you cancel it.'),
            ('people', 'Guest phone' + BETA, 'Approve a second phone. Guests see finds and messages but can\'t change settings.'),
@@ -613,13 +632,13 @@ detector = detector.replace("@@DETAPP@@", """<section class="band" id="app"><div
            ('chip', 'Built-in flasher' + BETA, 'Install Dash Detector on a board from your phone over USB. A stock Meshtastic install is in Glovebox &rarr; Toolkit.'),
            ('lock', 'Signed updates' + BETA, 'The app tells you when a detector needs an update. Update by Bluetooth or USB; updates are signed, and a failed one keeps the old version.'),
            ('detector', 'More than one detector', 'Pair several and the app shares the work between them.')]),
-    feats([('phone', 'Pair in a minute', 'In Trail Dash, open Alerts &rarr; Detector and tap it under Your detectors. The first phone to pair owns it and reconnects by itself. Adjust it in Settings &rarr; Dash Detector.'),
-           ('bell', 'When it finds something', 'Your phone alerts you and the find appears in Heard nearby and on the map. With no phone connected, the Detector&rsquo;s screen wakes instead.'),
+    feats([('phone', 'Pair in a minute', 'In Trail Dash, open Alerts &rarr; Dash Detector and tap it under Your detectors. The first phone to pair owns it and reconnects by itself. Adjust it in Settings &rarr; Dash Detector.'),
+           ('bell', 'When it finds something', 'Your phone alerts you and the find appears in Heard nearby and on the map. With no phone connected, the Dash Detector&rsquo;s screen wakes instead.'),
            ('gauge', 'Screen', 'Shows status, recent finds, and messages. It stays dark while your phone is connected, since the app is the display.'),
            ('power', 'One button', 'Press for the next page or to wake it. Hold 1 second for screen off, 3 seconds to turn it off. Hold 5 seconds in the first minute after power-up to forget paired phones.'),
            ('scan', 'Near and far', 'Each find is rated from very close to very far. It is a guide, not a distance: walls and pockets weaken signals.'),
            ('pin', 'Trackers', '&ldquo;Owner not nearby&rdquo; means a tracker is away from its owner. If one keeps following you, take it seriously. Mark your own as known and they show as &ldquo;My&hellip;&rdquo;.'),
-           ('campwatch', 'Camp watch' + BETA, 'Alerts you when a new phone shows up near camp. Turn it on in Alerts &rarr; Detector, or let it start by itself after you have been parked for 10 minutes.'),
+           ('campwatch', 'Camp watch' + BETA, 'Alerts you when a new phone shows up near camp. Turn it on in Alerts &rarr; Dash Detector, or let it start by itself after you have been parked for 10 minutes.'),
            ('shield', 'Transmits only when you send', 'Its LoRa radio sends only your messages and pins. Optional Full Meshtastic node mode, off by default, lets it relay and announce like any Meshtastic node.')])))
 
 support = ("""
@@ -633,7 +652,7 @@ support = ("""
 <div class="row2"><label>Name<input name="name" autocomplete="name" required maxlength="100"></label>
 <label>Email<input name="email" type="email" autocomplete="email" required maxlength="200"></label></div>
 <div class="row2"><label>Topic<select name="topic"><option>Question</option><option>Bug report</option><option>Radio report</option><option>Partnership or press</option><option>Other</option></select></label>
-<label>Part of the app<select name="area"><optgroup label="Trail Dash"><option>Trail Dash (general)</option><option>Dash and gauges</option><option>Vehicle and OBD2</option><option>Trail map</option><option>Radio</option><option>Messages and mesh</option><option>Alerts</option><option>Glovebox</option><option>Camp and gear</option><option>Automation triggers</option><option>Android Auto</option></optgroup><optgroup label="Dash Detector"><option>Dash Detector (general)</option><option>Detector install and updates</option><option>Detector pairing</option></optgroup><optgroup label="Other"><option>Website</option><option>Not sure</option></optgroup></select></label></div>
+<label>Part of the app<select name="area"><optgroup label="Trail Dash"><option>Trail Dash (general)</option><option>Dash and gauges</option><option>Vehicle and OBD2</option><option>Trail map</option><option>Radio</option><option>Messages and mesh</option><option>Alerts</option><option>Glovebox</option><option>Camp and gear</option><option>Automation triggers</option><option>Android Auto</option></optgroup><optgroup label="Dash Detector"><option>Dash Detector (general)</option><option>Dash Detector install and updates</option><option>Dash Detector pairing</option></optgroup><optgroup label="Other"><option>Website</option><option>Not sure</option></optgroup></select></label></div>
 <label>Message<textarea name="message" id="cmsg" rows="10" required maxlength="5000"></textarea></label>
 <input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
 <div class="btns" style="margin-top:6px"><button class="btn solid" type="submit" id="csend">Send message</button></div>
@@ -643,7 +662,7 @@ support = ("""
 <section class="band"><div class="wrap"><h2>Common questions</h2>
 <details open><summary>Can I get Trail Dash now?</summary><p>Not yet. Trail Dash launches on Google Play first, followed by the Dash Detector.</p></details>
 <details><summary>Do I need an account?</summary><p>No. Trail Dash has no accounts, sign-ins, or ads.</p></details>
-<details><summary>Does it work without cell signal?</summary><p>Gauges, pitch and roll, radios, and the Detector work offline. Maps and weather need a connection or areas downloaded in advance.</p></details>
+<details><summary>Does it work without cell signal?</summary><p>Gauges, pitch and roll, radios, and the Dash Detector work offline. Maps and weather need a connection or areas downloaded in advance.</p></details>
 <details><summary>Which OBD2 adapter should I use?</summary><p>Any Bluetooth OBD2 adapter with the ELM327 chip; search <b>ELM327 Bluetooth OBD2</b> on Amazon. Bluetooth LE and classic adapters both work, including OBDLink, Vgate, vLinker, and Konnwei.</p></details>
 <details><summary>How do I delete my data?</summary><p>Uninstall Trail Dash to remove everything it stored. We only hold emails you send us, and delete them on request.</p></details>
 <details><summary>Is there an iPhone version?</summary><p>In development. Android and Android Auto come first.</p></details>

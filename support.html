@@ -74,6 +74,7 @@ nav a:hover{color:var(--nightink)}nav a[aria-current]{color:var(--nightink);box-
 .glossbox .gloss{margin:0;padding:0 20px 18px}
 .gloss{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:14px 32px;margin:22px 0 0}
 .gloss div{border-top:1px solid var(--line);padding-top:12px}.gloss dt{font-weight:650;color:var(--ink);font-size:15.5px}.gloss dd{margin:3px 0 0;color:var(--muted);font-size:15px;line-height:1.55}
+.policy h2[id],#sections{scroll-margin-top:110px}.backtop{margin:6px 0 26px;font-size:14px}.backtop a{text-decoration:none;font-weight:600}
 .split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,5vw,72px);align-items:start}
 .copyrow{display:flex;flex-wrap:wrap;align-items:center;gap:12px;font-size:clamp(19px,2.2vw,24px);font-weight:600}
 .copyrow .ic{color:var(--accent)}.night .copyrow .ic{color:var(--tan)}
@@ -179,7 +180,7 @@ h2{margin-bottom:10px}.eyebrow{margin-bottom:8px}.lead{margin-bottom:10px}
 <div class="notice" role="note"><div class="wrap"><b>Coming soon.</b> Trail Dash and the Dash Detector are not yet available.</div></div>
 <main>
 <section class="band"><div class="wrap">
-<h1>Support</h1><p class="lead">Use the form below or email us.</p><div class="copyrow "><svg class="ic" viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="8" width="24" height="17" rx="3"/><path d="M5 10 L16 18 L27 10"/></svg><a href="mailto:support@rockcatlabs.com">support@rockcatlabs.com</a></div>
+<h1>Support</h1><p class="lead">Help with Trail Dash and the Dash Detector, our small add-on radio. Use the form below or email us.</p><div class="copyrow "><svg class="ic" viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="8" width="24" height="17" rx="3"/><path d="M5 10 L16 18 L27 10"/></svg><a href="mailto:support@rockcatlabs.com">support@rockcatlabs.com</a></div>
 </div></section>
 <section class="band paper" id="contact"><div class="wrap split">
 <div><h2>Send us a message</h2><p class="muted">Pick what it is about; the message box shows which details help most.</p>
@@ -234,7 +235,7 @@ const msg=document.getElementById('cmsg'), topic=f.elements.topic;
 const hint=()=>{msg.placeholder=HINTS[topic.value]||''};topic.addEventListener('change',hint);hint();
 f.addEventListener('submit',async e=>{e.preventDefault();const d=val();
  if(!d.name.trim()||!d.message.trim()||!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(d.email)){say('Please fill in your name, a valid email, and a message.','err');return}
- if(!KEY){mailto(d);return}
+ if(!KEY){mailto(d);f.reset();hint();say('Done. Press Send in your email app to finish.','ok');return}
  if(d.botcheck)return;
  send.disabled=true;say('Sending…');
  try{const r=await fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},

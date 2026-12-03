@@ -9,7 +9,7 @@ the last number rolls over at 99 (0.0.99b -> 0.1.0b). Every site version before 
 import math, os, html, json, re
 import versions_page
 
-SITE_VERSION = "0.0.27b"
+SITE_VERSION = "0.0.28b"
 # Set True once rockcatlabs.com is bought and verified in GitHub: writes the CNAME file for the custom domain.
 USE_DOMAIN = True
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -293,6 +293,7 @@ nav a:hover{color:var(--nightink)}nav a[aria-current]{color:var(--nightink);box-
 .glossbox .gloss{margin:0;padding:0 20px 18px}
 .gloss{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:14px 32px;margin:22px 0 0}
 .gloss div{border-top:1px solid var(--line);padding-top:12px}.gloss dt{font-weight:650;color:var(--ink);font-size:15.5px}.gloss dd{margin:3px 0 0;color:var(--muted);font-size:15px;line-height:1.55}
+.policy h2[id],#sections{scroll-margin-top:110px}.backtop{margin:6px 0 26px;font-size:14px}.backtop a{text-decoration:none;font-weight:600}
 .split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,5vw,72px);align-items:start}
 .copyrow{display:flex;flex-wrap:wrap;align-items:center;gap:12px;font-size:clamp(19px,2.2vw,24px);font-weight:600}
 .copyrow .ic{color:var(--accent)}.night .copyrow .ic{color:var(--tan)}
@@ -434,6 +435,7 @@ def meta(fname, title, desc):
 
 def shell(fname, title, desc, body, extra_js="", base=""):
     pages = ([] if PRIVACY_OFFLINE else [("privacy.html", "Privacy")]) if OFFLINE else NAV
+    if fname == "privacy.html": pages = NAV   # owner 2026-12-03 11:30: privacy page has the normal menu
     nav = "".join('<a href="%s"%s>%s</a>' % (f, ' aria-current="page"' if f == fname else '', t) for f, t in pages)
     # Installer sits on a second, smaller line under Dash Detector (owner, 2026-12-03 10:59)
     nav = re.sub(r'(<a href="detector\.html"[^>]*>Dash Detector</a>)<a href="(https://rockcatlabs\.com/trail-dash/)">Installer</a>',
@@ -549,8 +551,9 @@ home = ("""
 <a class="product" href="detector.html">%s<div><h3>Dash Detector <span class="pill" style="margin:0 0 0 6px;vertical-align:middle">DIY Add-on</span></h3><p>A small add-on: a DIY or off-the-shelf radio running our firmware. It tells you when a tracker follows you or a stranger&rsquo;s phone comes near camp, and lets your group text with no cell signal.</p>
 <p><span class="pill">ESP32-S3 boards</span><span class="pill red">Coming soon</span></p></div><span class="go">Product overview →</span></a>
 </div></div></section>
-<section class="band"><div class="wrap"><div class="eyebrow">Principles</div><h2>How we build</h2><div style="margin-top:32px">%s</div></div></section>
-<section class="band paper"><div class="wrap split"><div><div class="eyebrow">Contact</div><h2>Talk to us</h2><p class="muted">Partnerships, press, support, or a radio report: one address reaches the developer.</p></div>
+<section class="band"><div class="wrap"><div class="eyebrow">Examples</div><h2>Why you&rsquo;d use it</h2>@@HOMEEX@@<p class="small" style="margin-top:22px"><a href="trail-dash.html#trips">More real-trip examples &rarr;</a></p></div></section>
+<section class="band paper"><div class="wrap"><div class="eyebrow">Principles</div><h2>How we build</h2><div style="margin-top:32px">%s</div></div></section>
+<section class="band"><div class="wrap split"><div><div class="eyebrow">Contact</div><h2>Talk to us</h2><p class="muted">Partnerships, press, support, or a radio report: one address reaches the developer.</p></div>
 <div>%s<p class="small muted" style="margin-top:14px">Or open an issue on <a href="%s">GitHub</a>.</p></div></div></section>
 """) % (PHONE, app_icon('appicon', 'h'), ICONS['detector'],
        feats([('lock', 'Privacy first', 'No account, no ads, no analytics, and no tracking. User data stays on the phone and is never sold or shared.'),
@@ -558,16 +561,21 @@ home = ("""
               ('check', 'Verified before release', 'Radios and features stay marked Beta until users confirm them.')]),
        copyrow(), GITHUB)
 
+home = home.replace("@@HOMEEX@@", feats([
+    ('trigger', 'An icy morning', 'The temperature drops near freezing on the way over the pass, and Trail Dash warns you about ice before the road gets slick.'),
+    ('chat2', 'No cell signal', 'Your group splits up past the last bar of service. With a Dash Detector you can still text each other by radio.'),
+    ('campwatch', 'A night at camp', 'You turn in for the night, and the Dash Detector tells you if a stranger&rsquo;s phone or a tracker shows up near your site.')]))
+
 trail = ("""
 <section class="band hero"><div class="wrap">
 <div class="rise">%s<h1 style="margin-top:24px">Trail Dash</h1><p class="lead">%s</p>
 <p><span class="pill">Android</span><span class="pill">Android Auto</span><span class="pill red">Coming soon to Google Play</span></p>
 <p class="small">Not yet available. A paid app with no ads, accounts, or subscriptions. iPhone version in development.</p></div>
-<div><div class="device">%s</div><p class="caption">Sample screen: Trail Dash on the right, Google Maps on the left, in Android Auto split screen.</p></div>
+<div><div class="device">%s</div><p class="caption">Sample screen: Trail Dash beside Google Maps, Android Auto in split screen.</p></div>
 </div></section>
 <section class="band paper"><div class="wrap"><h2>Get started in three steps</h2>@@TDSTEPS@@</div></section>
 <section class="band"><div class="wrap"><h2>What it does for you</h2>%s</div></section>
-<section class="band paper"><div class="wrap"><h2>Built for real trips</h2><p class="lead">A few of the moments Trail Dash is made for.</p>@@EXAMPLES@@</div></section>
+<section class="band paper" id="trips"><div class="wrap"><h2>Built for real trips</h2><p class="lead">A few of the moments Trail Dash is made for.</p>@@EXAMPLES@@</div></section>
 <section class="band"><div class="wrap split">
 <div><h2>More than one vehicle</h2><p>Set up each vehicle once. After that, Trail Dash knows which one you&rsquo;re in as soon as its adapter or Bluetooth connects, and shows that vehicle&rsquo;s readings, trips and records.</p>
 <p>Nothing to mount or wire: just your phone and a small Bluetooth OBD2 adapter that plugs in under the dash. Most adapters labelled &ldquo;ELM327&rdquo; work.</p>
@@ -592,7 +600,7 @@ trail = ("""
               ('power', 'Camp power at a glance', 'Battery and solar, Starlink, power switches, dash cams, and fridge, propane and tire sensors in one place.'),
               ('map', 'Maps that work offline', 'Trails, public land, campsites, weather alerts, wildfires, river levels, road conditions and cameras, even with no signal once downloaded.'),
               ('glove', 'Your papers in one safe place', 'The Glovebox keeps registration, insurance and photos locked on your phone, with emergency contacts and safety-recall checks for your vehicle.'),
-              ('detector', 'Add a Dash Detector', 'Warns you about trackers and other gadgets near you, and lets your group text with no cell signal.')]),
+              ('detector', 'Add a Dash Detector', 'A small add-on radio running our firmware. It warns you about trackers and strangers near camp, and lets your group text with no cell signal.')]),
        copyrow())
 trail = trail.replace("@@TDSTEPS@@", steps([
     ("Install Trail Dash", "Get it on your Android phone. It also runs on your car&rsquo;s screen through Android Auto."),
@@ -693,7 +701,7 @@ detector = detector.replace("@@DGLOSS@@", glossary([
 
 support = ("""
 <section class="band"><div class="wrap">
-<h1>Support</h1><p class="lead">Use the form below or email us.</p>%s
+<h1>Support</h1><p class="lead">Help with Trail Dash and the Dash Detector, our small add-on radio. Use the form below or email us.</p>%s
 </div></section>
 <section class="band paper" id="contact"><div class="wrap split">
 <div><h2>Send us a message</h2><p class="muted">Pick what it is about; the message box shows which details help most.</p>
@@ -740,7 +748,7 @@ const msg=document.getElementById('cmsg'), topic=f.elements.topic;
 const hint=()=>{msg.placeholder=HINTS[topic.value]||''};topic.addEventListener('change',hint);hint();
 f.addEventListener('submit',async e=>{e.preventDefault();const d=val();
  if(!d.name.trim()||!d.message.trim()||!/^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$/.test(d.email)){say('Please fill in your name, a valid email, and a message.','err');return}
- if(!KEY){mailto(d);return}
+ if(!KEY){mailto(d);f.reset();hint();say('Done. Press Send in your email app to finish.','ok');return}
  if(d.botcheck)return;
  send.disabled=true;say('Sending…');
  try{const r=await fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},
@@ -772,7 +780,7 @@ radios = ("""
 </div></section>
 <section class="band paper"><div class="wrap"><h2>What it does</h2>%s</div></section>
 <section class="band" id="list"><div class="wrap split">
-<div><h2>Tested radios</h2><p>Confirmed by users. Once a radio is confirmed to work, it appears here and its Beta tag clears within a day, with no app update needed.</p>
+<div><h2>Tested radios</h2><p>Radios that owners have confirmed. Once a radio is confirmed to work, it appears here and its Beta tag clears within a day, with no app update needed.</p>
 <p class="small muted" id="radio-src">List as of this page&rsquo;s last update.</p>
 <p class="small"><a href="%s">See the list on GitHub</a></p></div>
 <div><h3>Radio control</h3><ul class="radios" id="r-control"><li>%s Kenwood TH-D75<small>control</small></li></ul>
@@ -837,8 +845,8 @@ def policy():
     t1 = "".join("<tr><td>%s</td><td>%s</td><td>%s</td></tr>" % tuple(map(html.escape, r)) for r in rows)
     t2 = "".join("<tr><td>%s</td><td>%s</td></tr>" % tuple(map(html.escape, r)) for r in perms)
     return """
-<section class="band paper"><div class="wrap"><h1>Privacy Policy</h1><p class="lead">Trail Dash and the Dash Detector, by Rockcat Labs. Effective December 2, 2026.</p>
-<nav class="toc" aria-label="Sections"><a href="#summary">Short version</a><a href="#phone">On your phone</a><a href="#online">What goes online</a><a href="#public">What you send</a><a href="#permissions">Permissions</a><a href="#contact">Contact</a></nav></div></section>
+<section class="band paper"><div class="wrap"><h1>Privacy Policy</h1><p class="lead">Trail Dash and the Dash Detector (our small add-on radio), by Rockcat Labs. Effective December 2, 2026.</p>
+<nav class="toc" id="sections" aria-label="Sections"><a href="#summary">Short version</a><a href="#phone">On your phone</a><a href="#online">What goes online</a><a href="#public">What you send</a><a href="#permissions">Permissions</a><a href="#contact">Contact</a></nav></div></section>
 <section class="band policy"><div class="wrap">
 <h2 id="summary">The short version</h2>
 <ul><li>No account, no ads, no analytics, and no tracking. We never sell or share your data.</li>
@@ -846,12 +854,15 @@ def policy():
 <li>The app goes online for maps and public data, and for the optional internet bridge and Starlink gateway when you turn them on. When a service needs your location, it gets it rounded to about 1 km.</li>
 <li>Radio and mesh features send what you choose to send, and only after you set them up.</li>
 <li>The app sends us nothing; we only hear from you when you choose to email us.</li></ul>
+<p class="backtop"><a href="#sections">&uarr; Back to sections</a></p>
 <h2 id="phone">What stays on your phone</h2>
 <p>Vehicles, VINs, trips, tracks, Glovebox documents, emergency contacts, radio settings, and alerts. Glovebox documents and saved logins are encrypted, and sensitive items are excluded from Android cloud backup. What the Dash Detector hears stays on your phone too: nearby devices, Meshtastic and MeshCore nodes (names and the positions they broadcast), LoRa tags, and phones' Wi-Fi searches (network names are hashed on the Dash Detector, never shown or logged). So do the Nearby Wi-Fi and Bluetooth lists, band activity, and each device's sightings log with the places it was seen. Saved Meshtastic channels and their keys are stored encrypted on your phone and never leave it. The wardrive map (off by default: Wi-Fi networks with their security type, LoRa coverage and, if you turn it on, nearby Bluetooth devices), the sightings log and the radio contact log stay on your phone too, until you share or save them as a WiGLE CSV, CSV, KML or ADIF file.</p>
+<p class="backtop"><a href="#sections">&uarr; Back to sections</a></p>
 <h2 id="online">What goes online</h2>
 <p>Trail Dash connects directly to these public services, all over HTTPS except APRS-IS, the Open Glider Network, and the internet bridge if you point it at a server of your own without TLS. Each sees your IP address, like any web request.</p>
 <table class="stack"><thead><tr><th>For</th><th>Service</th><th>What it gets</th></tr></thead><tbody>%(t1)s</tbody></table>
 <p style="margin-top:16px">The radio lists are public data files, checked before use. Confirmed radios keep their tested settings. Refresh this area on the map asks the same services about the area the map is showing. Two optional features also go online once you turn them on: the internet bridge and the Starlink gateway (see What you send on purpose).</p>
+<p class="backtop"><a href="#sections">&uarr; Back to sections</a></p>
 <h2 id="public">What you send on purpose</h2>
 <ul><li><b>APRS and Winlink.</b> With a call sign entered, your call sign and position are broadcast over the air and to APRS-IS (visible on sites like aprs.fi), including the cancelable rollover beacon. Each can be turned off in Settings.</li>
 <li><b>Mesh</b> (through the Dash Detector). Your messages and chosen alerts go over LoRa radio, not the internet, to your private Meshtastic channel. They are encrypted with the channel key, reach only people on that channel, and never come to us. Your position goes with them only if you choose to share it, as Exact or Approximate (about 1 mile); an SOS always includes it so your group can find you. Turn alerts off in Settings &gt; Dash Detector &gt; Mesh, and stop position sharing with Share my location.</li>
@@ -865,9 +876,11 @@ def policy():
 <li><b>Starlink gateway.</b> Off until you set it up. A Dash Detector left at your vehicle joins its Starlink Wi-Fi (the Wi-Fi name and password you enter go to that Dash Detector over your paired link and are kept there) and passes alerts, status, commands and texts through a private, randomly named topic on ntfy.sh, which your phone checks every minute. Everything on that topic is encrypted and authenticated with your fleet key before it leaves your phone or Dash Detector, so ntfy.sh sees only the topic name and your IP address. If you choose, the gateway Dash Detector also sends your private-channel texts to Meshtastic's server over TLS. Nothing comes to us.</li>
 <li><b>Radio reports.</b> "Works on my radio" and "Report a problem" open your own email app. Nothing is sent until you press Send.</li></ul>
 <p>Paired gear (OBD2 adapter, radios, the Dash Detector, sensors) talks only to your phone, and the Dash Detector's device list stays there. So does what the Dash Detector's add-on radios pick up (key fobs, tire pressure sensors, including other vehicles', NFC tags and IR signals) and your phone's own paired Bluetooth devices: shown and kept only on your phone.</p>
+<p class="backtop"><a href="#sections">&uarr; Back to sections</a></p>
 <h2 id="permissions">Permissions</h2>
 <p>Android asks the first time a feature needs each one, and you can change them any time.</p>
 <table class="stack"><thead><tr><th>Permission</th><th>Why</th></tr></thead><tbody>%(t2)s</tbody></table>
+<p class="backtop"><a href="#sections">&uarr; Back to sections</a></p>
 <h2 id="contact">Changes and contact</h2>
 <p>Changes will be posted here with a new date. Questions or deletion requests: <a href="mailto:%(e)s">%(e)s</a>.</p>
 <p class="small muted">Trail Dash is made for drivers and is not intended for children.</p>

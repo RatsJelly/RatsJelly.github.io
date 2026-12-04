@@ -7,7 +7,7 @@ Site version is in SITE_VERSION; bump it on every change. Beta numbering from 0.
 the last number rolls over at 99 (0.0.99b -> 0.1.0b). Every site version before that is alpha (v1.12.9a and older).
 """
 import math, os, html, json, re
-import versions_page
+import versions_page, review
 
 SITE_VERSION = "0.0.40b"
 # Set True once rockcatlabs.com is bought and verified in GitHub: writes the CNAME file for the custom domain.
@@ -897,10 +897,8 @@ FAVICON = ('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200"><rect 
 NOT_FOUND = """<section class="band" style="min-height:50vh"><div class="wrap"><h1>Off the map</h1>
 <p class="lead">That page isn't here. Try the <a href="index.html">home page</a> or <a href="support.html">support</a>.</p></div></section>"""
 
-def build():
-    vbody, vcss, vjs, vn = versions_page.page()
-    vbody = "<style>%s</style>" % vcss + vbody
-    out = {
+def _pages(vbody, vjs):
+    return {
         "index.html": shell("index.html", "Rockcat Labs", "Rockcat Labs makes Trail Dash, a vehicle dashboard for daily driving, off-roading, and camping, and the Dash Detector.", home),
         "trail-dash.html": shell("trail-dash.html", "Trail Dash · Rockcat Labs", TAGLINE, trail),
         "detector.html": shell("detector.html", "Dash Detector · Rockcat Labs", "A DIY add-on that warns Trail Dash about trackers, drones, hidden cameras, devices near camp, and more.", detector),
@@ -909,6 +907,14 @@ def build():
         "privacy.html": shell("privacy.html", "Privacy Policy · Trail Dash", "The Trail Dash privacy policy.", policy()),
         "versions.html": shell("versions.html", "About · Rockcat Labs", "The story so far: how Trail Dash was built, version by version.", vbody, vjs),
         "404.html": shell("404.html", "Not found · Rockcat Labs", "Page not found.", NOT_FOUND, base='<base href="/">'),
+    }
+
+def build():
+    global OFFLINE
+    vbody, vcss, vjs, vn = versions_page.page()
+    vbody = "<style>%s</style>" % vcss + vbody
+    out = dict(_pages(vbody, vjs))
+    out.update({
         "favicon.svg": FAVICON,
         ".nojekyll": "",
         "sitemap.xml": '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
@@ -916,11 +922,26 @@ def build():
                       for n in ["index.html"] + [p for p, _ in PAGES])
             + "</urlset>\n",
         "robots.txt": "User-agent: *\nAllow: /\n\nSitemap: https://rockcatlabs.com/sitemap.xml\n",
-    }
+    })
     if OFFLINE:
+        rkeys = review.load()
+        full = {}
+        if rkeys:   # reviewer access (owner 2026-12-04): seal the full pages, built as if the site were on
+            OFFLINE = False
+            try:
+                full = _pages(vbody, vjs)
+            finally:
+                OFFLINE = True
         ph = OFFLINE_BODY % (EMAIL, EMAIL, "" if PRIVACY_OFFLINE else PRIVACY_BTN)
         for n in ["index.html", "trail-dash.html", "detector.html", "radios.html", "support.html", "versions.html"] + (["privacy.html"] if PRIVACY_OFFLINE else []):
-            page = shell(n, "Rockcat Labs", "Trail Dash and the Dash Detector are coming soon.", ph)
+            if n in full:
+                blob = json.dumps(review.seal(full[n], rkeys)).replace("</", "<\\/")
+                page = shell(n, "Rockcat Labs", "Trail Dash and the Dash Detector are coming soon.",
+                             ph.replace("</div></section>", review.FORM + "</div></section>", 1)
+                             + '<script type="application/json" id="rvd">%s</script>' % blob, review.JS)
+                page = page.replace("</style>", "</style>" + review.HEAD, 1)
+            else:
+                page = shell(n, "Rockcat Labs", "Trail Dash and the Dash Detector are coming soon.", ph)
             if n != "index.html":
                 page = page.replace('<meta charset="utf-8">', '<meta charset="utf-8"><meta name="robots" content="noindex">', 1)
             out[n] = page

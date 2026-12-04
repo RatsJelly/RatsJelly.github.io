@@ -9,7 +9,7 @@ the last number rolls over at 99 (0.0.99b -> 0.1.0b). Every site version before 
 import math, os, html, json, re
 import versions_page
 
-SITE_VERSION = "0.0.35b"
+SITE_VERSION = "0.0.36b"
 # Set True once rockcatlabs.com is bought and verified in GitHub: writes the CNAME file for the custom domain.
 USE_DOMAIN = True
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -712,7 +712,7 @@ support = ("""
 
 <label>Message<textarea name="message" id="cmsg" rows="10" required maxlength="5000"></textarea></label>
 <input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
-<div class="btns" style="margin-top:6px"><button class="btn solid" type="submit" id="csend">Send message</button></div>
+<div class="btns" style="margin-top:6px"><button class="btn solid" type="submit" id="csend">Send message</button><button class="btn" type="button" id="cmail">Open in my email app</button></div>
 <p class="small" id="cstatus" role="status" aria-live="polite"></p>
 </form>
 </div></section>
@@ -733,7 +733,10 @@ const val=()=>Object.fromEntries(new FormData(f));
 const say=(t,c)=>{st.textContent=t;st.className='small '+(c||'')};
 const mailto=d=>{const b=d.message+'\\n\\n'+d.name+(d.email?' ('+d.email+')':'');
  location.href='mailto:'+TO+'?subject='+encodeURIComponent('Rockcat Labs: '+(d.topic||'Message'))+'&body='+encodeURIComponent(b)};
-if(!KEY)send.textContent='Open in my email app';
+const mailBtn=document.getElementById('cmail');
+if(!KEY){send.textContent='Open in my email app';mailBtn.hidden=true}
+const ok=d=>{if(!d.name.trim()||!d.message.trim()||!/^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$/.test(d.email)){say('Please fill in your name, a valid email, and a message.','err');return false}return true};
+mailBtn.addEventListener('click',()=>{const d=val();if(!ok(d))return;mailto(d);f.reset();hint();say('Done. Press Send in your email app to finish.','ok')});
 const HINTS={
  'Trail Dash app':'Screen or feature (dash, map, radio, alerts, Glovebox…):\\nWhat you did:\\nWhat happened:\\nWhat you expected:\\nVehicle year, make and model (if it matters):\\nPhone model and Android version:\\nTrail Dash version (Settings > About):',
  'User interface':'Screen or menu:\\nWhat looks wrong or is hard to use:\\nWhat you expected:\\nPortrait or landscape (phone or Android Auto):\\nLight or dark theme, and any larger text or display size setting:\\nPhone model and Android version:\\nTrail Dash version (Settings > About):\\nA screenshot helps: reply to our answer with it attached.',

@@ -9,7 +9,7 @@ the last number rolls over at 99 (0.0.99b -> 0.1.0b). Every site version before 
 import math, os, html, json, re
 import versions_page, review
 
-SITE_VERSION = "0.0.44b"
+SITE_VERSION = "0.0.45b"
 # Set True once rockcatlabs.com is bought and verified in GitHub: writes the CNAME file for the custom domain.
 USE_DOMAIN = True
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -433,6 +433,13 @@ def meta(fname, title, desc):
             '<meta property="og:image" content="%slogo/og-image.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">'
             '<meta name="twitter:card" content="summary_large_image">') % (t, d, url, SITE)
 
+# One-button boards pair from the board's Menu > Pair a phone from Dash Detector firmware 0.0.17b (APP hand-off
+# claude/pair-window-handoff.md, 2026-12-04). Shown only once the installer serves 0.0.17b or newer for the Heltec V4.
+PAIRNEW_JS = r"""fetch('/trail-dash/manifest/heltec_v4.json',{cache:'no-store'}).then(r=>r.json()).then(m=>{
+ const k=v=>{v=String(v||'').trim();return[/b$/.test(v)?1:0,...(v.match(/\d+/g)||[]).map(Number)]};
+ const a=k(m.version),b=k('0.0.17b');let ge=true;for(let i=0;i<Math.max(a.length,b.length);i++){const x=a[i]||0,y=b[i]||0;if(x!==y){ge=x>y;break}}
+ if(ge)document.querySelectorAll('.pairnew').forEach(e=>e.hidden=false)}).catch(()=>{});"""
+
 def shell(fname, title, desc, body, extra_js="", base=""):
     pages = ([] if PRIVACY_OFFLINE else [("privacy.html", "Privacy")]) if OFFLINE else NAV
     if fname == "privacy.html": pages = NAV   # owner 2026-12-03 11:30: privacy page has the normal menu
@@ -680,7 +687,7 @@ detector = detector.replace("@@DETAPP@@", """<section class="band" id="app"><div
            ('phone', 'Guest controls' + BETA, 'Choose what each friend&rsquo;s phone is allowed to do.'),
            ('chip', 'Stays up to date', 'Signed updates over Bluetooth; a failed one keeps the old version.')])))
 detector = detector.replace("@@USE@@", '<h3 id="use" style="margin:34px 0 16px;font-size:24px">Using the Dash Detector</h3>' +
-    feats([('phone', 'Pair in a minute', 'In Trail Dash, open &#8942; Settings &rarr; Dash Detector (or the welcome step Have a Dash Detector?) and tap it under Your detectors. The first phone to pair owns it and reconnects by itself. After that it has its own Detector tab.'),
+    feats([('phone', 'Pair in a minute', 'In Trail Dash, open &#8942; Settings &rarr; Dash Detector (or the welcome step Have a Dash Detector?) and tap it under Your detectors. The first phone to pair owns it and reconnects by itself. After that it has its own Detector tab.<span class="pairnew" hidden> On a board with one button (Heltec V4 or V3, Wireless Tracker, T-Beam, T3-S3, LilyGO T-Embed), first open its Menu and pick Pair a phone; when the app asks for a PIN, type the 6-digit code the board shows.</span>'),
            ('bell', 'When it finds something', 'Your phone alerts you, and the find shows in the Detector tab and on the map. With no phone nearby, the Dash Detector&rsquo;s own screen lights up instead.'),
            ('gauge', 'Its screen', 'Shows status, recent finds and messages. It stays dark while your phone is connected, because your phone is the display.'),
            ('scan', 'How close is it?', 'Each find is rated from very close to very far. Treat it as a hint, not a distance: walls, bags and pockets weaken signals.'),
@@ -901,7 +908,7 @@ def _pages(vbody, vjs):
     return {
         "index.html": shell("index.html", "Rockcat Labs", "Rockcat Labs makes Trail Dash, a vehicle dashboard for daily driving, off-roading, and camping, and the Dash Detector.", home),
         "trail-dash.html": shell("trail-dash.html", "Trail Dash · Rockcat Labs", TAGLINE, trail),
-        "detector.html": shell("detector.html", "Dash Detector · Rockcat Labs", "A DIY add-on that warns Trail Dash about trackers, drones, hidden cameras, devices near camp, and more.", detector),
+        "detector.html": shell("detector.html", "Dash Detector · Rockcat Labs", "A DIY add-on that warns Trail Dash about trackers, drones, hidden cameras, devices near camp, and more.", detector, PAIRNEW_JS),
         "radios.html": shell("radios.html", "Radios · Trail Dash", "Ham and GMRS radios confirmed to work with Trail Dash, and how to report yours.", radios, radios_js),
         "support.html": shell("support.html", "Support · Rockcat Labs", "Help and contact for Trail Dash and the Dash Detector.", support, support_js),
         "privacy.html": shell("privacy.html", "Privacy Policy · Trail Dash", "The Trail Dash privacy policy.", policy()),

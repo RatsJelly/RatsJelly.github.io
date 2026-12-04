@@ -9,7 +9,7 @@ the last number rolls over at 99 (0.0.99b -> 0.1.0b). Every site version before 
 import math, os, html, json, re
 import versions_page
 
-SITE_VERSION = "0.0.36b"
+SITE_VERSION = "0.0.37b"
 # Set True once rockcatlabs.com is bought and verified in GitHub: writes the CNAME file for the custom domain.
 USE_DOMAIN = True
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -635,6 +635,7 @@ detector = ("""
 <div class="nd">"""+ICONS["power"]+"""<b>USB power</b><span>Any phone charger or car USB port</span></div>
 <div class="nd">"""+ICONS["phone"]+"""<b>Your phone</b><span>With Trail Dash; it supplies the position</span></div>
 </div>
+@@USE@@
 <a class="cta" href="%s" style="margin-top:22px"><span><b>Open the installer</b><small>One click in Chrome or Edge on a computer, with the board plugged in by USB. After that, Trail Dash keeps it up to date.</small></span><i aria-hidden="true">&rarr;</i></a>
 <div class="needfoot">%s<span class="small muted">Detection builds on <a href="https://squachwatch.com/">SquachWatch</a>. Thank you.</span></div>
 </div>
@@ -667,24 +668,24 @@ detector = (detector
   .replace("@@FINDS_1@@", setup_finds(True, False)).replace("@@FINDS_2@@", setup_finds(True, False))
   .replace("@@FINDS_3@@", setup_finds(True, True)).replace("@@FINDS_4@@", setup_finds(True, True)))
 detector = detector.replace("@@DETAPP@@", """<section class="band" id="app"><div class="wrap"><h2>What you can do with it</h2>
-<p class="lead" style="margin-bottom:26px">Arriving with the app. Beta means it works but is still being tested.</p>%s<details class="glossbox" id="use"><summary>Using the Dash Detector <span>pairing, alerts, screen, camp watch</span></summary><div style="padding:4px 20px 20px">%s</div></details></div></section>""" % (
+<p class="lead" style="margin-bottom:26px">Arriving with the app. Beta means it works but is still being tested.</p>%s</div></section>""" % (
     feats([('chat2', 'Text with no cell signal' + BETA, 'Long-range radio texts on Meshtastic or MeshCore, often a few miles. Heltec V4 for now.'),
            ('sos', 'SOS', 'One button sends your position and repeats it until you cancel.'),
            ('people', 'Bring a friend' + BETA, 'Approve a friend&rsquo;s phone so you can text each other at camp.'),
            ('scan', 'See what&rsquo;s around you' + BETA, 'Nearby Wi-Fi and Bluetooth devices, suspicious ones first.'),
            ('shield', 'Use several together' + BETA, 'Your Dash Detectors share alerts and guard camp together. Heltec V4 for now.'),
-           ('lock', 'Private by design', 'Your location goes out only when you choose. What it hears stays on your phone.')])
-      + '<details class="glossbox" style="margin-top:28px"><summary>More features <span>4 more</span></summary><div style="padding:4px 20px 20px">' +
-    feats([('map', 'Map signals as you drive', 'Records the networks you pass on your phone; export for WiGLE.'),
+           ('lock', 'Private by design', 'Your location goes out only when you choose. What it hears stays on your phone.'),
+           ('map', 'Map signals as you drive', 'Records the networks you pass on your phone; export for WiGLE.'),
            ('sat', 'Alerts over Starlink' + BETA, 'One left at your vehicle reaches your phone through Starlink. Heltec V4 for now.'),
            ('phone', 'Guest controls' + BETA, 'Choose what each friend&rsquo;s phone is allowed to do.'),
-           ('chip', 'Stays up to date', 'Signed updates over Bluetooth; a failed one keeps the old version.')]) + '</div></details>',
+           ('chip', 'Stays up to date', 'Signed updates over Bluetooth; a failed one keeps the old version.')])))
+detector = detector.replace("@@USE@@", '<h3 id="use" style="margin:34px 0 16px;font-size:24px">Using the Dash Detector</h3>' +
     feats([('phone', 'Pair in a minute', 'In Trail Dash, open &#8942; Settings &rarr; Dash Detector (or the welcome step Have a Dash Detector?) and tap it under Your detectors. The first phone to pair owns it and reconnects by itself. After that it has its own Detector tab.'),
            ('bell', 'When it finds something', 'Your phone alerts you, and the find shows in the Detector tab and on the map. With no phone nearby, the Dash Detector&rsquo;s own screen lights up instead.'),
            ('gauge', 'Its screen', 'Shows status, recent finds and messages. It stays dark while your phone is connected, because your phone is the display.'),
            ('scan', 'How close is it?', 'Each find is rated from very close to very far. Treat it as a hint, not a distance: walls, bags and pockets weaken signals.'),
            ('pin', 'Trackers', '&ldquo;Owner not nearby&rdquo; means a tracker is away from the person it belongs to. If one keeps following you, take it seriously. Mark your own trackers as yours so they stop alerting.'),
-           ('campwatch', 'Camp watch' + BETA, 'Tells you when a new phone shows up near camp. Turn it on from the Detector tab, or let it start by itself once you&rsquo;ve been parked for 10 minutes.')])))
+           ('campwatch', 'Camp watch' + BETA, 'Tells you when a new phone shows up near camp. Turn it on from the Detector tab, or let it start by itself once you&rsquo;ve been parked for 10 minutes.')]))
 detector = detector.replace("@@DSTEPS@@", steps([
     ("Get a board", "The Heltec V4 is our tested pick. Recommended setups are on the installer page."),
     ("Install from your browser", "Plug it into a computer and click Install in Chrome or Edge."),

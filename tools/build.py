@@ -9,7 +9,7 @@ the last number rolls over at 99 (0.0.99b -> 0.1.0b). Every site version before 
 import math, os, html, json, re
 import versions_page, review
 
-SITE_VERSION = "0.0.43b"
+SITE_VERSION = "0.0.44b"
 # Set True once rockcatlabs.com is bought and verified in GitHub: writes the CNAME file for the custom domain.
 USE_DOMAIN = True
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -705,7 +705,7 @@ support = ("""
 </div></section>
 <section class="band paper" id="contact"><div class="wrap split">
 <div><h2>Send us a message</h2><p class="muted">Pick what it is about; the message box shows which details help most.</p>
-<p class="small muted">Messages go to %s. We only use what you send to answer you.</p></div>
+<p class="small muted">Messages go to %s.</p></div>
 <form class="cform" id="cform" novalidate>
 <div class="row2"><label>Name<input name="name" autocomplete="name" required maxlength="100"></label>
 <label>Email<input name="email" type="email" autocomplete="email" required maxlength="200"></label></div>

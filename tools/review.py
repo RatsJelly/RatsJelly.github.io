@@ -65,6 +65,7 @@ const show=()=>{document.documentElement.style.visibility=''};
 async function open(pk){const k=await S.importKey('pkcs8',pk,{name:'RSA-OAEP',hash:'SHA-256'},false,['decrypt']);
  const raw=await S.decrypt({name:'RSA-OAEP'},k,u(D.w));const ak=await S.importKey('raw',raw,'AES-GCM',false,['decrypt']);
  const h=new TextDecoder().decode(await S.decrypt({name:'AES-GCM',iv:u(D.iv)},ak,u(D.ct)));
+ if(document.readyState!=='complete')await new Promise(r=>addEventListener('load',r,{once:true}));
  document.open();document.write(h);document.close()}
 async function unlock(pw){const b=await S.importKey('raw',new TextEncoder().encode(pw),'PBKDF2',false,['deriveKey']);
  const kek=await S.deriveKey({name:'PBKDF2',salt:u(D.p.salt),iterations:D.p.iter,hash:'SHA-256'},b,{name:'AES-GCM',length:256},false,['decrypt']);

@@ -6604,5 +6604,185 @@
 "2026-12-04",
 "Fix",
 "x"
+],
+[
+"v0.0.56b",
+"2026-12-04",
+"Design",
+"Settings gears kept clear of the open arrows"
+],
+[
+"v0.0.57b",
+"2026-12-04",
+"Improvement",
+"Switch to share position between my Dash Detectors, off by default"
+],
+[
+"v0.0.58b",
+"2026-12-04",
+"Design",
+"Radio and Wardrive combined into one Radio page"
+],
+[
+"v0.0.59b",
+"2026-12-04",
+"Design",
+"Detector tab cleanup and a messaging view that fits the screen"
+],
+[
+"v0.0.60b",
+"2026-12-04",
+"Design",
+"Detector tab shows one connection dot"
+],
+[
+"v0.0.61b",
+"2026-12-04",
+"Design",
+"Devices tab gear examples and an Automations card"
+],
+[
+"v0.0.62b",
+"2026-12-04",
+"Fix",
+"Fleet tracker alerts skip your own tags and repeats"
+],
+[
+"v0.0.63b",
+"2026-12-04",
+"Design",
+"Active alerts collapse to the first 3"
+],
+[
+"v0.0.64b",
+"2026-12-04",
+"Fix",
+"No LoRa radio note, real rollover check, reconnect after busy"
+],
+[
+"v0.0.65b",
+"2026-12-04",
+"Design",
+"Alerts filter, graph bubble and messaging fit"
+],
+[
+"v0.0.66b",
+"2026-12-04",
+"Design",
+"Messaging and alert lists tidied"
+],
+[
+"v0.0.67b",
+"2026-12-04",
+"Design",
+"All-clear lines on one line"
+],
+[
+"v0.0.68b",
+"2026-12-04",
+"Design",
+"Closed Around you finds on one line"
+],
+[
+"v0.0.69b",
+"2026-12-04",
+"Fix",
+"Carries detector firmware 0.0.20b with the busy fix"
+],
+[
+"v0.0.70b",
+"2026-12-04",
+"Feature",
+"LoRa alerts name the tracker and group repeats"
+],
+[
+"v0.0.71b",
+"2026-12-04",
+"Fix",
+"LoRa counts as contact for the out-of-contact notice"
+],
+[
+"v0.0.72b",
+"2026-12-04",
+"Fix",
+"Vehicle data card no longer reopens on scroll"
+],
+[
+"v0.0.73b",
+"2026-12-04",
+"Design",
+"Settings menu as two columns of tiles"
+],
+[
+"v0.0.74b",
+"2026-12-04",
+"Design",
+"Detector connections rows, menus and a Pair list"
+],
+[
+"v0.0.75b",
+"2026-12-04",
+"Fix",
+"Carries detector firmware 0.0.21b with the pairing crash fix"
+],
+[
+"v0.0.76b",
+"2026-12-04",
+"Fix",
+"Pair list and touch target fixes"
+],
+[
+"v0.0.77b",
+"2026-12-04",
+"Design",
+"Radio tab is only the radio"
+],
+[
+"v0.0.78b",
+"2026-12-04",
+"Fix",
+"Pair list opens in view"
+],
+[
+"v0.0.80b",
+"2026-12-04",
+"Fix",
+"Beta firmware board lines read correctly for MeshCore"
+],
+[
+"v0.0.81b",
+"2026-12-04",
+"Fix",
+"Touch targets and dead code cleanup"
+],
+[
+"v0.0.82b",
+"2026-12-04",
+"Design",
+"Around you Watch and Ignore buttons and a cleaner Pair list"
+],
+[
+"v0.0.83b",
+"2026-12-04",
+"Fix",
+"Compile fix for the Pair list"
+],
+[
+"v0.0.84b",
+"2026-12-04",
+"Fix",
+"Contact name dialog gets Cancel"
+],
+[
+"v0.0.85b",
+"2026-12-04",
+"Design",
+"Message settings per network and camp text guest invites"
+],
+[
+"v0.0.86b",
+"2026-12-04",
+"Feature",
+"Flash stock MeshCore companion firmware"
 ]
 ]

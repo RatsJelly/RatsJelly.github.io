@@ -6784,5 +6784,35 @@
 "2026-12-04",
 "Feature",
 "Flash stock MeshCore companion firmware"
+],
+[
+"v0.0.87b",
+"2026-12-04",
+"Fix",
+"0.24b source, not built)"
+],
+[
+"v0.0.88b",
+"2026-12-05",
+"Design",
+"0.24b source, not built)"
+],
+[
+"v0.0.89b",
+"2026-12-05",
+"Improvement",
+"0.25b source, not built)"
+],
+[
+"v0.0.90b",
+"2026-12-05",
+"Design",
+"0.25b source, not built)"
+],
+[
+"v0.0.91b",
+"2026-12-05",
+"Design",
+"0.25b source, not built)"
 ]
 ]

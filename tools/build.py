@@ -9,7 +9,7 @@ the last number rolls over at 99 (0.0.99b -> 0.1.0b). Every site version before 
 import math, os, html, json, re
 import versions_page, review
 
-SITE_VERSION = "0.0.50b"
+SITE_VERSION = "0.0.51b"
 # Set True once rockcatlabs.com is bought and verified in GitHub: writes the CNAME file for the custom domain.
 USE_DOMAIN = True
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -233,6 +233,7 @@ CSS = """
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:80px}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 Inter,"Segoe UI",system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+@font-face{font-family:Inter;font-style:normal;font-weight:400;font-display:swap;src:url(/fonts/Inter-Regular.woff) format("woff")}@font-face{font-family:Inter;font-style:normal;font-weight:500;font-display:swap;src:url(/fonts/Inter-Medium.woff) format("woff")}@font-face{font-family:Inter;font-style:normal;font-weight:600 650;font-display:swap;src:url(/fonts/Inter-SemiBold.woff) format("woff")}@font-face{font-family:Inter;font-style:normal;font-weight:700;font-display:swap;src:url(/fonts/Inter-Bold.woff) format("woff")}
 h1,h2,h3{font-family:Inter,"Segoe UI",system-ui,sans-serif;font-weight:650;letter-spacing:-.02em;line-height:1.12;text-wrap:balance;margin:0 0 14px}
 h1{font-size:clamp(38px,5vw,56px)}h2{font-size:clamp(28px,3vw,36px)}h3{font-size:19px;letter-spacing:-.01em;margin-bottom:6px}
 p{margin:0 0 14px;max-width:64ch}a{color:var(--accent);text-underline-offset:3px}
@@ -451,8 +452,6 @@ def shell(fname, title, desc, body, extra_js="", base=""):
 <html lang="en"><head><meta charset="utf-8">%s<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>%s</title><meta name="description" content="%s"><meta name="theme-color" content="#141110"><meta name="color-scheme" content="light">
 %s<link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="apple-touch-icon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;650;700&display=swap">
 <style>%s</style>
 <script>document.addEventListener('DOMContentLoaded',()=>{for(const c of document.querySelectorAll('.stack td')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}})</script>
 </head><body id="top">
@@ -497,26 +496,6 @@ def radio_list(groups, note=""):
         body += '<ul>' + "".join('<li>%s%s</li>' % (n, ' <span class="pill ok">Tested</span>' if t else '') for n, t in radios) + '</ul>'
     return ('<details class="rlist"><summary>Supported radios</summary><div class="rl-body">%s'
             '%s</div></details>' % (body, ('<p class="rl-note">%s</p>' % note) if note else ""))
-
-FINDS_ALL = ["Trackers that follow you", "Drones and hidden cameras", "Wi-Fi attacks and jamming", "Card skimmers", "Police and surveillance gear", "Camp watch", "SOS and off-grid messages via Meshtastic", "Updates from your phone"]
-FINDS_LORA = ["Mesh radios", "LoRa trackers", "900 MHz jamming", "Built-in Meshtastic messaging (Beta)"]
-FINDS_SUB = ["Key fobs", "Tire and 433 MHz sensors", "Tripwires on door and window sensors", "315 / 433 / 900 MHz activity and jamming"]
-
-def setup_alt(name, facts, get, status, lora, sub, label="Alternative"):
-    """'Alternative' toggle on a Recommended setup card: a down arrow opens what that unit has."""
-    dots = '<span class="fdots" aria-hidden="true"><i class="d-all"></i>%s%s</span>' % ('<i class="d-lora"></i>' if lora else "", '<i class="d-sub"></i>' if sub else "")
-    return ('<details class="alt"><summary><span class="alt-l">%s</span><span class="alt-n">%s</span></summary><div class="alt-b"><ul>%s</ul>'
-            '<p class="alt-g">%s</p><p class="alt-s"><span class="pill%s">%s</span>%s</p></div></details>') % (label, name, "".join("<li>%s</li>" % f for f in facts), get, " ok" if status == "Tested" else "", status, dots)
-
-def setup_finds(lora, sub):
-    """'What it finds' button with colour dots for a Recommended setup card (owner, 2026-12-01 9:42 AM); same lists and colours as the installer."""
-    chips = lambda items, c: '<ul class="fchips %s">%s</ul>' % (c, "".join("<li>%s</li>" % x for x in items))
-    body = '<p class="flbl">Every board</p>' + chips(FINDS_ALL, "f-all")
-    if lora: body += '<p class="flbl">LoRa radio adds</p>' + chips(FINDS_LORA, "f-lora")
-    if sub: body += '<p class="flbl">Sub-GHz radio adds</p>' + chips(FINDS_SUB, "f-sub")
-    label = "Every board's finds" + (" plus LoRa" if lora else "") + (" plus sub-GHz" if sub else "")
-    dots = '<span class="fdots" role="img" aria-label="%s"><i class="d-all"></i>%s%s</span>' % (label, '<i class="d-lora"></i>' if lora else "", '<i class="d-sub"></i>' if sub else "")
-    return '<div class="frow"><details class="finds"><summary>What it finds</summary><div class="fbody">%s</div></details>%s</div>' % (body, dots)
 
 SCAN_RADIOS = [(None, [("Kenwood TH-D75A/E", True), ("Kenwood TH-D74A/E", False), ("Kenwood TH-D72A/E", False), ("Kenwood TM-D710G/GA", False),
     ("Kenwood TM-V71A", False), ("Icom ID-52A Plus", False), ("Icom ID-51A Plus2", False), ("Icom ID-50A", False), ("Icom ID-5100A", False),
@@ -659,21 +638,6 @@ detector = ("""
 
 BETA = '<span class="pill" style="margin:0 0 0 8px;vertical-align:middle;font-size:11px">Beta</span>'
 detector = detector.replace("@@BOARDS@@", FLASHER + "#boards").replace("@@SETUPS@@", FLASHER + "#setups")
-detector = (detector
-  .replace("@@ALT_1@@", setup_alt("LilyGO T&#8209;Beam Supreme",
-    ["Built-in GPS and LoRa radio: no add-on module", "1.3&Prime; OLED screen", "LoRa finds and offline texting"],
-    "Get the 915&nbsp;MHz version (SX1262).", "Beta", True, False))
-  .replace("@@ALT_2@@", setup_alt("Heltec Wireless Tracker",
-    ["GPS built in: no module to fit", "0.96&Prime; color screen", "LoRa finds and offline texting"],
-    "Get the 863–928&nbsp;MHz version (Heltec labels it &ldquo;HF&rdquo;).", "Beta", True, False))
-  .replace("@@ALT_3@@", setup_alt("Swap the Pager for a LilyGO T&#8209;Deck Plus",
-    ["Ready-made handheld with keyboard, GPS and LoRa", "2.8&Prime; touch screen", "LoRa finds and offline texting"],
-    "Get the 915&nbsp;MHz version.", "Beta", True, False))
-  .replace("@@ALT_4@@", setup_alt("Swap the V4 for the Expansion Kit",
-    ["Same coverage, ready-built", "2.8&Prime; touch screen in Heltec&rsquo;s case", "Add the L76K GNSS option"],
-    "Get the 863–928&nbsp;MHz kit with the standard V4.", "Tested", True, False))
-  .replace("@@FINDS_1@@", setup_finds(True, False)).replace("@@FINDS_2@@", setup_finds(True, False))
-  .replace("@@FINDS_3@@", setup_finds(True, True)).replace("@@FINDS_4@@", setup_finds(True, True)))
 detector = detector.replace("@@DETAPP@@", """<section class="band" id="app"><div class="wrap"><h2>What you can do with it</h2>
 <p class="lead" style="margin-bottom:26px">Arriving with the app. Beta means it works but is still being tested.</p>%s</div></section>""" % (
     feats([('chat2', 'Text with no cell signal' + BETA, 'Long-range radio texts on Meshtastic or MeshCore, often a few miles.'),
@@ -694,7 +658,7 @@ detector = detector.replace("@@USE@@", '<h3 id="use" style="margin:34px 0 16px;f
            ('pin', 'Trackers', '&ldquo;Owner not nearby&rdquo; means a tracker is away from the person it belongs to. If one keeps following you, take it seriously. Mark your own trackers as yours so they stop alerting.'),
            ('campwatch', 'Camp watch' + BETA, 'Tells you when a new phone shows up near camp. Turn it on from the Detector tab, or let it start by itself once you&rsquo;ve been parked for 10 minutes.')]))
 detector = detector.replace("@@DSTEPS@@", steps([
-    ("Get a board", "The Heltec V4 is our tested pick. Recommended setups are on the installer page."),
+    ("Get a board", "The Heltec V4 and V4 touch kit are our tested picks. Recommended setups are on the installer page."),
     ("Install from your browser", "Plug it into a computer and click Install in Chrome or Edge."),
     ("Pair with Trail Dash", "Add it in the app, then leave it on USB power in your vehicle.")]))
 detector = detector.replace("@@DGLOSS@@", glossary([
@@ -894,7 +858,7 @@ def policy():
 <h2 id="contact">Changes and contact</h2>
 <p>Changes will be posted here with a new date. Questions or deletion requests: <a href="mailto:%(e)s">%(e)s</a>.</p>
 <p class="small muted">Trail Dash is made for drivers and is not intended for children.</p>
-<p class="small muted">This website uses no cookies or analytics. The support form %(form)s. Fonts load from Google Fonts.</p>
+<p class="small muted">This website uses no cookies or analytics. The support form %(form)s. Fonts are served from this site.</p>
 </div></section>""" % {'e': EMAIL, 't1': t1, 't2': t2, 'form': ("sends your name, email, topic and message to %s through Web3Forms, a form delivery service" % EMAIL) if WEB3FORMS_KEY else ("opens your email app with a message to %s; nothing is sent until you press Send" % EMAIL)}
 
 FAVICON = ('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200"><rect width="200" height="200" rx="44" fill="#141110"/>'

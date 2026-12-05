@@ -9,7 +9,7 @@ the last number rolls over at 99 (0.0.99b -> 0.1.0b). Every site version before 
 import math, os, html, json, re
 import versions_page, review
 
-SITE_VERSION = "0.0.47b"
+SITE_VERSION = "0.0.48b"
 # Set True once rockcatlabs.com is bought and verified in GitHub: writes the CNAME file for the custom domain.
 USE_DOMAIN = True
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -687,7 +687,7 @@ detector = detector.replace("@@DETAPP@@", """<section class="band" id="app"><div
            ('phone', 'Guest controls' + BETA, 'Choose what each friend&rsquo;s phone is allowed to do.'),
            ('chip', 'Stays up to date', 'Signed updates over Bluetooth; a failed one keeps the old version.')])))
 detector = detector.replace("@@USE@@", '<h3 id="use" style="margin:34px 0 16px;font-size:24px">Using the Dash Detector</h3>' +
-    feats([('phone', 'Pair in a minute', 'In Trail Dash, open &#8942; Settings &rarr; Dash Detector (or the welcome step Have a Dash Detector?) and tap it under Your detectors. The first phone to pair owns it and reconnects by itself. After that it has its own Detector tab.<span class="pairnew" hidden> On a board with one button (Heltec V4 or V3, Wireless Tracker, T-Beam, T3-S3, LilyGO T-Embed), first open its Menu and pick Pair a phone; when the app asks for a PIN, type the 6-digit code the board shows.</span>'),
+    feats([('phone', 'Pair in a minute', 'In Trail Dash, open &#8942; Settings &rarr; Dash Detector (or the welcome step Have a Dash Detector?) and tap it under Your detectors. The first phone to pair owns it and reconnects by itself. After that it has its own Detector tab.<span class="pairnew" hidden> On a board with one button (Heltec V4 or V3, T-Beam Supreme, LilyGO T-Embed), first open its Menu and pick Pair a phone; when the app asks for a PIN, type the 6-digit code the board shows.</span>'),
            ('bell', 'When it finds something', 'Your phone alerts you, and the find shows in the Detector tab and on the map. With no phone nearby, the Dash Detector&rsquo;s own screen lights up instead.'),
            ('gauge', 'Its screen', 'Shows status, recent finds and messages. It stays dark while your phone is connected, because your phone is the display.'),
            ('scan', 'How close is it?', 'Each find is rated from very close to very far. Treat it as a hint, not a distance: walls, bags and pockets weaken signals.'),

@@ -9,7 +9,7 @@ the last number rolls over at 99 (0.0.99b -> 0.1.0b). Every site version before 
 import math, os, html, json, re
 import versions_page, review
 
-SITE_VERSION = "0.0.53b"
+SITE_VERSION = "0.0.54b"
 # Set True once rockcatlabs.com is bought and verified in GitHub: writes the CNAME file for the custom domain.
 USE_DOMAIN = True
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -422,7 +422,8 @@ PRIVACY_BTN = '<div class="btns" style="justify-content:center;margin-top:24px">
 
 NAV = None  # set below: PAGES with the Installer tab after Dash Detector (owner, 2026-12-03 10:55)
 PAGES = [("trail-dash.html", "Trail Dash"), ("detector.html", "Dash Detector"), ("radios.html", "Radios"), ("support.html", "Support"), ("privacy.html", "Privacy"), ("versions.html", "About")]
-NAV = PAGES[:2] + [("https://rockcatlabs.com/trail-dash/", "Installer")] + PAGES[2:]
+# Privacy left out of the top menu; it stays in the footer (owner, 2026-12-05 9:01 PM "remove the privacy policy from the top of navigation bar")
+NAV = PAGES[:2] + [("https://rockcatlabs.com/trail-dash/", "Installer")] + [p for p in PAGES[2:] if p[0] != "privacy.html"]
 
 SITE = "https://rockcatlabs.com/"
 def meta(fname, title, desc):

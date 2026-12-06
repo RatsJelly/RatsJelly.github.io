@@ -3,7 +3,8 @@
 Usage: python3 tools/update_versions.py <version-log.json>
   <version-log.json> is the Sheets values for 'Version Log'!A6:F (header row first):
   either the raw get_values result ({"values": [...]}) or just the list of rows.
-Versions are alpha ("v2.6.24a", everything before Dec 3 2026), beta ("v0.0.1b" on) (no letter is read as alpha until releases exist);
+Versions are alpha ("v2.6.24a", everything before Dec 3 2026), beta ("v0.0.1b" on), then app letter versions
+("A0.01" on, from Dec 6 2026, newest stage; written without "v") (no letter is read as alpha until releases exist);
 stage counts first, so beta rows are newer than every alpha row. Only rows newer than the last version
 already in versions.json are added; iPhone-only,
 detector-only and BACKUP rows are skipped. Prints how many were added (0 = nothing to do).
@@ -21,6 +22,9 @@ def vkey(v):
     v = v.strip()
     # No letter counts as alpha too: the old log rows may not carry the "a" yet. Add a release stage
     # (no letter, after beta) here when the first release ships.
+    # Letter versions (A0.01, owner Dec 6 2026) are newer than every beta; the letter itself is not counted.
+    if re.match(r"^v?[A-Z]\d", v):
+        return (2,) + tuple(int(x) for x in re.findall(r"\d+", v))
     stage = {"b": 1}.get(v[-1:], 0)
     return (stage,) + tuple(int(x) for x in re.findall(r"\d+", v))
 
@@ -65,9 +69,11 @@ def main(path):
     for r in rows[1:]:
         r = (r + [""] * 6)[:6]
         v, d, _, t, summ, comp = [x.strip() if isinstance(x, str) else str(x) for x in r]
-        if re.match(r"^v[\d.]+$", v):
+        if re.match(r"^v?A\d+\.\d+$", v):
+            v = v.lstrip("v")   # app letter version (A0.01), with or without a leading "v"
+        elif re.match(r"^v[\d.]+$", v):
             v += "a"   # alpha written the new way (rows from before Dec 3 2026 may lack the "a")
-        if not re.match(r"^v\d", v) or v in known or not re.match(r"^\d{4}-\d{2}-\d{2}$", d):
+        if not re.match(r"^(v\d|A\d)", v) or v in known or not re.match(r"^\d{4}-\d{2}-\d{2}$", d):
             continue
         if comp in ("iPhone app", "Detector firmware"):
             continue

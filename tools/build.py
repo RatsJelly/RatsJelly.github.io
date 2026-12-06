@@ -3,13 +3,13 @@
 
 Each page is self-contained (its CSS is inlined), so it previews anywhere.
 Edit the text here, then run:  python3 tools/build.py
-Site version is in SITE_VERSION; bump it on every change. Beta numbering from 0.0.1b (owner, 2026-12-03):
+Site version is in SITE_VERSION; bump it on every change. W numbering from W0.01 (owner, 2026-12-06; two digits after the dot, no "b"). Before that, beta numbering from 0.0.1b (owner, 2026-12-03):
 the last number rolls over at 99 (0.0.99b -> 0.1.0b). Every site version before that is alpha (v1.12.9a and older).
 """
 import math, os, html, json, re
 import versions_page, review
 
-SITE_VERSION = "0.0.58b"
+SITE_VERSION = "W0.01"
 # Set True once rockcatlabs.com is bought and verified in GitHub: writes the CNAME file for the custom domain.
 USE_DOMAIN = True
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))

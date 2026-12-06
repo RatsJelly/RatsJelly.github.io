@@ -9,7 +9,7 @@ the last number rolls over at 99 (0.0.99b -> 0.1.0b). Every site version before 
 import math, os, html, json, re
 import versions_page, review
 
-SITE_VERSION = "0.0.57b"
+SITE_VERSION = "0.0.58b"
 # Set True once rockcatlabs.com is bought and verified in GitHub: writes the CNAME file for the custom domain.
 USE_DOMAIN = True
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -802,9 +802,8 @@ def policy():
             ("Satellites, repeaters", "CelesTrak, SatNOGS, HearHam, Pi-Star", "Nothing about you"),
             ("Recalls and VIN", "NHTSA", "The VIN or vehicle you look up"),
             ("Live road cameras", "Caltrans (cwwp2.dot.ca.gov)", "Nothing about you; no position is sent"),
-            ("Balloons and gliders map layers (off by default)", "SondeHub, Open Glider Network", "Nothing about you; no position is sent (nearby ones are picked on your phone)"),
             ("Road conditions", "Caltrans; the 511 services for Idaho, Nevada, Utah, Alaska, Wisconsin and Georgia (only with your own key)", "Nothing about you; your key goes only to that state"),
-            ("Fuel economy, investigations, space weather, flight restrictions, glider IDs", "FuelEconomy.gov, NHTSA, NOAA, FAA, OGN device database", "Nothing about you (FuelEconomy.gov gets the year, make and model)"),
+            ("Fuel economy, investigations, space weather, flight restrictions", "FuelEconomy.gov, NHTSA, NOAA, FAA", "Nothing about you (FuelEconomy.gov gets the year, make and model)"),
             ("Aircraft details (route; US make and model)", "adsb.lol (api.adsb.lol); FAA aircraft registry (registry.faa.gov), a one-time download you start", "Nothing about you: the plane's call sign and its position rounded to about 10 km. The FAA file is saved on your phone, without owner names"),
             ("Line-of-sight terrain", "AWS open data", "The general area (about 20 km tiles) for about 100 km around you, every 10 minutes and after 30 km of travel"),
             ("Vehicle readings", "OBDb (GitHub)", "The make and model"),
@@ -820,7 +819,7 @@ def policy():
     t1 = "".join("<tr><td>%s</td><td>%s</td><td>%s</td></tr>" % tuple(map(html.escape, r)) for r in rows)
     t2 = "".join("<tr><td>%s</td><td>%s</td></tr>" % tuple(map(html.escape, r)) for r in perms)
     return """
-<section class="band paper"><div class="wrap"><h1>Privacy Policy</h1><p class="lead">Trail Dash and the Dash Detector (our small add-on radio), by Rockcat Labs. Effective December 5, 2026.</p>
+<section class="band paper"><div class="wrap"><h1>Privacy Policy</h1><p class="lead">Trail Dash and the Dash Detector (our small add-on radio), by Rockcat Labs. Effective December 6, 2026.</p>
 <nav class="toc" id="sections" aria-label="Sections"><a href="#summary">Short version</a><a href="#phone">On your phone</a><a href="#online">What goes online</a><a href="#public">What you send</a><a href="#permissions">Permissions</a><a href="#contact">Contact</a></nav></div></section>
 <section class="band policy"><div class="wrap">
 <h2 id="summary">The short version</h2>
@@ -834,7 +833,7 @@ def policy():
 <p>Vehicles, VINs, trips, tracks, Glovebox documents, emergency contacts, radio settings, and alerts. Glovebox documents and saved logins are encrypted, and sensitive items are excluded from Android cloud backup. What the Dash Detector hears stays on your phone too: nearby devices, Meshtastic and MeshCore nodes (names and the positions they broadcast), LoRa tags, and phones' Wi-Fi searches (network names are hashed on the Dash Detector, never shown or logged). So do the Nearby Wi-Fi and Bluetooth lists, band activity, and each device's sightings log with the places it was seen, and the list of tags you Watch. The Detector tab can keep a short history of nearby Wi-Fi networks and Bluetooth devices your Dash Detector heard, with your phone's location at the time, so you can see them on the map and be warned if one seems to follow you; names you give them and the ones you mark as yours are kept with it. It stays on your phone, is deleted after 7 days, and is never sent anywhere. Saved Meshtastic channels and their keys are stored encrypted on your phone and never leave it. The wardrive map (off by default: Wi-Fi networks with their security type, LoRa coverage and, if you turn it on, nearby Bluetooth devices), the sightings log and the radio contact log stay on your phone too, until you share or save them as a WiGLE CSV, CSV, KML or ADIF file. Test (beta) versions also keep a debug log of app events, device messages and why the app last closed, on your phone, with places blurred out; it leaves only if you tap Share debug log.</p>
 <p class="backtop"><a href="#sections">&uarr; Back to sections</a></p>
 <h2 id="online">What goes online</h2>
-<p>Trail Dash connects directly to these public services, all over HTTPS except APRS-IS, the Open Glider Network, and the internet bridge if you point it at a server of your own without TLS. Each sees your IP address, like any web request.</p>
+<p>Trail Dash connects directly to these public services, all over HTTPS except APRS-IS, and the internet bridge if you point it at a server of your own without TLS. Each sees your IP address, like any web request.</p>
 <table class="stack"><thead><tr><th>For</th><th>Service</th><th>What it gets</th></tr></thead><tbody>%(t1)s</tbody></table>
 <p style="margin-top:16px">The radio lists are public data files, checked before use. Confirmed radios keep their tested settings. Refresh this area on the map asks the same services about the area the map is showing. Two optional features also go online once you turn them on: the internet bridge and the Starlink gateway (see What you send on purpose).</p>
 <p class="backtop"><a href="#sections">&uarr; Back to sections</a></p>

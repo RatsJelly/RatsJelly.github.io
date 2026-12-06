@@ -9,7 +9,7 @@ the last number rolls over at 99 (0.0.99b -> 0.1.0b). Every site version before 
 import math, os, html, json, re
 import versions_page, review
 
-SITE_VERSION = "W0.02"
+SITE_VERSION = "W0.03"
 # Set True once rockcatlabs.com is bought and verified in GitHub: writes the CNAME file for the custom domain.
 USE_DOMAIN = True
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -706,7 +706,7 @@ detector = detector.replace("@@DGLOSS@@", glossary([
 
 support = ("""
 <section class="band"><div class="wrap">
-<h1>How can we help?</h1><p class="lead">Help with Trail Dash and the Dash Detector. Search, pick a topic, or write to us.</p>
+<h1>How can we help?</h1><p class="lead">Help with Trail Dash and the Dash Detector. Search, pick a topic, or <a href="#contact">write to us</a>.</p>
 <label class="hsearch"><span class="small muted">Search help</span><input type="search" id="hq" placeholder="For example: pair, adapter, maps" autocomplete="off"></label>
 <p id="hnone" class="small" hidden>Nothing matches. Try another word, or <a href="#contact">write to us</a>.</p>
 <div class="topics">
@@ -715,7 +715,6 @@ support = ("""
 <a class="topic" href="detector.html#use">%s Using a Dash Detector</a>
 <a class="topic" href="radios.html">%s Radios that work</a>
 <a class="topic" href="privacy.html">%s Privacy and your data</a>
-<a class="topic" href="#contact">%s Contact us</a>
 </div></div></section>
 <section class="band" id="fixes"><div class="wrap"><h2>Fix a common problem</h2>
 <details><summary>My Dash Detector&rsquo;s screen is dark</summary><p>Tap the button to wake it. It stays dark while your phone is connected, because your phone is the display.</p></details>
@@ -745,7 +744,7 @@ support = ("""
 <p class="small" id="cstatus" role="status" aria-live="polite"></p>
 </form>
 </div></section>
-""") % (ICONS['check'], ICONS['gauge'], ICONS['detector'], ICONS['radio'], ICONS['lock'], ICONS['mail'], copyrow(), EMAIL)
+""") % (ICONS['check'], ICONS['gauge'], ICONS['detector'], ICONS['radio'], ICONS['lock'], copyrow(), EMAIL)
 
 # Get started guide (novice flow, owner 2026-12-06 8:58 AM): one page, two paths, numbered steps.
 start = ("""

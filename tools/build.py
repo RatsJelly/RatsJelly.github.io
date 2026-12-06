@@ -9,7 +9,7 @@ the last number rolls over at 99 (0.0.99b -> 0.1.0b). Every site version before 
 import math, os, html, json, re
 import versions_page, review
 
-SITE_VERSION = "W0.05"
+SITE_VERSION = "W0.06"
 # Set True once rockcatlabs.com is bought and verified in GitHub: writes the CNAME file for the custom domain.
 USE_DOMAIN = True
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -524,7 +524,7 @@ NEEDS = {
     "Your papers in one safe place": [FREE],
     "Add a Dash Detector": ["Dash Detector"],
     # Dash Detector page (every item needs a Dash Detector; only extras listed)
-    "Text with no cell signal": ["LoRa board", "A LoRa radio at each end"],
+    "Text with no cell signal": ["LoRa board"],
     "SOS": ["LoRa board"],
     "Use several together": ["Two or more Dash Detectors"],
     "Alerts over Starlink": ["Starlink"],

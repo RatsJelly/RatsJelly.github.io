@@ -9,7 +9,7 @@ the last number rolls over at 99 (0.0.99b -> 0.1.0b). Every site version before 
 import math, os, html, json, re
 import versions_page, review
 
-SITE_VERSION = "W0.04"
+SITE_VERSION = "W0.05"
 # Set True once rockcatlabs.com is bought and verified in GitHub: writes the CNAME file for the custom domain.
 USE_DOMAIN = True
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -416,7 +416,7 @@ nav{align-items:center}nav a.navcta{background:var(--tan);color:var(--night);fon
 .night .steps li::before{background:var(--tan);color:var(--night)}.night .steps b{color:var(--nightink)}.night .steps span{color:var(--nightmuted)}
 .qa{display:flex;flex-wrap:wrap;gap:28px 48px}.qa>div:first-child{flex:1 1 260px}.qa>div:last-child{flex:2 1 480px}
 .inshort{background:var(--paper);border-radius:14px;padding:16px 20px;margin:18px 0 0;max-width:60ch}.inshort b{font-size:15px}.inshort ul{margin:6px 0 0;padding-left:18px;color:var(--muted);font-size:15.5px}.inshort li{margin:2px 0}
-.subnav{border-bottom:1px solid var(--line);background:#fff;padding:0 max(5vw,20px)}.subnav .wrap{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}.subnav .wrap::-webkit-scrollbar{display:none}
+.subnav a:first-child{padding-left:0}.subnav{display:block;border-bottom:1px solid var(--line);background:#fff;padding:0 max(5vw,20px)}.subnav .wrap{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}.subnav .wrap::-webkit-scrollbar{display:none}
 .subnav a{flex:none;padding:13px 12px;font-size:15px;font-weight:600;color:var(--muted);text-decoration:none}.subnav a:hover{color:var(--ink);box-shadow:inset 0 -2px 0 var(--accent)}
 .group{font-size:14px;font-weight:650;color:var(--accent);margin:30px 0 14px;padding-top:14px;border-top:1px solid var(--line)}.group:first-of-type{margin-top:18px}
 .tabs{display:inline-grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px;background:var(--paper);border-radius:12px;padding:4px;margin-top:6px;width:min(100%,460px)}

@@ -6814,5 +6814,281 @@
 "2026-12-05",
 "Design",
 "0.25b source, not built)"
+],
+[
+"v0.0.92b",
+"2026-12-05",
+"Design",
+"Radio tab tiles fill the screen"
+],
+[
+"v0.0.93b",
+"2026-12-05",
+"Fix",
+"Tilt alerts pause while the phone is handled"
+],
+[
+"v0.0.94b",
+"2026-12-05",
+"Design",
+"Mesh contact dialog buttons fit narrow screens"
+],
+[
+"v0.0.95b",
+"2026-12-05",
+"Design",
+"Status chips and a needs-attention line under every tab title"
+],
+[
+"v0.0.96b",
+"2026-12-05",
+"Fix",
+"Detector names no longer cleared on a fresh start"
+],
+[
+"v0.0.97b",
+"2026-12-05",
+"Design",
+"Radio tiles even height"
+],
+[
+"v0.0.98b",
+"2026-12-05",
+"Improvement",
+"Detectors always need the on-screen code to pair"
+],
+[
+"v0.0.99b",
+"2026-12-05",
+"Fix",
+"Radio tab compile fix"
+],
+[
+"v0.0.100b",
+"2026-12-05",
+"Design",
+"Vehicle make/model/year pickers and Radio tile layout"
+],
+[
+"v0.0.101b",
+"2026-12-05",
+"Design",
+"Sub-GHz tile in Around you"
+],
+[
+"v0.0.102b",
+"2026-12-05",
+"Improvement",
+"Debug log kept out of cloud backup"
+],
+[
+"v0.0.103b",
+"2026-12-05",
+"Design",
+"Radio cards tighten to fit smaller phones"
+],
+[
+"v0.0.104b",
+"2026-12-05",
+"Design",
+"Nearby repeaters card with map and tune button"
+],
+[
+"v0.0.105b",
+"2026-12-05",
+"Design",
+"Watch and Ignore buttons on heard devices"
+],
+[
+"v0.0.106b",
+"2026-12-05",
+"Design",
+"Detector Messages row fits on the Radio screen"
+],
+[
+"v0.0.107b",
+"2026-12-05",
+"Design",
+"Bottom fade on scrolling tabs"
+],
+[
+"v0.0.108b",
+"2026-12-05",
+"Design",
+"Tab bar swipe moves one tab"
+],
+[
+"v0.0.109b",
+"2026-12-05",
+"Feature",
+"Wi-Fi deauth alerts name the sender and target"
+],
+[
+"v0.0.110b",
+"2026-12-05",
+"Fix",
+"Smoother screens with live readings"
+],
+[
+"v0.0.111b",
+"2026-12-05",
+"Design",
+"Around you lists fade cleanly"
+],
+[
+"v0.0.112b",
+"2026-12-05",
+"Design",
+"Map overlays on Satellites and Repeaters cards"
+],
+[
+"v0.0.113b",
+"2026-12-05",
+"Design",
+"Icons on the Detector and Messaging buttons"
+],
+[
+"v0.0.114b",
+"2026-12-05",
+"Fix",
+"OBD dongle search drops to low power after misses"
+],
+[
+"v0.0.115b",
+"2026-12-05",
+"Fix",
+"Touch kit shown as Tested"
+],
+[
+"v0.0.116b",
+"2026-12-05",
+"Fix",
+"Detector proves itself when pairing"
+],
+[
+"v0.0.117b",
+"2026-12-05",
+"Fix",
+"Leveling card compile fix"
+],
+[
+"v0.0.118b",
+"2026-12-05",
+"Fix",
+"Pairing names the detector"
+],
+[
+"v0.0.119b",
+"2026-12-05",
+"Fix",
+"Detector test files added to the zip"
+],
+[
+"v0.0.120b",
+"2026-12-05",
+"Fix",
+"Radio map crash fixed"
+],
+[
+"v0.0.121b",
+"2026-12-05",
+"Fix",
+"Logbook card shows newest contacts"
+],
+[
+"v0.0.122b",
+"2026-12-05",
+"Improvement",
+"Debug log warns early about likely problems"
+],
+[
+"v0.0.123b",
+"2026-12-05",
+"Fix",
+"Detector tab layout loop and service work off the screen thread"
+],
+[
+"v0.0.124b",
+"2026-12-05",
+"Fix",
+"Tab bar drag follows the finger"
+],
+[
+"v0.0.125b",
+"2026-12-05",
+"Design",
+"Number pad for the pairing code"
+],
+[
+"v0.0.126b",
+"2026-12-05",
+"Improvement",
+"Pair again button for detectors that need it"
+],
+[
+"v0.0.127b",
+"2026-12-05",
+"Improvement",
+"Safer Pair again"
+],
+[
+"v0.0.128b",
+"2026-12-05",
+"Fix",
+"OBD scan and memory fixes"
+],
+[
+"v0.0.129b",
+"2026-12-05",
+"Fix",
+"Only one pairing box shows"
+],
+[
+"v0.0.130b",
+"2026-12-05",
+"Fix",
+"Setup guide goes to the Dash"
+],
+[
+"v0.0.131b",
+"2026-12-05",
+"Build",
+"Compile fix"
+],
+[
+"v0.0.132b",
+"2026-12-05",
+"Fix",
+"Pairing logging"
+],
+[
+"v0.0.133b",
+"2026-12-05",
+"Improvement",
+"Scan start limiter"
+],
+[
+"v0.0.134b",
+"2026-12-05",
+"Fix",
+"Lighter polling while the truck is off"
+],
+[
+"v0.0.135b",
+"2026-12-05",
+"Fix",
+"Map card buttons stay above the navigation bar"
+],
+[
+"v0.0.136b",
+"2026-12-05",
+"Fix",
+"OBD crash fixed"
+],
+[
+"v0.0.137b",
+"2026-12-05",
+"Fix",
+"Dongle watch waits while connecting"
 ]
 ]

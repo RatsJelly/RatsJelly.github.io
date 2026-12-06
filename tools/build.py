@@ -9,7 +9,7 @@ the last number rolls over at 99 (0.0.99b -> 0.1.0b). Every site version before 
 import math, os, html, json, re
 import versions_page, review
 
-SITE_VERSION = "W0.06"
+SITE_VERSION = "W0.07"
 # Set True once rockcatlabs.com is bought and verified in GitHub: writes the CNAME file for the custom domain.
 USE_DOMAIN = True
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -633,7 +633,7 @@ trail = ("""
 <div class="rise">%s<h1 style="margin-top:24px">Trail Dash</h1><p class="lead">Your Android phone becomes a dash for your vehicle, on the road, off the grid and at camp.</p>
 <p><span class="pill">Android</span><span class="pill">Android Auto</span><span class="pill red">Coming soon to Google Play</span></p>
 <div class="inshort"><b>In short</b><ul><li>Engine readings, vehicle angle, offline maps and your radio on one screen</li><li>Warns you, or acts for you, when something you pick happens</li><li>A paid app with no ads, accounts or subscriptions; iPhone version in development</li></ul></div>
-<div class="btns"><a class="btn solid" href="start.html#app">Set up Trail Dash</a></div></div>
+<div class="btns"><a class="btn solid" href="start.html#app">Get started</a></div></div>
 <div><div class="device">%s</div><p class="caption">Sample screen: Trail Dash beside Google Maps, Android Auto in split screen.</p></div>
 </div></section>
 <nav class="subnav" aria-label="On this page"><div class="wrap"><a href="#does">What it does</a><a href="#trips">Real trips</a><a href="#beta">What&rsquo;s Beta</a><a href="#questions">Questions</a><a href="start.html#app">Set it up</a></div></nav>
@@ -679,7 +679,7 @@ detector = ("""
 <div class="rise"><div class="eyebrow">Add-on for Trail Dash</div><h1>Dash Detector</h1><p class="lead">A small radio board you leave in your vehicle. It watches for trouble and tells your phone.</p>
 <p><span class="pill red">Coming soon</span><span class="pill">DIY Add-on</span></p>
 <div class="inshort"><b>In short</b><ul><li>Warns you about trackers that follow you and strangers near camp</li><li>Lets your group text with no cell signal</li><li>Works with Trail Dash; what it hears stays on your phone</li></ul></div>
-<div class="btns"><a class="btn solid" href="start.html#detector">Set one up</a><a class="btn" href="%s">Open the installer</a></div></div>
+<div class="btns"><a class="btn solid" href="start.html#detector">Get started</a><a class="btn" href="%s">Open the installer</a></div></div>
 <div class="device">%s</div></div></section>
 <nav class="subnav" aria-label="On this page"><div class="wrap"><a href="#does">What it does</a><a href="#need">What you need</a><a href="#use">Using it</a><a href="#words">Words you&rsquo;ll see</a><a href="start.html#detector">Set it up</a></div></nav>
 @@DOES@@

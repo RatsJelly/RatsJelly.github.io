@@ -7090,5 +7090,47 @@
 "2026-12-05",
 "Fix",
 "Dongle watch waits while connecting"
+],
+[
+"v0.0.138b",
+"2026-12-05",
+"Fix",
+"Pairing grace period and detector take-over"
+],
+[
+"v0.0.139b",
+"2026-12-05",
+"Feature",
+"Signal cards with following check and map"
+],
+[
+"v0.0.140b",
+"2026-12-05",
+"Improvement",
+"Crash screen and safer start"
+],
+[
+"v0.0.141b",
+"2026-12-05",
+"Fix",
+"Dash opens again after map crash"
+],
+[
+"v0.0.142b",
+"2026-12-05",
+"Fix",
+"Fleet link pairing grace period"
+],
+[
+"v0.0.143b",
+"2026-12-05",
+"Feature",
+"Three alert tiers and parked summary"
+],
+[
+"v0.0.144b",
+"2026-12-06",
+"Build",
+"Compile fix"
 ]
 ]

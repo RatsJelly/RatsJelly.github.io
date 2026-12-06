@@ -9,7 +9,7 @@ the last number rolls over at 99 (0.0.99b -> 0.1.0b). Every site version before 
 import math, os, html, json, re
 import versions_page, review
 
-SITE_VERSION = "W0.03"
+SITE_VERSION = "W0.04"
 # Set True once rockcatlabs.com is bought and verified in GitHub: writes the CNAME file for the custom domain.
 USE_DOMAIN = True
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -408,7 +408,7 @@ nav{align-items:center}nav a.navcta{background:var(--tan);color:var(--night);fon
 .chips{display:flex;flex-wrap:wrap;gap:6px 8px;margin-top:20px}.chips span{font-size:13.5px;padding:5px 12px;border-radius:99px;background:var(--paper);color:var(--muted)}
 .paths{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:14px;margin-top:22px}
 .path{display:flex;flex-direction:column;gap:8px;background:#fff;border:1.5px solid var(--line);border-radius:14px;padding:20px;text-decoration:none;color:var(--ink);transition:border-color .15s}
-.path:hover{border-color:var(--accent)}.path .ic{color:var(--accent);width:30px;height:30px}.path b{font-size:18px;line-height:1.3;font-weight:650}.path span{font-size:15px;color:var(--muted);line-height:1.5}.path i{font-style:normal;margin-top:auto;padding-top:4px;font-size:15px;font-weight:600;color:var(--accent)}
+.path:hover{border-color:var(--accent)}.path span.pneed{align-self:flex-start;font-size:12.5px;font-weight:600;line-height:1.3;padding:4px 10px;border-radius:99px;background:#F3E6CF;color:#3A2E22}.path .ic{color:var(--accent);width:30px;height:30px}.path b{font-size:18px;line-height:1.3;font-weight:650}.path span{font-size:15px;color:var(--muted);line-height:1.5}.path i{font-style:normal;margin-top:auto;padding-top:4px;font-size:15px;font-weight:600;color:var(--accent)}
 .setups{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:14px;margin-top:22px}
 .setup{display:flex;flex-direction:column;gap:10px;border:1.5px solid var(--line);border-radius:14px;padding:22px}.setup.main{border:2px solid var(--ink)}
 .setup .lvl{font-size:13px;font-weight:600;color:var(--accent)}.setup h3{font-size:21px;margin:0}.setup p{margin:0;color:var(--muted);font-size:15.5px}
@@ -429,6 +429,7 @@ nav{align-items:center}nav a.navcta{background:var(--tan);color:var(--night);fon
 .guide .btn{min-height:44px;margin:6px 0 4px}.nextbox{max-width:760px;margin-top:16px;background:var(--paper);border-radius:14px;padding:18px 20px}.nextbox p{margin:2px 0 10px;color:var(--muted)}
 .topics{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:12px;margin-top:18px}
 .topic{display:flex;align-items:center;gap:12px;border:1.5px solid var(--line);border-radius:12px;padding:16px;text-decoration:none;color:var(--ink);font-weight:650;min-height:64px}.topic:hover{border-color:var(--accent)}.topic .ic{color:var(--accent)}
+.fneeds{grid-column:2;display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 0!important}.fneeds span{font-size:12.5px;font-weight:600;line-height:1.3;padding:4px 10px;border-radius:99px;background:#F3E6CF;color:#3A2E22}.fneeds span.free{background:#E7F0E4;color:#2F5A2A}
 .hsearch{display:block;max-width:560px;margin-top:14px}.hsearch input{width:100%;min-height:50px;padding:0 16px;font:16px Inter,system-ui,sans-serif;border:1.5px solid #CFC6B8;border-radius:12px;background:#fff;color:var(--ink)}
 .hsearch input:focus-visible{outline:3px solid var(--accent);outline-offset:1px}#hnone{color:var(--muted)}
 @media(max-width:600px){header.top nav{flex-wrap:wrap;overflow:visible;-webkit-mask-image:none;mask-image:none;margin:0 -6px;gap:2px}header.top nav a{padding:10px 7px}.guide>li{padding:16px 16px 16px 58px}.guide>li::before{left:14px;top:16px}nav a.navcta{margin-left:2px;padding:10px 12px}}
@@ -508,9 +509,43 @@ for(const b of document.querySelectorAll('.copybtn')){b.addEventListener('click'
 def copyrow(cls=""):
     return '<div class="copyrow %s">%s<a href="mailto:%s">%s</a><button type="button" class="copybtn" data-copy="%s">Copy address</button></div>' % (cls, ICONS['mail'], EMAIL, EMAIL, EMAIL)
 
+# What each feature needs (owner, 2026-12-06 9:38 AM: "on the site we need to identify for new users which features
+# require addons"). Keyed by the feature's title (before any Beta tag). FREE = works with just the phone and Trail Dash.
+FREE = "Phone only"
+NEEDS = {
+    # Trail Dash page
+    "See what your engine is doing": ["OBD2 adapter"],
+    "Know before it gets too steep": [FREE],
+    "On your car&rsquo;s screen": ["A car with Android Auto"],
+    "Your radio, from your phone": ["Ham or GMRS radio"],
+    "Let it watch for you": [FREE],
+    "Camp power at a glance": ["Your own camp gear"],
+    "Maps that work offline": [FREE],
+    "Your papers in one safe place": [FREE],
+    "Add a Dash Detector": ["Dash Detector"],
+    # Dash Detector page (every item needs a Dash Detector; only extras listed)
+    "Text with no cell signal": ["LoRa board", "A LoRa radio at each end"],
+    "SOS": ["LoRa board"],
+    "Use several together": ["Two or more Dash Detectors"],
+    "Alerts over Starlink": ["Starlink"],
+    # Radios page
+    "Radio control": ["Supported radio"],
+    "Programming (CHIRP)": ["Supported radio"],
+    "Live scanner": ["Supported radio"],
+    "APRS": ["Supported radio or TNC", "Ham license"],
+    "Winlink email": ["Supported radio or TNC", "Ham license"],
+    "Satellites": ["Supported radio to send"],
+    "Radio triggers": ["Supported radio"],
+}
+
+def need_chips(title):
+    n = NEEDS.get(title.split("<span")[0].strip())
+    if not n: return ""
+    return '<p class="fneeds">' + "".join('<span class="free">Works with just your phone</span>' if x == FREE else '<span>Needs: %s</span>' % x for x in n) + '</p>'
+
 def feats(items):
     # an item may carry a 4th part: extra HTML under the text (e.g. a Supported radios dropdown)
-    return '<div class="grid">' + "".join('<div class="feat">%s<h3>%s</h3><p>%s</p>%s</div>' % (ICONS[t[0]], t[1], t[2], t[3] if len(t) > 3 else "") for t in items) + '</div>'
+    return '<div class="grid">' + "".join('<div class="feat">%s<h3>%s</h3><p>%s</p>%s%s</div>' % (ICONS[t[0]], t[1], t[2], need_chips(t[1]), t[3] if len(t) > 3 else "") for t in items) + '</div>'
 
 def steps(items):
     """Numbered 'how to start' steps: [(title, text)]."""
@@ -561,10 +596,10 @@ home = ("""
 <section class="band paper" id="paths"><div class="wrap">
 <h2>What do you want to do?</h2><p class="muted">Pick one. Each card takes you to the product that does it.</p>
 <div class="paths">
-<a class="path" href="trail-dash.html#road">%s<b>See my engine and how steep I&rsquo;m leaning</b><span>Live readings, check-engine codes in plain words, and tilt warnings.</span><i>Trail Dash &rarr;</i></a>
-<a class="path" href="trail-dash.html#offgrid">%s<b>Use maps and my radio where phones don&rsquo;t work</b><span>Offline maps with trails and public land, plus ham and GMRS radio control.</span><i>Trail Dash &rarr;</i></a>
-<a class="path" href="detector.html#camp">%s<b>Know if a tracker or stranger is near camp</b><span>Alerts for trackers that follow you and phones that come close at night.</span><i>Dash Detector &rarr;</i></a>
-<a class="path" href="detector.html#nosignal">%s<b>Text my group with no cell signal</b><span>Short texts by long-range radio, often a few miles. No license needed.</span><i>Dash Detector &rarr;</i></a>
+<a class="path" href="trail-dash.html#road">%s<b>See my engine and how steep I&rsquo;m leaning</b><span>Live readings, check-engine codes in plain words, and tilt warnings.</span><span class="pneed">Engine readings need an OBD2 adapter</span><i>Trail Dash &rarr;</i></a>
+<a class="path" href="trail-dash.html#offgrid">%s<b>Use maps and my radio where phones don&rsquo;t work</b><span>Offline maps with trails and public land, plus ham and GMRS radio control.</span><span class="pneed">Radio control needs your own ham or GMRS radio</span><i>Trail Dash &rarr;</i></a>
+<a class="path" href="detector.html#camp">%s<b>Know if a tracker or stranger is near camp</b><span>Alerts for trackers that follow you and phones that come close at night.</span><span class="pneed">Needs a Dash Detector</span><i>Dash Detector &rarr;</i></a>
+<a class="path" href="detector.html#nosignal">%s<b>Text my group with no cell signal</b><span>Short texts by long-range radio, often a few miles. No license needed.</span><span class="pneed">Needs a Dash Detector</span><i>Dash Detector &rarr;</i></a>
 </div></div></section>
 <section class="band" id="setups"><div class="wrap">
 <h2>Pick your setup</h2><p class="muted">Start small. You can add more later.</p>
@@ -602,7 +637,7 @@ trail = ("""
 <div><div class="device">%s</div><p class="caption">Sample screen: Trail Dash beside Google Maps, Android Auto in split screen.</p></div>
 </div></section>
 <nav class="subnav" aria-label="On this page"><div class="wrap"><a href="#does">What it does</a><a href="#trips">Real trips</a><a href="#beta">What&rsquo;s Beta</a><a href="#questions">Questions</a><a href="start.html#app">Set it up</a></div></nav>
-<section class="band" id="does"><div class="wrap"><h2>What it does for you</h2>%s</div></section>
+<section class="band" id="does"><div class="wrap"><h2>What it does for you</h2><p class="muted">Each feature says what it needs. Green works with just your phone and Trail Dash.</p>%s</div></section>
 <section class="band paper" id="trips"><div class="wrap"><h2>Built for real trips</h2><p class="lead">A few of the moments Trail Dash is made for.</p>@@EXAMPLES@@</div></section>
 <section class="band"><div class="wrap split">
 <div><h2>More than one vehicle</h2><p>Set up each vehicle once. After that, Trail Dash knows which one you&rsquo;re in as soon as its adapter or Bluetooth connects, and shows that vehicle&rsquo;s readings, trips and records.</p>
@@ -620,7 +655,7 @@ trail = ("""
 <div id="questions"><h2>Questions?</h2><p><a href="support.html">Help</a> answers the common ones. Or write to us any time, or use Report a problem in the app.</p>%s</div></div></section>
 <section class="band paper glossband"><div class="wrap">@@TDGLOSS@@</div></section>
 """) % (app_icon('appicon', 't'), PHONE,
-       ('<div class="group" id="road">On the road</div>' + feats([('gauge', 'See what your engine is doing', 'Live readings like coolant temperature and battery voltage, and check-engine codes explained in plain words. Needs a Bluetooth OBD2 adapter.'), ('tilt', 'Know before it gets too steep', 'Shows how far you&rsquo;re leaning side to side and nose up or down, and warns you early. If you roll over, it can call for help unless you cancel.'), ('auto', 'On your car&rsquo;s screen', 'Works with Android Auto, side by side with Google Maps, and can show your next turn.'), ('trigger', 'Let it watch for you', 'Pick something to watch (a reading, a radio call, or a device turning on) and what should happen: a warning, a switch, or another app task. Example: warn me about ice near freezing.')])
+       ('<div class="group" id="road">On the road</div>' + feats([('gauge', 'See what your engine is doing', 'Live readings like coolant temperature and battery voltage, and check-engine codes explained in plain words.'), ('tilt', 'Know before it gets too steep', 'Shows how far you&rsquo;re leaning side to side and nose up or down, and warns you early. If you roll over, it can call for help unless you cancel.'), ('auto', 'On your car&rsquo;s screen', 'Works with Android Auto, side by side with Google Maps, and can show your next turn.'), ('trigger', 'Let it watch for you', 'Pick something to watch (a reading, a radio call, or a device turning on) and what should happen: a warning, a switch, or another app task. Example: warn me about ice near freezing.')])
         + '<div class="group" id="offgrid">Off the grid</div>' + feats([('map', 'Maps that work offline', 'Trails, public land, campsites, weather alerts, wildfires, river levels, road conditions and cameras, even with no signal once downloaded.'), ('radio', 'Your radio, from your phone', 'Tune and set up ham and GMRS two-way radios, find repeaters you can reach, and send email or your position by radio where phones don&rsquo;t work.'), ('detector', 'Add a Dash Detector', 'A small add-on radio running our firmware. It warns you about trackers and strangers near camp, and lets your group text with no cell signal.')])
         + '<div class="group" id="camp">At camp and in the glovebox</div>' + feats([('power', 'Camp power at a glance', 'Battery and solar, Starlink, power switches, dash cams, and fridge, propane and tire sensors in one place.'), ('glove', 'Your papers in one safe place', 'The Glovebox keeps registration, insurance and photos locked on your phone, with emergency contacts and safety-recall checks for your vehicle.')])),
        copyrow())
@@ -667,7 +702,7 @@ detector = detector.replace("@@BOARDS@@", FLASHER + "#boards").replace("@@SETUPS
 # What it does, grouped by situation (novice flow, owner 2026-12-06 8:58 AM): the old "What it watches for"
 # and "What you can do with it" lists, all 16 items kept.
 detector = detector.replace("@@DOES@@", """<section class="band" id="does"><div class="wrap"><h2>What it does</h2>
-<p class="muted">Beta means it works but is still being tested. What it hears goes only to your phone and stays there.</p>%s</div></section>""" % (
+<p class="muted">Everything here needs a Dash Detector and Trail Dash on your phone; extra needs are marked. Beta means it works but is still being tested. What it hears goes only to your phone and stays there.</p>%s</div></section>""" % (
     '<div class="group" id="camp">At camp</div>' + feats([
            ('campwatch', 'Strangers near camp', 'A phone that isn&rsquo;t part of your group comes close.'),
            ('map', 'Drones and hidden cameras', 'Drones overhead and wireless cameras nearby.'),

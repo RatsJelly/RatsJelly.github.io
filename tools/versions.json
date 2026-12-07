@@ -7132,5 +7132,119 @@
 "2026-12-06",
 "Build",
 "Compile fix"
+],
+[
+"v0.0.145b",
+"2026-12-06",
+"Improvement",
+"After the phone refreshed a detector's pairing, the next request now says the phone refreshed it, not that the detector…"
+],
+[
+"v0.0.146b",
+"2026-12-06",
+"Improvement",
+"Lower background battery use"
+],
+[
+"v0.0.147b",
+"2026-12-06",
+"Improvement",
+"Lower background battery use"
+],
+[
+"v0.0.148b",
+"2026-12-06",
+"Improvement",
+"Cleaner Radio Scan card"
+],
+[
+"v0.0.149b",
+"2026-12-06",
+"Fix",
+"Scan and tile fixes, shipped in 0.0.150b"
+],
+[
+"v0.0.150b",
+"2026-12-06",
+"Improvement",
+"OBD2 check slows with the truck off"
+],
+[
+"A0.01",
+"2026-12-06",
+"Improvement",
+"New version names"
+],
+[
+"A0.02",
+"2026-12-06",
+"Improvement",
+"Idle battery savings while parked"
+],
+[
+"A0.03",
+"2026-12-06",
+"Build",
+"Build fix for A0.02"
+],
+[
+"A0.04",
+"2026-12-06",
+"Fix",
+"New-style detector versions are read correctly"
+],
+[
+"A0.05",
+"2026-12-06",
+"Improvement",
+"Sub-GHz card shows what was heard first"
+],
+[
+"A0.06",
+"2026-12-06",
+"Fix",
+"Sub-GHz card shows active bands"
+],
+[
+"A0.07",
+"2026-12-06",
+"Improvement",
+"Copy all OBD2 readings"
+],
+[
+"A0.08",
+"2026-12-06",
+"Improvement",
+"Sub-GHz Heard list kept on the phone"
+],
+[
+"A0.09",
+"2026-12-06",
+"Feature",
+"Weather sensors and IR remotes named in the Heard list"
+],
+[
+"A0.10",
+"2026-12-06",
+"Fix",
+"Your own detectors no longer show as finds"
+],
+[
+"A0.11",
+"2026-12-06",
+"Fix",
+"Tidier Radio tab"
+],
+[
+"A0.12",
+"2026-12-06",
+"Fix",
+"MeshCore messages tidied"
+],
+[
+"A0.13",
+"2026-12-06",
+"Fix",
+"Heard rows open a details card"
 ]
 ]

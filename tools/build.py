@@ -9,7 +9,7 @@ the last number rolls over at 99 (0.0.99b -> 0.1.0b). Every site version before 
 import math, os, html, json, re
 import versions_page, review
 
-SITE_VERSION = "W0.09"
+SITE_VERSION = "W0.10"
 # Set True once rockcatlabs.com is bought and verified in GitHub: writes the CNAME file for the custom domain.
 USE_DOMAIN = True
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -528,6 +528,13 @@ NEEDS = {
     "SOS": ["LoRa board"],
     "Use several together": ["Two or more Dash Detectors"],
     "Alerts over Starlink": ["Starlink"],
+    # Trail Dash page, "Built for real trips" (owner 2026-12-06 5:13 PM "add the badges for the gear you need for this as well")
+    "An icy morning": ["OBD2 adapter"],
+    "A steep, loaded climb": ["FREE:Pitch and roll work with just your phone", "OBD2 adapter for coolant and voltage"],
+    "No cell signal": ["FREE:Offline maps work with just your phone", "Dash Detector for texting"],
+    "The daily drive": ["A car with Android Auto", "OBD2 adapter for gauges"],
+    "A night at camp": ["Dash Detector"],
+    "A recall notice": [FREE],
     # Radios page
     "Radio control": ["Supported radio"],
     "Programming (CHIRP)": ["Supported radio"],
@@ -541,7 +548,7 @@ NEEDS = {
 def need_chips(title):
     n = NEEDS.get(title.split("<span")[0].strip())
     if not n: return ""
-    return '<p class="fneeds">' + "".join('<span class="free">Works with just your phone</span>' if x == FREE else '<span>Needs: %s</span>' % x for x in n) + '</p>'
+    return '<p class="fneeds">' + "".join('<span class="free">Works with just your phone</span>' if x == FREE else '<span class="free">%s</span>' % x[5:] if x.startswith("FREE:") else '<span>Needs: %s</span>' % x for x in n) + '</p>'
 
 def feats(items):
     # an item may carry a 4th part: extra HTML under the text (e.g. a Supported radios dropdown)
@@ -638,7 +645,7 @@ trail = ("""
 </div></section>
 <nav class="subnav" aria-label="On this page"><div class="wrap"><a href="#does">What it does</a><a href="#trips">Real trips</a><a href="#beta">What&rsquo;s Beta</a><a href="#questions">Questions</a><a href="start.html#app">Set it up</a></div></nav>
 <section class="band" id="does"><div class="wrap"><h2>What it does for you</h2><p class="muted">Each feature says what it needs. Green works with just your phone and Trail Dash.</p>%s</div></section>
-<section class="band paper" id="trips"><div class="wrap"><h2>Built for real trips</h2><p class="lead">A few of the moments Trail Dash is made for.</p>@@EXAMPLES@@</div></section>
+<section class="band paper" id="trips"><div class="wrap"><h2>Built for real trips</h2><p class="lead">A few of the moments Trail Dash is made for, and the gear each one needs.</p>@@EXAMPLES@@</div></section>
 <section class="band"><div class="wrap split">
 <div><h2>More than one vehicle</h2><p>Set up each vehicle once. After that, Trail Dash knows which one you&rsquo;re in as soon as its adapter or Bluetooth connects, and shows that vehicle&rsquo;s readings, trips and records.</p>
 <p>Nothing to mount or wire: just your phone and a small Bluetooth OBD2 adapter that plugs in under the dash. Most adapters labelled &ldquo;ELM327&rdquo; work.</p>

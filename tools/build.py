@@ -9,7 +9,7 @@ the last number rolls over at 99 (0.0.99b -> 0.1.0b). Every site version before 
 import math, os, html, json, re
 import versions_page, review
 
-SITE_VERSION = "W0.13"
+SITE_VERSION = "W0.14"
 # Set True once rockcatlabs.com is bought and verified in GitHub: writes the CNAME file for the custom domain.
 USE_DOMAIN = True
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -461,7 +461,7 @@ PAGES = [("trail-dash.html", "Trail Dash"), ("detector.html", "Dash Detector"), 
 # Trail Dash, Dash Detector, Get started, Help. Radios, Installer, About and Privacy live in the footer
 # (Privacy left the top menu on 2026-12-05 9:01 PM). Get started is styled as the menu's button.
 NAV = PAGES[:4]
-FOOTNAV = [("start.html", "Get started"), ("https://rockcatlabs.com/trail-dash/", "Installer"), ("radios.html", "Tested radios"), ("support.html", "Help"), ("versions.html", "About")]
+FOOTNAV = [("https://rockcatlabs.com/trail-dash/", "Installer"), ("radios.html", "Tested radios"), ("support.html", "Help"), ("versions.html", "About")]
 
 SITE = "https://rockcatlabs.com/"
 def meta(fname, title, desc):

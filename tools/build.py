@@ -9,7 +9,7 @@ the last number rolls over at 99 (0.0.99b -> 0.1.0b). Every site version before 
 import math, os, html, json, re
 import versions_page, review
 
-SITE_VERSION = "W0.12"
+SITE_VERSION = "W0.13"
 # Set True once rockcatlabs.com is bought and verified in GitHub: writes the CNAME file for the custom domain.
 USE_DOMAIN = True
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -406,7 +406,7 @@ CSS += (".totop{position:fixed;right:20px;bottom:20px;z-index:50;display:inline-
 
 # Novice flow (owner, 2026-12-06 8:58 AM; mockup "Rockcat Labs website: easier flow mockup")
 CSS += """
-nav{align-items:center}nav a.navcta{background:var(--tan);color:var(--night);font-weight:600;margin-left:6px;padding:10px 16px}nav a.navcta:hover{color:var(--night);opacity:.9}nav a.navcta[aria-current]{box-shadow:none}
+nav{align-items:center}nav a.navcta{background:none;color:var(--tan);font-weight:500;margin-left:6px;padding:9px 14px;border:1px solid rgba(232,208,166,.55)}nav a.navcta:hover{color:var(--tan);border-color:var(--tan);box-shadow:none}nav a.navcta[aria-current]{box-shadow:none}
 .chips{display:flex;flex-wrap:wrap;gap:6px 8px;margin-top:20px}.chips span{font-size:13.5px;padding:5px 12px;border-radius:99px;background:var(--paper);color:var(--muted)}
 .paths{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:14px;margin-top:22px}
 .path{display:flex;flex-direction:column;gap:8px;background:#fff;border:1.5px solid var(--line);border-radius:14px;padding:20px;text-decoration:none;color:var(--ink);transition:border-color .15s}

@@ -9,7 +9,7 @@ the last number rolls over at 99 (0.0.99b -> 0.1.0b). Every site version before 
 import math, os, html, json, re
 import versions_page, review
 
-SITE_VERSION = "W0.18"
+SITE_VERSION = "W0.19"
 # Set True once rockcatlabs.com is bought and verified in GitHub: writes the CNAME file for the custom domain.
 USE_DOMAIN = True
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -521,6 +521,7 @@ NEEDS = {
     "On your car&rsquo;s screen": ["A car with Android Auto"],
     "Your radio, from your phone": ["Ham or GMRS radio"],
     "Let it watch for you": [FREE],
+    "People": ["A Meshtastic or MeshCore radio, or a Dash Detector on a LoRa board"],
     "Camp power at a glance": ["Your own camp gear"],
     "Maps that work offline": [FREE],
     "Your papers in one safe place": [FREE],
@@ -665,8 +666,8 @@ trail = ("""
 <div id="questions"><h2>Questions?</h2><p><a href="support.html">Help</a> answers the common ones. Or write to us any time, or use Report a problem in the app.</p>%s</div></div></section>
 <section class="band paper glossband"><div class="wrap">@@TDGLOSS@@</div></section>
 """) % (app_icon('appicon', 't'), PHONE,
-       ('<div class="group" id="road">On the road</div>' + feats([('gauge', 'See what your engine is doing', 'Live readings like coolant temperature and battery voltage, and check-engine codes explained in plain words.'), ('tilt', 'Know before it gets too steep', 'Shows how far you&rsquo;re leaning side to side and nose up or down, and warns you early. If you roll over, it can call for help unless you cancel.'), ('auto', 'On your car&rsquo;s screen', 'Works with Android Auto, side by side with Google Maps, and can show your next turn.'), ('trigger', 'Let it watch for you', 'Pick something to watch (a reading, a radio call, or a device turning on) and what should happen: a warning, a switch, or another app task. Example: warn me about ice near freezing.')])
-        + '<div class="group" id="offgrid">Off the grid</div>' + feats([('map', 'Maps that work offline', 'Trails, public land, campsites, weather alerts, wildfires, river levels, road conditions and cameras, even with no signal once downloaded.'), ('radio', 'Your radio, from your phone', 'Tune and set up ham and GMRS two-way radios, find repeaters you can reach, and send email or your position by radio where phones don&rsquo;t work.'), ('detector', 'Add a Dash Detector', 'A small add-on radio running our firmware. It warns you about trackers and strangers near camp, and lets your group text with no cell signal.')])
+       ('<div class="group" id="road">On the road</div>' + feats([('gauge', 'See what your engine is doing', 'Live readings like coolant temperature and battery voltage, and check-engine codes explained in plain words.'), ('tilt', 'Know before it gets too steep', 'Shows how far you&rsquo;re leaning side to side and nose up or down, and warns you early. If you roll over, it can call for help unless you cancel.'), ('auto', 'On your car&rsquo;s screen', 'Works with Android Auto, side by side with Google Maps, and can show your next turn.'), ('trigger', 'Let it watch for you', 'Pick something to watch (a reading, a radio call, a message from a contact, or a device turning on) and what should happen: a warning, a switch, or another app task. Example: warn me about ice near freezing.')])
+        + '<div class="group" id="offgrid">Off the grid</div>' + feats([('map', 'Maps that work offline', 'Trails, public land, campsites, weather alerts, wildfires, river levels, road conditions and cameras, even with no signal once downloaded.'), ('people', 'People', 'Your contacts list. Keeps your Meshtastic and MeshCore direct messages and the names and call signs you link to each person, encrypted on your phone.'), ('radio', 'Your radio, from your phone', 'Tune and set up ham and GMRS two-way radios, find repeaters you can reach, and send email or your position by radio where phones don&rsquo;t work.'), ('detector', 'Add a Dash Detector', 'A small add-on radio running our firmware. It warns you about trackers and strangers near camp, and lets your group text with no cell signal.')])
         + '<div class="group" id="camp">At camp and in the glovebox</div>' + feats([('power', 'Camp power at a glance', 'Battery and solar, Starlink, power switches, dash cams, and fridge, propane and tire sensors in one place.'), ('glove', 'Your papers in one safe place', 'The Glovebox keeps registration, insurance and photos locked on your phone, with emergency contacts and safety-recall checks for your vehicle.')])),
        copyrow())
 trail = trail.replace("@@TDGLOSS@@", glossary([
@@ -1008,6 +1009,20 @@ FAVICON = ('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200"><rect 
 NOT_FOUND = """<section class="band" style="min-height:50vh"><div class="wrap"><h1>Off the map</h1>
 <p class="lead">That page isn't here. Try the <a href="index.html">home page</a> or <a href="support.html">support</a>.</p></div></section>"""
 
+
+# Open-source credits (APP hand-off claude/credits-debuglog-handoff.md, app A0.26; owner 9:43 PM picked "New Credits list on About")
+CREDITS_LIST = [
+    ("CHIRP", "Radio programming (Android port)", "GNU GPL v3", "https://www.chirpmyradio.com/"),
+    ("OkHttp", "Network requests", "Apache 2.0", "https://square.github.io/okhttp"),
+    ("ZXing", "QR codes", "Apache 2.0", "https://github.com/zxing/zxing"),
+    ("NimBLE-Arduino 2.5.2", "The Detector&rsquo;s Bluetooth", "Apache 2.0", "https://github.com/h2zero/NimBLE-Arduino"),
+    ("LovyanGFX 1.3.0", "The Detector&rsquo;s screens", "FreeBSD (BSD-2)", "https://github.com/lovyan03/LovyanGFX"),
+    ("Arduino core for ESP32", "The Detector&rsquo;s firmware base", "LGPL-2.1", "https://github.com/espressif/arduino-esp32"),
+]
+CREDITS = ('<section class="band paper" id="credits"><div class="wrap"><h2>Open-source credits</h2>'
+    '<p class="muted">Trail Dash and the Dash Detector are built with these open-source projects. Thank you to everyone who makes them. Each is used under its own licence, and the app lists them all in its credits.</p>'
+    '<ul class="creds">' + "".join('<li><a href="%s">%s</a>: %s. %s.</li>' % (u, n, w, l) for n, w, l, u in CREDITS_LIST) + '</ul></div></section>')
+
 def _pages(vbody, vjs):
     return {
         "index.html": shell("index.html", "Rockcat Labs", "Rockcat Labs makes Trail Dash, a vehicle dashboard for daily driving, off-roading, and camping, and the Dash Detector.", home),
@@ -1017,7 +1032,7 @@ def _pages(vbody, vjs):
         "start.html": shell("start.html", "Get started · Rockcat Labs", "Set up Trail Dash and the Dash Detector, step by step.", start, start_js),
         "support.html": shell("support.html", "Help · Rockcat Labs", "Help and contact for Trail Dash and the Dash Detector.", support, support_js),
         "privacy.html": shell("privacy.html", "Privacy Policy · Trail Dash", "The Trail Dash privacy policy.", policy()),
-        "versions.html": shell("versions.html", "About · Rockcat Labs", "The story so far: how Trail Dash was built, version by version.", vbody, vjs),
+        "versions.html": shell("versions.html", "About · Rockcat Labs", "The story so far: how Trail Dash was built, version by version.", vbody + CREDITS, vjs),
         "404.html": shell("404.html", "Not found · Rockcat Labs", "Page not found.", NOT_FOUND, base='<base href="/">'),
     }
 

@@ -9,7 +9,7 @@ the last number rolls over at 99 (0.0.99b -> 0.1.0b). Every site version before 
 import math, os, html, json, re
 import versions_page, review
 
-SITE_VERSION = "W0.11"
+SITE_VERSION = "W0.12"
 # Set True once rockcatlabs.com is bought and verified in GitHub: writes the CNAME file for the custom domain.
 USE_DOMAIN = True
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -208,6 +208,8 @@ ICONS = {
   'mesh': ic('<circle cx="16" cy="16" r="3"/><circle cx="16" cy="5.5" r="2.5"/><circle cx="6.5" cy="25" r="2.5"/><circle cx="25.5" cy="25" r="2.5"/><path d="M16 13 V8 M13.6 17.9 L8.4 23.1 M18.4 17.9 L23.6 23.1"/>'),
   'sos': ic('<rect x="2.5" y="8" width="27" height="16" rx="3"/><path stroke-width="1.9" d="M10.6 12.9 C10 12.3 9.3 12 8.4 12 C7.1 12 6.3 12.8 6.3 13.9 C6.3 16.5 10.9 15.4 10.9 18.1 C10.9 19.3 10 20 8.6 20 C7.6 20 6.6 19.6 6 19 M25.6 12.9 C25 12.3 24.3 12 23.4 12 C22.1 12 21.3 12.8 21.3 13.9 C21.3 16.5 25.9 15.4 25.9 18.1 C25.9 19.3 25 20 23.6 20 C22.6 20 21.6 19.6 21 19"/><ellipse cx="16" cy="16" rx="2.7" ry="4" stroke-width="1.9"/>'),
   'wifijam': ic('<path d="M1.06 13.47 L1.03 12.79 L1.06 12.14 L1.17 11.54 L1.39 11.02 L1.72 10.61 L2.15 10.31 L2.69 10.13 L3.29 10.06 L3.95 10.09 L4.62 10.17 L5.28 10.27 L5.90 10.36 L6.46 10.40 L6.96 10.35 L7.39 10.19 L7.75 9.92 L8.07 9.52 L8.34 9.03 L8.61 8.46 L8.88 7.85 L9.17 7.24 L9.51 6.68 L9.89 6.21 L10.33 5.86 L10.82 5.65 L11.34 5.60 L11.90 5.70 L12.46 5.93 L13.02 6.26 L13.58 6.65 L14.10 7.06 L14.61 7.43 L15.09 7.74 L15.55 7.93 L16.00 8.00 L16.45 7.93 L16.91 7.74 L17.39 7.43 L17.90 7.06 L18.42 6.65 L18.98 6.26 L19.54 5.93 L20.10 5.70 L20.66 5.60 L21.18 5.65 L21.67 5.86 L22.11 6.21 L22.49 6.68 L22.83 7.24 L23.12 7.85 L23.39 8.46 L23.66 9.03 L23.93 9.52 L24.25 9.92 L24.61 10.19 L25.04 10.35 L25.54 10.40 L26.10 10.36 L26.72 10.27 L27.38 10.17 L28.05 10.09 L28.71 10.06 L29.31 10.13 L29.85 10.31 L30.28 10.61 L30.61 11.02 L30.83 11.54 L30.94 12.14 L30.97 12.79 L30.94 13.47"/><path d="M5.66 17.32 L5.66 16.88 L5.69 16.43 L5.76 16.01 L5.86 15.61 L6.02 15.25 L6.23 14.93 L6.49 14.66 L6.79 14.45 L7.14 14.31 L7.53 14.21 L7.94 14.18 L8.37 14.19 L8.81 14.23 L9.25 14.31 L9.68 14.40 L10.10 14.49 L10.49 14.57 L10.87 14.62 L11.21 14.64 L11.53 14.61 L11.83 14.54 L12.10 14.40 L12.37 14.22 L12.62 13.98 L12.87 13.70 L13.12 13.39 L13.38 13.05 L13.66 12.71 L13.94 12.36 L14.25 12.05 L14.58 11.76 L14.92 11.52 L15.27 11.35 L15.63 11.24 L16.00 11.20 L16.37 11.24 L16.73 11.35 L17.08 11.52 L17.42 11.76 L17.75 12.05 L18.06 12.36 L18.34 12.71 L18.62 13.05 L18.88 13.39 L19.13 13.70 L19.38 13.98 L19.63 14.22 L19.90 14.40 L20.17 14.54 L20.47 14.61 L20.79 14.64 L21.13 14.62 L21.51 14.57 L21.90 14.49 L22.32 14.40 L22.75 14.31 L23.19 14.23 L23.63 14.19 L24.06 14.18 L24.47 14.21 L24.86 14.31 L25.21 14.45 L25.51 14.66 L25.77 14.93 L25.98 15.25 L26.14 15.61 L26.24 16.01 L26.31 16.43 L26.34 16.88 L26.34 17.32"/><path d="M10.25 21.18 L10.27 20.94 L10.29 20.70 L10.32 20.46 L10.37 20.23 L10.43 20.00 L10.51 19.78 L10.61 19.57 L10.72 19.38 L10.85 19.20 L11.00 19.04 L11.16 18.90 L11.33 18.78 L11.52 18.68 L11.73 18.60 L11.94 18.54 L12.16 18.51 L12.39 18.50 L12.62 18.50 L12.85 18.53 L13.09 18.57 L13.32 18.63 L13.55 18.70 L13.77 18.79 L14.00 18.88 L14.21 18.97 L14.42 19.06 L14.62 19.16 L14.81 19.25 L15.00 19.34 L15.17 19.41 L15.35 19.48 L15.52 19.53 L15.68 19.57 L15.84 19.59 L16.00 19.60 L16.16 19.59 L16.32 19.57 L16.48 19.53 L16.65 19.48 L16.83 19.41 L17.00 19.34 L17.19 19.25 L17.38 19.16 L17.58 19.06 L17.79 18.97 L18.00 18.88 L18.23 18.79 L18.45 18.70 L18.68 18.63 L18.91 18.57 L19.15 18.53 L19.38 18.50 L19.61 18.50 L19.84 18.51 L20.06 18.54 L20.27 18.60 L20.48 18.68 L20.67 18.78 L20.84 18.90 L21.00 19.04 L21.15 19.20 L21.28 19.38 L21.39 19.57 L21.49 19.78 L21.57 20.00 L21.63 20.23 L21.68 20.46 L21.71 20.70 L21.73 20.94 L21.75 21.18"/><circle cx="16" cy="26" r="1.7" fill="currentColor"/>'),
+  # fob: key fob with signal arcs, drawn for Rockcat Labs (W0.12); used on detector.html "Key fobs, remotes and sensors"
+  'fob': ic('<rect x="5" y="10" width="12" height="18" rx="5"/><circle cx="11" cy="6" r="3"/><circle cx="11" cy="16" r="1.8"/><circle cx="11" cy="22" r="1.8"/><path d="M21 12 C23 14 23 18 21 20"/><path d="M25 9 C28 13 28 19 25 23"/>'),
   'cardsig': ic('<rect x="3" y="8" width="20" height="14" rx="2"/><path d="M3 12 H23"/><path d="M7 18 H12"/><path d="M26 10 C28 12 28 16 26 18"/><path d="M29 7 C32 11 32 17 29 21"/>'),
   'camsig': ic('<path d="M16 3 L26 7 V15 C26 21.5 21.8 26.5 16 29 C10.2 26.5 6 21.5 6 15 V7 Z"/><path stroke-width="1.7" d="M16 10.5 L17.6 13.9 L21.3 14.3 L18.5 16.8 L19.3 20.4 L16 18.6 L12.7 20.4 L13.5 16.8 L10.7 14.3 L14.4 13.9 Z"/>'),
   'pin': ic('<path d="M16 29 C16 29 7 20 7 13 A9 9 0 0 1 25 13 C25 20 16 29 16 29 Z"/><path d="M16 8.5 V14"/><path d="M16 18 V18.01"/><path d="M4 6 L7 8 M28 6 L25 8"/>'),
@@ -528,6 +530,7 @@ NEEDS = {
     "SOS": ["LoRa board"],
     "Use several together": ["Two or more Dash Detectors"],
     "Alerts over Starlink": ["Starlink"],
+    "Key fobs, remotes and sensors": ["LilyGO T-Embed CC1101 board"],
     # Trail Dash page, "Built for real trips" (owner 2026-12-06 5:13 PM "add the badges for the gear you need for this as well")
     "An icy morning": ["OBD2 adapter"],
     "A steep, loaded climb": ["FREE:Pitch and roll work with just your phone", "OBD2 adapter for coolant and voltage"],
@@ -707,7 +710,7 @@ detector = ("""
 BETA = '<span class="pill" style="margin:0 0 0 8px;vertical-align:middle;font-size:11px">Beta</span>'
 detector = detector.replace("@@BOARDS@@", FLASHER + "#boards").replace("@@SETUPS@@", FLASHER + "#setups")
 # What it does, grouped by situation (novice flow, owner 2026-12-06 8:58 AM): the old "What it watches for"
-# and "What you can do with it" lists, all 16 items kept.
+# and "What you can do with it" lists, all 16 items kept; W0.12 adds key fobs, remotes and sensors (owner 5:36 PM).
 detector = detector.replace("@@DOES@@", """<section class="band" id="does"><div class="wrap"><h2>What it does</h2>
 <p class="muted">Everything here needs a Dash Detector and Trail Dash on your phone; extra needs are marked. Beta means it works but is still being tested. What it hears goes only to your phone and stays there.</p>%s</div></section>""" % (
     '<div class="group" id="camp">At camp</div>' + feats([
@@ -717,6 +720,7 @@ detector = detector.replace("@@DOES@@", """<section class="band" id="does"><div 
            ('shield', 'Use several together' + BETA, 'Your Dash Detectors share alerts and guard camp together.')])
     + '<div class="group" id="road">On the road</div>' + feats([
            ('pin', 'Trackers that follow you', 'Tags like AirTags that keep showing up wherever you go.'),
+           ('fob', 'Key fobs, remotes and sensors' + BETA, 'Names key fobs, weather and tire sensors and remotes it hears, and shows them on the map.'),
            ('cardsig', 'Card skimmers', 'Hidden Bluetooth readers in gas pumps.'),
            ('camsig', 'Police and surveillance gear', 'Known patrol and surveillance radio signals.'),
            ('wifijam', 'Wi-Fi tricks and jamming', 'Fake hotspots and phones knocked off Wi-Fi.'),

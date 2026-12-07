@@ -9,7 +9,7 @@ the last number rolls over at 99 (0.0.99b -> 0.1.0b). Every site version before 
 import math, os, html, json, re
 import versions_page, review
 
-SITE_VERSION = "W0.14"
+SITE_VERSION = "W0.15"
 # Set True once rockcatlabs.com is bought and verified in GitHub: writes the CNAME file for the custom domain.
 USE_DOMAIN = True
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -417,7 +417,7 @@ nav{align-items:center}nav a.navcta{background:none;color:var(--tan);font-weight
 .setup .need{font-size:14px;font-weight:650;color:var(--ink);margin-top:2px}.setup ul{margin:0;padding-left:18px;color:var(--muted);font-size:15px}.setup .btn{margin-top:auto;justify-content:center}
 .night .steps li::before{background:var(--tan);color:var(--night)}.night .steps b{color:var(--nightink)}.night .steps span{color:var(--nightmuted)}
 .qa{display:flex;flex-wrap:wrap;gap:28px 48px}.qa>div:first-child{flex:1 1 260px}.qa>div:last-child{flex:2 1 480px}
-.inshort{background:var(--paper);border-radius:14px;padding:16px 20px;margin:18px 0 0;max-width:60ch}.inshort b{font-size:15px}.inshort ul{margin:6px 0 0;padding-left:18px;color:var(--muted);font-size:15.5px}.inshort li{margin:2px 0}
+.btns.fill{display:flex;max-width:60ch}.btns.fill .btn{flex:1;justify-content:center;text-align:center;white-space:nowrap;padding-left:12px;padding-right:12px}.inshort{background:var(--paper);border-radius:14px;padding:16px 20px;margin:18px 0 0;max-width:60ch}.inshort b{font-size:15px}.inshort ul{margin:6px 0 0;padding-left:18px;color:var(--muted);font-size:15.5px}.inshort li{margin:2px 0}
 .subnav a:first-child{padding-left:0}.subnav{display:block;border-bottom:1px solid var(--line);background:#fff;padding:0 max(5vw,20px)}.subnav .wrap{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}.subnav .wrap::-webkit-scrollbar{display:none}
 .subnav a{flex:none;padding:13px 12px;font-size:15px;font-weight:600;color:var(--muted);text-decoration:none}.subnav a:hover{color:var(--ink);box-shadow:inset 0 -2px 0 var(--accent)}
 .group{font-size:14px;font-weight:650;color:var(--accent);margin:30px 0 14px;padding-top:14px;border-top:1px solid var(--line)}.group:first-of-type{margin-top:18px}
@@ -689,7 +689,7 @@ detector = ("""
 <div class="rise"><div class="eyebrow">Add-on for Trail Dash</div><h1>Dash Detector</h1><p class="lead">A small radio board you leave in your vehicle. It watches for trouble and tells your phone.</p>
 <p><span class="pill red">Coming soon</span><span class="pill">DIY Add-on</span></p>
 <div class="inshort"><b>In short</b><ul><li>Warns you about trackers that follow you and strangers near camp</li><li>Lets your group text with no cell signal</li><li>Works with Trail Dash; what it hears stays on your phone</li></ul></div>
-<div class="btns"><a class="btn solid" href="start.html#detector">Get started</a><a class="btn" href="%s">Open the installer</a></div></div>
+<div class="btns fill"><a class="btn solid" href="start.html#detector">Get started</a><a class="btn" href="%s">Open the installer</a></div></div>
 <div class="device">%s</div></div></section>
 <nav class="subnav" aria-label="On this page"><div class="wrap"><a href="#does">What it does</a><a href="#need">What you need</a><a href="#use">Using it</a><a href="#words">Words you&rsquo;ll see</a><a href="start.html#detector">Set it up</a></div></nav>
 @@DOES@@

@@ -7246,5 +7246,95 @@
 "2026-12-06",
 "Fix",
 "Heard rows open a details card"
+],
+[
+"A0.14",
+"2026-12-06",
+"Improvement",
+"Sub-GHz finds shown on the map and one alerts slider"
+],
+[
+"A0.15",
+"2026-12-06",
+"Improvement",
+"Trackers that change address keep one name"
+],
+[
+"A0.16",
+"2026-12-06",
+"Fix",
+"More reliable tracker linking"
+],
+[
+"A0.17",
+"2026-12-06",
+"Improvement",
+"Logbook buttons open the add forms directly"
+],
+[
+"A0.18",
+"2026-12-06",
+"Feature",
+"People: contacts list with past chats and radio contacts"
+],
+[
+"A0.19",
+"2026-12-06",
+"Fix",
+"More saved keys and passwords encrypted"
+],
+[
+"A0.20",
+"2026-12-06",
+"Fix",
+"Extra detectors link on demand; People data encrypted"
+],
+[
+"A0.21",
+"2026-12-06",
+"Feature",
+"A message from a contact can trigger an automation"
+],
+[
+"A0.22",
+"2026-12-06",
+"Fix",
+"MeshCore radios with custom names are found"
+],
+[
+"A0.23",
+"2026-12-06",
+"Improvement",
+"Cloud backup turned off"
+],
+[
+"A0.24",
+"2026-12-06",
+"Feature",
+"People button in Detector Messages"
+],
+[
+"A0.25",
+"2026-12-06",
+"Fix",
+"Scan card shows busy channels"
+],
+[
+"A0.26",
+"2026-12-06",
+"Feature",
+"Email the debug log to support"
+],
+[
+"A0.27",
+"2026-12-06",
+"Fix",
+"Detector Messages header tidied"
+],
+[
+"A0.28",
+"2026-12-06",
+"Fix",
+"OBD2 link stays up while parked"
 ]
 ]

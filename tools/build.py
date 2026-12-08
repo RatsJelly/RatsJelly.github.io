@@ -9,7 +9,7 @@ the last number rolls over at 99 (0.0.99b -> 0.1.0b). Every site version before 
 import math, os, html, json, re
 import versions_page, review
 
-SITE_VERSION = "W0.25"
+SITE_VERSION = "W0.26"
 # Set True once rockcatlabs.com is bought and verified in GitHub: writes the CNAME file for the custom domain.
 USE_DOMAIN = True
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -411,7 +411,7 @@ nav{align-items:center}nav a.navcta{background:none;color:var(--tan);font-weight
 .paths{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:14px;margin-top:22px}
 .path{display:flex;flex-direction:column;gap:8px;background:#fff;border:1.5px solid var(--line);border-radius:14px;padding:20px;text-decoration:none;color:var(--ink);transition:border-color .15s}
 .path:hover{border-color:var(--accent)}.path span.pneed{align-self:flex-start;font-size:12.5px;font-weight:600;line-height:1.3;padding:4px 10px;border-radius:99px;background:#F3E6CF;color:#3A2E22}.path .ic{color:var(--accent);width:30px;height:30px}.path b{font-size:18px;line-height:1.3;font-weight:650}.path span{font-size:15px;color:var(--muted);line-height:1.5}.path i{font-style:normal;margin-top:auto;padding-top:4px;font-size:15px;font-weight:600;color:var(--accent)}
-.setups{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:14px;margin-top:22px}
+.setups{display:grid;grid-template-columns:1fr;gap:14px;margin-top:22px}@media(min-width:700px){.setups{grid-template-columns:repeat(2,1fr)}}@media(min-width:1100px){.setups{grid-template-columns:repeat(4,1fr)}}
 .setup{display:flex;flex-direction:column;gap:10px;border:1.5px solid var(--line);border-radius:14px;padding:22px}.setup.main{border:2px solid var(--ink)}
 .setup .lvl{font-size:13px;font-weight:600;color:var(--accent)}.setup h3{font-size:21px;margin:0}.setup p{margin:0;color:var(--muted);font-size:15.5px}
 .setup .need{font-size:14px;font-weight:650;color:var(--ink);margin-top:2px}.setup ul{margin:0;padding-left:18px;color:var(--muted);font-size:15px}.setup .btn{margin-top:auto;justify-content:center}
@@ -621,6 +621,8 @@ home = ("""
 <div class="need">You need</div><ul><li>Everything in setup 1</li><li>A Bluetooth OBD2 adapter, a small plug for the port under your dash (search &ldquo;ELM327&rdquo;)</li></ul><a class="btn solid" href="start.html#app">Set up app + adapter</a></div>
 <div class="setup"><div class="lvl">3 &middot; Full kit</div><h3>Add a Dash Detector</h3><p>Adds tracker and camp alerts, and texting with no cell signal.</p>
 <div class="need">You need</div><ul><li>Everything in setup 1 or 2</li><li>A supported board (the Heltec V4 is our pick)</li><li>A computer with Chrome or Edge, once</li></ul><a class="btn" href="start.html#detector">Set up a Dash Detector</a></div>
+<div class="setup"><div class="lvl">4 &middot; Beyond</div><h3>Bring it all together</h3><p>Connect the rest of your gear and let Trail Dash act on what it sees.</p>
+<div class="need">You can add</div><ul><li>Batteries, solar and power switches</li><li>Dash cams, fridge, propane and tire sensors</li><li>Starlink, for alerts while you&rsquo;re away</li><li>Automations that warn you, flip a switch or start another app</li></ul><a class="btn" href="trail-dash.html#camp">See what connects</a></div>
 </div></div></section>
 <section class="band night"><div class="wrap">
 <h2>Getting set up takes three steps</h2>%s

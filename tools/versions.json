@@ -7336,5 +7336,59 @@
 "2026-12-06",
 "Fix",
 "OBD2 link stays up while parked"
+],
+[
+"A0.29",
+"2026-12-07",
+"Fix",
+"AirTags that change address keep their name"
+],
+[
+"A0.30",
+"2026-12-07",
+"Fix",
+"Faint trackers and own-router Wi-Fi no longer alert"
+],
+[
+"A0.31",
+"2026-12-07",
+"Fix",
+"Tracker matches can't silence a stranger's tag"
+],
+[
+"A0.32",
+"2026-12-07",
+"Feature",
+"Vehicle pins, left-behind detector finds and Never mark camp here"
+],
+[
+"A0.33",
+"2026-12-07",
+"Fix",
+"A device leaving its Wi-Fi isn't an attack"
+],
+[
+"A0.34",
+"2026-12-07",
+"Improvement",
+"Smarter OBD2 retries save battery"
+],
+[
+"A0.35",
+"2026-12-07",
+"Fix",
+"Access point dropping one device is logged only"
+],
+[
+"A0.36",
+"2026-12-07",
+"Fix",
+"Tilt alerts resume after a minute still"
+],
+[
+"A0.37",
+"2026-12-07",
+"Fix",
+"Seven-stop alert slider and steadier permission prompts"
 ]
 ]

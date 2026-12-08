@@ -9,7 +9,7 @@ the last number rolls over at 99 (0.0.99b -> 0.1.0b). Every site version before 
 import math, os, html, json, re
 import versions_page, review
 
-SITE_VERSION = "W0.29"
+SITE_VERSION = "W0.30"
 # Set True once rockcatlabs.com is bought and verified in GitHub: writes the CNAME file for the custom domain.
 USE_DOMAIN = True
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -443,10 +443,10 @@ NOTICE = '<div class="notice" role="note"><div class="wrap"><b>Coming soon.</b> 
 # OFFLINE: the owner took the site offline (Nov 29 2026). Every page shows a
 # "coming soon" placeholder except privacy.html, which Google Play needs.
 # Set to False and rebuild to bring the full site back.
-OFFLINE = True
+OFFLINE = False
 # PRIVACY_OFFLINE (owner, Dec 1 2026 5:37 PM): privacy.html also shows the placeholder until a firmer
 # Google Play release; Play doesn't need it yet. Only applies while OFFLINE.
-PRIVACY_OFFLINE = True
+PRIVACY_OFFLINE = False
 OFFLINE_BODY = """<section class="band"><div class="wrap" style="text-align:center;padding:88px 0 96px">
 <h1>Rockcat Labs</h1>
 <p class="lead" style="margin:14px auto 0;max-width:560px">Trail Dash and the Dash Detector are coming soon. The full website will return closer to launch.</p>

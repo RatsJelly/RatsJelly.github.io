@@ -9,7 +9,7 @@ the last number rolls over at 99 (0.0.99b -> 0.1.0b). Every site version before 
 import math, os, html, json, re
 import versions_page, review
 
-SITE_VERSION = "W0.27"
+SITE_VERSION = "W0.28"
 # Set True once rockcatlabs.com is bought and verified in GitHub: writes the CNAME file for the custom domain.
 USE_DOMAIN = True
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -645,7 +645,7 @@ trail = ("""
 <section class="band hero"><div class="wrap">
 <div class="rise">%s<h1 style="margin-top:24px">Trail Dash</h1><p class="lead">Your Android phone becomes a dash for your vehicle, on the road, off the grid and at camp.</p>
 <p><span class="pill">Android</span><span class="pill">Android Auto</span><span class="pill red">Coming soon to Google Play</span></p>
-<div class="inshort"><b>In short</b><ul><li>Engine readings, vehicle angle, offline maps and your radio on one screen</li><li>Warns you, or acts for you, when something you pick happens</li><li>A paid app with no ads, accounts or subscriptions; iPhone version in development</li></ul></div>
+<div class="inshort"><b>In short</b><ul><li>Shows your engine readings, and explains warning lights in plain words</li><li>Warns you before your vehicle leans too far</li><li>Maps that still work with no cell signal</li><li>Runs your two-way radio from your phone</li><li>Keeps your registration and insurance safe on your phone</li><li>Warns you, or does a task for you, when something you pick happens</li><li>Works on your car&rsquo;s screen with Android Auto</li><li>A paid app with no ads, accounts or subscriptions; iPhone version in development</li></ul></div>
 <div class="btns"><a class="btn solid" href="start.html#app">Get started</a></div></div>
 <div><div class="device">%s</div><p class="caption">Sample screen: Trail Dash beside Google Maps, Android Auto in split screen.</p></div>
 </div></section>
@@ -691,7 +691,7 @@ detector = ("""
 <section class="band hero"><div class="wrap">
 <div class="rise"><div class="eyebrow">Add-on for Trail Dash</div><h1 class="h1diy">Dash Detector <span class="pill diy">DIY Add-on</span></h1><p class="lead">A small radio board you leave in your vehicle. It watches for trouble and tells your phone.</p>
 <p><span class="pill red">Coming soon</span></p>
-<div class="inshort"><b>In short</b><ul><li>Warns you about trackers that follow you and strangers near camp</li><li>Spots card skimmers, drones, hidden cameras and Wi-Fi jamming</li><li>Names key fobs, remotes, and weather and tire sensors it hears (with the add-on radio)</li><li>Lets your group text with no cell signal, and sends an SOS with your position</li><li>Several Dash Detectors share alerts and guard camp together</li><li>Works with Trail Dash and updates itself over Bluetooth with signed updates</li><li>What it hears stays on your phone; your location goes out only when you choose</li></ul></div>
+<div class="inshort"><b>In short</b><ul><li>Warns you about trackers that follow you and strangers near camp</li><li>Spots gas-pump card skimmers, drones, hidden cameras and Wi-Fi blocking</li><li>Names key fobs, remotes and weather and tire sensors it hears (needs the LilyGO T-Embed board)</li><li>Lets your group text with no cell signal, and sends an SOS with your position</li><li>Several Dash Detectors share alerts and guard camp together</li><li>Works with Trail Dash and updates safely from your phone</li><li>What it hears stays on your phone; your location goes out only when you choose</li></ul></div>
 <div class="btns fill"><a class="btn solid" href="start.html#detector">Get started</a><a class="btn" href="%s">Open the installer</a></div></div>
 <div class="device">%s</div></div></section>
 <nav class="subnav" aria-label="On this page"><div class="wrap"><a href="#does">What it does</a><a href="#need">What you need</a><a href="#use">Using it</a><a href="#words">Words you&rsquo;ll see</a><a href="start.html#detector">Set it up</a></div></nav>

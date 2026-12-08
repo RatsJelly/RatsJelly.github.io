@@ -9,7 +9,7 @@ the last number rolls over at 99 (0.0.99b -> 0.1.0b). Every site version before 
 import math, os, html, json, re
 import versions_page, review
 
-SITE_VERSION = "W0.24"
+SITE_VERSION = "W0.25"
 # Set True once rockcatlabs.com is bought and verified in GitHub: writes the CNAME file for the custom domain.
 USE_DOMAIN = True
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -406,7 +406,7 @@ CSS += (".totop{position:fixed;right:20px;bottom:20px;z-index:50;display:inline-
 
 # Novice flow (owner, 2026-12-06 8:58 AM; mockup "Rockcat Labs website: easier flow mockup")
 CSS += """
-nav{align-items:center}nav a.navcta{background:none;color:var(--tan);font-weight:500;margin-left:6px;padding:9px 14px;border:1px solid rgba(232,208,166,.55)}nav a.navcta:hover{color:var(--tan);border-color:var(--tan);box-shadow:none}nav a.navcta[aria-current]{box-shadow:none}
+nav{align-items:center}nav a.navcta{background:none;color:var(--tan);font-weight:500}nav a.navcta:hover{color:var(--tan)}
 .chips{display:flex;flex-wrap:wrap;gap:6px 8px;margin-top:20px}.chips span{font-size:13.5px;padding:5px 12px;border-radius:99px;background:var(--paper);color:var(--muted)}
 .paths{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:14px;margin-top:22px}
 .path{display:flex;flex-direction:column;gap:8px;background:#fff;border:1.5px solid var(--line);border-radius:14px;padding:20px;text-decoration:none;color:var(--ink);transition:border-color .15s}
@@ -434,7 +434,7 @@ nav{align-items:center}nav a.navcta{background:none;color:var(--tan);font-weight
 .fneeds{grid-column:2;display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 0!important}.fneeds span{font-size:12.5px;font-weight:600;line-height:1.3;padding:4px 10px;border-radius:99px;background:#F3E6CF;color:#3A2E22}.fneeds span.free{background:#E7F0E4;color:#2F5A2A}
 .hsearch{display:block;max-width:560px;margin-top:14px}.hsearch input{width:100%;min-height:50px;padding:0 16px;font:16px Inter,system-ui,sans-serif;border:1.5px solid #CFC6B8;border-radius:12px;background:#fff;color:var(--ink)}
 .hsearch input:focus-visible{outline:3px solid var(--accent);outline-offset:1px}#hnone{color:var(--muted)}
-@media(max-width:600px){header.top nav{flex-wrap:wrap;overflow:visible;-webkit-mask-image:none;mask-image:none;margin:0 -6px;gap:2px}header.top nav a{padding:10px 7px}.guide>li{padding:16px 16px 16px 58px}.guide>li::before{left:14px;top:16px}nav a.navcta{margin-left:2px;padding:10px 12px}}
+@media(max-width:600px){header.top nav{flex-wrap:wrap;overflow:visible;-webkit-mask-image:none;mask-image:none;margin:0 -6px;gap:2px}header.top nav a{padding:10px 7px}.guide>li{padding:16px 16px 16px 58px}.guide>li::before{left:14px;top:16px}}
 """
 
 

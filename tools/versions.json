@@ -7390,5 +7390,41 @@
 "2026-12-07",
 "Fix",
 "Seven-stop alert slider and steadier permission prompts"
+],
+[
+"A0.38",
+"2026-12-07",
+"Fix",
+"Copied keys are hidden in the clipboard preview"
+],
+[
+"A0.39",
+"2026-12-07",
+"Fix",
+"People search tidied and parked battery savings"
+],
+[
+"A0.40",
+"2026-12-07",
+"Fix",
+"Radio sweep rest fix, completes A0.39"
+],
+[
+"A0.41",
+"2026-12-07",
+"Improvement",
+"Four different tire pressures and clearer detector standby"
+],
+[
+"A0.42",
+"2026-12-08",
+"Fix",
+"Detectors stay on standby longer while parked"
+],
+[
+"A0.43",
+"2026-12-08",
+"Fix",
+"Detector standby fix, completes A0.42"
 ]
 ]

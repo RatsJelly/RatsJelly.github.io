@@ -7426,5 +7426,101 @@
 "2026-12-08",
 "Fix",
 "Detector standby fix, completes A0.42"
+],
+[
+"A0.44",
+"2026-12-08",
+"Fix",
+"Map alert card no longer overlapped by the Backtrack button"
+],
+[
+"A0.45",
+"2026-12-08",
+"Feature",
+"Glovebox notification gets Radio and Detector shortcut boxes"
+],
+[
+"A0.46",
+"2026-12-08",
+"Fix",
+"Welcome screen ignores stray taps between permission prompts"
+],
+[
+"A0.47",
+"2026-12-08",
+"Feature",
+"Alerts on nearby ADT/Honeywell alarm sensor reports"
+],
+[
+"A0.48",
+"2026-12-08",
+"Fix",
+"Fewer false rollover SOS alerts"
+],
+[
+"A0.49",
+"2026-12-08",
+"Feature",
+"Detector tab, messaging and map layout tidied"
+],
+[
+"A0.50",
+"2026-12-08",
+"Fix",
+"Review fixes for alarm relay and map find pins"
+],
+[
+"A0.51",
+"2026-12-08",
+"Build",
+"First release APK"
+],
+[
+"A0.52",
+"2026-12-08",
+"Fix",
+"Detector reconnect proof fix"
+],
+[
+"A0.53",
+"2026-12-08",
+"Fix",
+"Detector proof check fixed after reconnect"
+],
+[
+"A0.54",
+"2026-12-08",
+"Feature",
+"Automatic reconnect retry"
+],
+[
+"A0.55",
+"2026-12-08",
+"Feature",
+"Compact Detector Fleet card"
+],
+[
+"A0.56",
+"2026-12-08",
+"Fix",
+"Bluetooth detector updates fixed"
+],
+[
+"A0.57",
+"2026-12-08",
+"Fix",
+"More reliable Bluetooth updates"
+],
+[
+"A0.58",
+"2026-12-08",
+"Fix",
+"USB-C flashing and update sheet fixed"
+],
+[
+"A0.59",
+"2026-12-09",
+"Fix",
+"Name or ignore tags"
 ]
 ]

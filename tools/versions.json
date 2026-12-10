@@ -7522,5 +7522,71 @@
 "2026-12-09",
 "Fix",
 "Name or ignore tags"
+],
+[
+"A0.60",
+"2026-12-09",
+"Fix",
+"Encrypted lock on private-channel nodes and Mine tag on your own devices"
+],
+[
+"A0.62",
+"2026-12-09",
+"Fix",
+"Sub-GHz readings through another detector and tidier Radio tab"
+],
+[
+"A0.63",
+"2026-12-09",
+"Fix",
+"Aircraft overhead tag fixed and tidier tracker card"
+],
+[
+"A0.64",
+"2026-12-09",
+"Fix",
+"Detector connections card fits its list"
+],
+[
+"A0.65",
+"2026-12-09",
+"Fix",
+"Update mark on detector chips"
+],
+[
+"A0.66",
+"2026-12-09",
+"Fix",
+"Detector contact status fixed"
+],
+[
+"A0.67",
+"2026-12-09",
+"Improvement",
+"More listening time on the open message tab"
+],
+[
+"A0.68",
+"2026-12-09",
+"Build",
+"Build fix"
+],
+[
+"A0.69",
+"2026-12-09",
+"Feature",
+"Mesh text alerts with sound"
+],
+[
+"A0.70",
+"2026-12-09",
+"Feature",
+"Heard by note on sent texts and faster reconnect"
+],
+[
+"A0.71",
+"2026-12-09",
+"Fix",
+"Detectors keep reconnecting after an update"
 ]
 ]

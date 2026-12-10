@@ -9,7 +9,7 @@ the last number rolls over at 99 (0.0.99b -> 0.1.0b). Every site version before 
 import math, os, html, json, re
 import versions_page, review
 
-SITE_VERSION = "W0.34"
+SITE_VERSION = "W0.35"
 # Set True once rockcatlabs.com is bought and verified in GitHub: writes the CNAME file for the custom domain.
 USE_DOMAIN = True
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -703,7 +703,7 @@ detector = ("""
 <div class="nd">"""+ICONS["phone"]+"""<b>Your phone</b><span>With Trail Dash; it supplies the position</span></div>
 </div>
 @@USE@@
-<a class="cta" href="%s" style="margin-top:22px"><span><b>Open the installer</b><small>One click in Chrome or Edge on a computer, with the board plugged in by USB. After that, Trail Dash keeps it up to date.</small></span><i aria-hidden="true">&rarr;</i></a>
+<a class="cta" href="%s" style="margin-top:22px"><span><b>Open the installer</b><small>One click in Chrome or Edge on a computer, with the board plugged in by USB. After that, Trail Dash installs updates when your board has one.</small></span><i aria-hidden="true">&rarr;</i></a>
 <div class="needfoot">%s<span class="small muted">Detection builds on <a href="https://squachwatch.com/">SquachWatch</a>. Thank you.</span></div>
 </div>
 </section>
@@ -821,7 +821,7 @@ start = ("""
 <li><h3>Install the software</h3><p>Plug the board into a computer with a USB cable that carries data. Open the installer in Chrome or Edge and press Install. You only do this once.</p><a class="btn solid" href="%s">Open the installer</a><p class="small">On a phone? Open this page on a computer for this step.</p></li>
 <li><h3>Pair it with Trail Dash</h3><p>In Trail Dash, open &#8942; Settings &rarr; Dash Detector (or the welcome step Have a Dash Detector?) and tap it under Your detectors. The first phone to pair owns it.</p>
 <details><summary>My board has one button</summary><p>On a board with one button (Heltec V4, V4-R8 or V3, T-Beam Supreme, LilyGO T-Embed), first open its Menu and pick Pair a phone. When the app asks for a PIN, type the 6-digit code the board shows.</p></details></li>
-<li><h3>Leave it in your vehicle</h3><p>Plug it into any phone charger or car USB port. Trail Dash keeps it up to date from now on.</p></li>
+<li><h3>Leave it in your vehicle</h3><p>Plug it into any phone charger or car USB port. Trail Dash installs updates when your board has one.</p></li>
 </ol>
 <div class="nextbox" style="background:#fff"><b>Stuck on a step?</b><p>Help has fixes for the most common problems.</p><a class="btn" href="support.html#fixes">Get help</a></div>
 </div></section>

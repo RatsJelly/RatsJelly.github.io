@@ -9,7 +9,7 @@ the last number rolls over at 99 (0.0.99b -> 0.1.0b). Every site version before 
 import math, os, html, json, re
 import versions_page, review
 
-SITE_VERSION = "W0.37"
+SITE_VERSION = "W0.38"
 # Set True once rockcatlabs.com is bought and verified in GitHub: writes the CNAME file for the custom domain.
 USE_DOMAIN = True
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -698,7 +698,7 @@ detector = ("""
 @@DOES@@
 <section class="band" id="need"><div class="wrap"><h2>What you need</h2>
 <div class="needs">
-<div class="nd">"""+ICONS["chip"]+"""<b>A supported board</b><span>ESP32-S3 only. <a href="@@SETUPS@@">See recommended setups</a></span></div>
+<div class="nd">"""+ICONS["chip"]+"""<b>A supported board</b><span>ESP32-S3 only. <a href="@@SETUPS@@">See which board to buy</a></span></div>
 <div class="nd">"""+ICONS["power"]+"""<b>USB power</b><span>Any phone charger or car USB port</span></div>
 <div class="nd">"""+ICONS["phone"]+"""<b>Your phone</b><span>With Trail Dash; it supplies the position</span></div>
 </div>
@@ -711,7 +711,7 @@ detector = ("""
 """) % (FLASHER, DETECTOR, FLASHER, copyrow())
 
 BETA = '<span class="pill" style="margin:0 0 0 8px;vertical-align:middle;font-size:11px">Beta</span>'
-detector = detector.replace("@@BOARDS@@", FLASHER + "#boards").replace("@@SETUPS@@", FLASHER + "#setups")
+detector = detector.replace("@@BOARDS@@", FLASHER + "#boards").replace("@@SETUPS@@", FLASHER + "#boards")
 # What it does, grouped by situation (novice flow, owner 2026-12-06 8:58 AM): the old "What it watches for"
 # and "What you can do with it" lists, all 16 items kept; W0.12 adds key fobs, remotes and sensors (owner 5:36 PM).
 detector = detector.replace("@@DOES@@", """<section class="band" id="does"><div class="wrap"><h2>What it does</h2>
@@ -817,7 +817,7 @@ start = ("""
 <h2 class="nojs">Dash Detector</h2>
 <p class="muted"><b style="color:var(--ink)">You need:</b> Trail Dash on your phone, a supported board, and a computer with Chrome or Edge (once).</p>
 <ol class="guide">
-<li><h3>Get a board</h3><p>A small ready-made radio board; no soldering. The Heltec V4 and V4 touch kit are our tested picks. Only ESP32-S3 boards work, so check the name before you buy.</p><p><a href="%s#setups">Compare boards and printable cases &rarr;</a></p></li>
+<li><h3>Get a board</h3><p>A small ready-made radio board; no soldering. The Heltec V4 and V4 touch kit are our tested picks. Only ESP32-S3 boards work, so check the name before you buy.</p><p><a href="%s#boards">Compare boards and printable cases &rarr;</a></p></li>
 <li><h3>Install the software</h3><p>Plug the board into a computer with a USB cable that carries data. Open the installer in Chrome or Edge and press Install. You only do this once.</p><a class="btn solid" href="%s">Open the installer</a><p class="small">On a phone? Open this page on a computer for this step.</p></li>
 <li><h3>Pair it with Trail Dash</h3><p>In Trail Dash, open &#8942; Settings &rarr; Dash Detector (or the welcome step Have a Dash Detector?) and tap it under Your detectors. The first phone to pair owns it.</p>
 <details><summary>My board has one button</summary><p>On a board with one button (Heltec V4, V4-R8 or V3, T-Beam Supreme, LilyGO T-Embed), first open its Menu and pick Pair a phone. When the app asks for a PIN, type the 6-digit code the board shows.</p></details></li>

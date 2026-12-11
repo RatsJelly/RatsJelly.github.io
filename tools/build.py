@@ -9,7 +9,7 @@ the last number rolls over at 99 (0.0.99b -> 0.1.0b). Every site version before 
 import math, os, html, json, re
 import versions_page, review
 
-SITE_VERSION = "W0.38"
+SITE_VERSION = "W0.39"
 # Set True once rockcatlabs.com is bought and verified in GitHub: writes the CNAME file for the custom domain.
 USE_DOMAIN = True
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -963,7 +963,7 @@ def policy():
     t1 = "".join("<tr><td>%s</td><td>%s</td><td>%s</td></tr>" % tuple(map(html.escape, r)) for r in rows)
     t2 = "".join("<tr><td>%s</td><td>%s</td></tr>" % tuple(map(html.escape, r)) for r in perms)
     return """
-<section class="band paper"><div class="wrap"><h1>Privacy Policy</h1><p class="lead">Trail Dash and the Dash Detector (our small add-on radio), by Rockcat Labs. Effective December 6, 2026.</p>
+<section class="band paper"><div class="wrap"><h1>Privacy Policy</h1><p class="lead">Trail Dash and the Dash Detector (our small add-on radio), by Rockcat Labs. Effective December 9, 2026.</p>
 <nav class="toc" id="sections" aria-label="Sections"><a href="#summary">Short version</a><a href="#phone">On your phone</a><a href="#online">What goes online</a><a href="#public">What you send</a><a href="#permissions">Permissions</a><a href="#contact">Contact</a></nav></div></section>
 <section class="band policy"><div class="wrap">
 <h2 id="summary">The short version</h2>

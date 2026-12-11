@@ -7588,5 +7588,47 @@
 "2026-12-09",
 "Fix",
 "Detectors keep reconnecting after an update"
+],
+[
+"A0.72",
+"2026-12-10",
+"Fix",
+"Each detector keeps its own noise floor"
+],
+[
+"A0.73",
+"2026-12-10",
+"Feature",
+"Settings and Dash layout tidied"
+],
+[
+"A0.74",
+"2026-12-10",
+"Feature",
+"Show more link for Around you"
+],
+[
+"A0.75",
+"2026-12-10",
+"Feature",
+"Flash MeshCore for more boards"
+],
+[
+"A0.76",
+"2026-12-10",
+"Fix",
+"Steadier detector links and longer battery life"
+],
+[
+"A0.77",
+"2026-12-10",
+"Fix",
+"Radio stays connected 2 min for quick taps"
+],
+[
+"A0.78",
+"2026-12-10",
+"Fix",
+"Standby detectors relink correctly"
 ]
 ]

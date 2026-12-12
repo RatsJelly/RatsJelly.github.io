@@ -9,7 +9,7 @@ the last number rolls over at 99 (0.0.99b -> 0.1.0b). Every site version before 
 import math, os, html, json, re
 import versions_page, review
 
-SITE_VERSION = "W0.48"
+SITE_VERSION = "W0.49"
 # Set True once rockcatlabs.com is bought and verified in GitHub: writes the CNAME file for the custom domain.
 USE_DOMAIN = True
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -763,12 +763,12 @@ detector = detector.replace("@@DOES@@", """<section class="band" id="does"><div 
            ('lock', 'Private by design', 'Your location goes out only when you choose. What it hears stays on your phone.'),
            ('chip', 'Stays up to date', 'Signed updates over Bluetooth; a failed one keeps the old version.')])))
 detector = detector.replace("@@USE@@", '<h3 id="use" style="margin:34px 0 16px;font-size:24px">Using the Dash Detector</h3>' +
-    feats([('phone', 'Pair in a minute', 'In Trail Dash, open &#8942; Settings &rarr; Dash Detector (or the welcome step Have a Dash Detector?) and tap it under Your detectors. The first phone to pair owns it and reconnects by itself. After that it has its own Detector tab.<span class="pairnew" hidden> On a board with one button (Heltec V4, V4-R8 or V3, T-Beam Supreme, LilyGO T-Embed), first open its Menu and pick Pair a phone; when the app asks for a PIN, type the 6-digit code the board shows.</span>'),
-           ('bell', 'When it finds something', 'Your phone alerts you, and the find shows in the Detector tab and on the map. With no phone nearby, the Dash Detector&rsquo;s own screen lights up instead.'),
+    feats([('phone', 'Pair in a minute', 'In Trail Dash, open &#8942; Settings &rarr; Dash Detector (or the welcome step Have a Dash Detector?) and tap it under Your detectors. The first phone to pair owns it and reconnects by itself. After that it has its own Guard tab.<span class="pairnew" hidden> On a board with one button (Heltec V4, V4-R8 or V3, T-Beam Supreme, LilyGO T-Embed), first open its Menu and pick Pair a phone; when the app asks for a PIN, type the 6-digit code the board shows.</span>'),
+           ('bell', 'When it finds something', 'Your phone alerts you, and the find shows in the Guard tab and on the map. With no phone nearby, the Dash Detector&rsquo;s own screen lights up instead.'),
            ('gauge', 'Its screen', 'Shows status, recent finds and messages. It stays dark while your phone is connected, because your phone is the display.'),
            ('scan', 'How close is it?', 'Each find is rated from very close to very far. Treat it as a hint, not a distance: walls, bags and pockets weaken signals.'),
            ('pin', 'Tags', '&ldquo;Owner not nearby&rdquo; means a tag is away from the person it belongs to. If one keeps following you, take it seriously. Mark your own tags as yours so they stop alerting.'),
-           ('campwatch', 'Camp watch' + BETA, 'Tells you when a new phone shows up near camp. Turn it on from the Detector tab, or let it start by itself once you&rsquo;ve been parked for 10 minutes.')]))
+           ('campwatch', 'Camp watch' + BETA, 'Tells you when a new phone shows up near camp. Turn it on from the Guard tab, or let it start by itself once you&rsquo;ve been parked for 10 minutes.')]))
 detector = detector.replace("@@DGLOSS@@", glossary([
     ("LoRa", "Long-range, low-power radio. It carries short texts for miles without cell service or a license."),
     ("Meshtastic and MeshCore", "Two free, popular networks for texting over LoRa. Your Dash Detector can use either."),
@@ -884,7 +884,7 @@ mailBtn.addEventListener('click',()=>{const d=val();if(!ok(d))return;mailto(d);f
 const HINTS={
  'Trail Dash app':'Screen or feature (dash, map, radio, alerts, Glovebox…):\\nWhat you did:\\nWhat happened:\\nWhat you expected:\\nVehicle year, make and model (if it matters):\\nPhone model and Android version:\\nTrail Dash version (Settings > About):',
  'User interface':'Screen or menu:\\nWhat looks wrong or is hard to use:\\nWhat you expected:\\nPortrait or landscape (phone or Android Auto):\\nLight or dark theme, and any larger text or display size setting:\\nPhone model and Android version:\\nTrail Dash version (Settings > About):\\nA screenshot helps: reply to our answer with it attached.',
- 'Dash Detector':'Board (for example Heltec V4 or V4 touch kit):\\nFirmware version (Detector tab > Firmware):\\nInstalled with (web installer or the app):\\nWhat you did:\\nWhat happened:\\nPhone model and Android version:\\nTrail Dash version (Settings > About):',
+ 'Dash Detector':'Board (for example Heltec V4 or V4 touch kit):\\nFirmware version (Guard tab > Firmware):\\nInstalled with (web installer or the app):\\nWhat you did:\\nWhat happened:\\nPhone model and Android version:\\nTrail Dash version (Settings > About):',
  'Connected devices':'Device make and model (OBD2 adapter, sensor, dash cam…):\\nConnection (Bluetooth, Wi-Fi or USB):\\nVehicle year, make and model (for OBD2):\\nWhat you did:\\nWhat happened:\\nPhone model and Android version:\\nTrail Dash version (Settings > About):',
  'Radio report':'Radio make and model:\\nRadio firmware version:\\nConnection (USB-C, Bluetooth or programming cable):\\nFeature used (control, programming, scanning or APRS):\\nWorks, or what went wrong:\\nPhone model and Android version:\\nTrail Dash version (Settings > About):',
  'Partnership or press':'Organization:\\nYour role:\\nWhat you have in mind:\\nTimeline (if any):\\nWebsite or links:',

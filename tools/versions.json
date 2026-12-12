@@ -7630,5 +7630,41 @@
 "2026-12-10",
 "Fix",
 "Standby detectors relink correctly"
+],
+[
+"A0.79",
+"2026-12-11",
+"Fix",
+"Learn takes only devices within about 1-2 m"
+],
+[
+"A0.80",
+"2026-12-11",
+"Feature",
+"Two nearby LoRa detectors stay linked, one for Meshtastic and one for MeshCore, and share the band scanning"
+],
+[
+"A0.81",
+"2026-12-11",
+"Fix",
+"Scan split sweep timing estimate fixed"
+],
+[
+"A0.82",
+"2026-12-11",
+"Feature",
+"Use it responsibly notice on the About page and when a detector first links"
+],
+[
+"A0.84",
+"2026-12-11",
+"Feature",
+"Shorter Use it responsibly notice"
+],
+[
+"A0.85",
+"2026-12-11",
+"Feature",
+"A detector reached through another detector's Wi-Fi hop keeps its Meshtastic or MeshCore role"
 ]
 ]

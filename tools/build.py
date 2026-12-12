@@ -9,7 +9,7 @@ the last number rolls over at 99 (0.0.99b -> 0.1.0b). Every site version before 
 import math, os, html, json, re
 import versions_page, review
 
-SITE_VERSION = "W0.45"
+SITE_VERSION = "W0.46"
 # Set True once rockcatlabs.com is bought and verified in GitHub: writes the CNAME file for the custom domain.
 USE_DOMAIN = True
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -714,7 +714,7 @@ trail = trail.replace("@@EXAMPLES@@", feats([
 
 detector = ("""
 <section class="band hero"><div class="wrap">
-<div class="rise"><div class="eyebrow">Add-on for Trail Dash</div><h1 class="h1diy">Dash Detector <span class="pill diy">DIY Add-on</span></h1><p class="lead">A small radio board you leave in your vehicle. It watches for trouble and tells your phone.</p>
+<div class="rise"><div class="eyebrow">Add-on for Trail Dash</div><h1 class="h1diy">Dash Detector <span class="pill diy">DIY Add-on</span></h1><p class="lead">A small radio board for your vehicle. Bring one with you for camp, hikes and group trips. It watches for trouble and tells your phone.</p>
 <p><span class="pill red">Coming soon</span></p>
 <div class="inshort"><b>In short</b><ul><li>Warns you about trackers that follow you and strangers near camp</li><li>Spots gas-pump card skimmers, drones, hidden cameras and Wi-Fi blocking</li><li>Names key fobs, remotes and weather and tire sensors it hears (needs the LilyGO T-Embed board)</li><li>Lets your group text with no cell signal, and sends an SOS with your position</li><li>Several Dash Detectors share alerts and guard camp together</li><li>Works with Trail Dash and updates safely from your phone</li><li>What it hears stays on your phone; your location goes out only when you choose</li></ul></div>
 <div class="btns fill"><a class="btn solid" href="start.html#detector">Get started</a><a class="btn" href="%s">Open the installer</a></div></div>

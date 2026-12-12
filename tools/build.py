@@ -9,7 +9,7 @@ the last number rolls over at 99 (0.0.99b -> 0.1.0b). Every site version before 
 import math, os, html, json, re
 import versions_page, review
 
-SITE_VERSION = "W0.50"
+SITE_VERSION = "W0.51"
 # Set True once rockcatlabs.com is bought and verified in GitHub: writes the CNAME file for the custom domain.
 USE_DOMAIN = True
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -170,8 +170,8 @@ DETECTOR = ('<svg class="scene" viewBox="0 -28 600 408" role="img" aria-label="T
   '<text x="226" y="218" class="oled">TRAIL DASH</text><text x="226" y="236" class="oled">2 alerts</text><text x="226" y="250" class="oled dim">mesh ok</text>'
   '<circle cx="372" cy="226" r="14" fill="#C2462A"/><text x="372" y="230" class="sos">SOS</text>'
   '<path d="M206,284 H394" stroke="#000" stroke-opacity=".25" stroke-width="2"/>'
-  # tracker tag
-  '<g transform="translate(80 120)"><rect x="-26" y="-26" width="52" height="52" rx="16" fill="#E8D0A6"/><circle r="9" fill="none" stroke="#2A231E" stroke-width="4"/>'
+  # tag (shared tag symbol, scaled into the badge)
+  '<g transform="translate(80 120)"><rect x="-26" y="-26" width="52" height="52" rx="16" fill="#E8D0A6"/><g transform="translate(-18 -18) scale(1.5)" fill="none" stroke="#2A231E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12 8 6h12v12H8z"/><circle cx="7.6" cy="12" r="1.2"/><path d="M13 10.2a2.6 2.6 0 0 1 0 3.6"/><path d="M15.6 8.4a5.2 5.2 0 0 1 0 7.2"/></g>'
   '<text y="52" class="lab">tag</text></g>'
   # drone
   '<g transform="translate(520 92)" fill="none" stroke="#E8D0A6" stroke-width="4"><path d="M-20,-14 L20,14 M20,-14 L-20,14"/><circle cx="-22" cy="-16" r="10"/>'
@@ -221,6 +221,9 @@ ICONS = {
   'aprs': ic('<g stroke-width="2.2"><g transform="translate(-1.6 -6.4) scale(1.3)" stroke-width="1.7"><path d="M5 27.36 C5 27.36 1.6 23.79 1.6 20.9 A3.4 3.4 0 0 1 8.4 20.9 C8.4 23.79 5 27.36 5 27.36 Z"/><circle cx="5" cy="20.9" r="1.12" fill="currentColor" stroke="none"/></g><g transform="translate(10.8 1.2) scale(0.95)" stroke-width="2.2"><path d="M12 9.5 L12 21"/><path d="M10.4 7.3a1.6 1.6 0 1 0 3.2 0a1.6 1.6 0 1 0 -3.2 0Z" fill="currentColor" stroke="none"/><path d="M8.6 4.3a4.7 4.7 0 0 0 0 6"/><path d="M15.4 4.3a4.7 4.7 0 0 1 0 6"/><path d="M5.6 2a8.6 8.6 0 0 0 0 10.6"/><path d="M18.4 2a8.6 8.6 0 0 1 0 10.6"/></g><path d="M4.9 14.4 C5.6 10.6 9.4 8.6 14.6 8.4" stroke-width="2" stroke-dasharray="0.1 2.25"/></g>'),
   'trigger': ic('<circle cx="7" cy="17" r="3.8" stroke-width="2"/><path d="M10.8 17 H17.8 L23 6.5 M26.8 13.5 L21.4 24.5" stroke-width="2"/>'),
   'campwatch': ic('<path d="M12.5 5 L27 28.2 M19.5 5 L5 28.2 M3 28.8 H29" stroke-width="2.2"/><path d="M3.6 10.5 A9 9 0 0 0 3.6 20.5 M6.6 12.7 A5 5 0 0 0 6.6 18.3 M28.4 10.5 A9 9 0 0 1 28.4 20.5 M25.4 12.7 A5 5 0 0 1 25.4 18.3" stroke-width="2"/>'),
+  # tag: luggage tag with signal arcs, Rockcat Labs original (APP hand-off claude/tag-symbol-handoff.md, owner Dec 12 6:04 AM "Use option a");
+  # the one tag symbol everywhere, kept on its own 24 x 24 grid with a 2 px stroke exactly as drawn
+  'tag': '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12 8 6h12v12H8z"/><circle cx="7.6" cy="12" r="1.2"/><path d="M13 10.2a2.6 2.6 0 0 1 0 3.6"/><path d="M15.6 8.4a5.2 5.2 0 0 1 0 7.2"/></svg>',
   'chip': ic('<rect x="8" y="8" width="16" height="16" rx="2"/><path d="M12 4 V8 M16 4 V8 M20 4 V8 M12 24 V28 M16 24 V28 M20 24 V28 M4 12 H8 M4 20 H8 M24 12 H28 M24 20 H28"/>'),
 }
 
@@ -747,7 +750,7 @@ detector = detector.replace("@@DOES@@", """<section class="band" id="does"><div 
            ('people', 'Bring a friend' + BETA, 'Approve a friend&rsquo;s phone so you can text each other at camp.'),
            ('shield', 'Use several together' + BETA, 'Your Dash Detectors share alerts and guard camp together.')])
     + '<div class="group" id="road">On the road</div>' + feats([
-           ('pin', 'Tags that follow you', 'AirTags and similar tags that keep showing up wherever you go.'),
+           ('tag', 'Tags that follow you', 'AirTags and similar tags that keep showing up wherever you go.'),
            ('fob', 'Key fobs, remotes and sensors' + BETA, 'Names key fobs, weather and tire sensors and remotes it hears, and shows them on the map.'),
            ('cardsig', 'Card skimmers', 'Hidden Bluetooth readers in gas pumps.'),
            ('camsig', 'Police and surveillance gear', 'Known patrol and surveillance radio signals.'),
@@ -767,7 +770,7 @@ detector = detector.replace("@@USE@@", '<h3 id="use" style="margin:34px 0 16px;f
            ('bell', 'When it finds something', 'Your phone alerts you, and the find shows in the Guard tab and on the map. With no phone nearby, the Dash Detector&rsquo;s own screen lights up instead.'),
            ('gauge', 'Its screen', 'Shows status, recent finds and messages. It stays dark while your phone is connected, because your phone is the display.'),
            ('scan', 'How close is it?', 'Each find is rated from very close to very far. Treat it as a hint, not a distance: walls, bags and pockets weaken signals.'),
-           ('pin', 'Tags', '&ldquo;Owner not nearby&rdquo; means a tag is away from the person it belongs to. If one keeps following you, take it seriously. Mark your own tags as yours so they stop alerting.'),
+           ('tag', 'Tags', '&ldquo;Owner not nearby&rdquo; means a tag is away from the person it belongs to. If one keeps following you, take it seriously. Mark your own tags as yours so they stop alerting.'),
            ('campwatch', 'Camp watch' + BETA, 'Tells you when a new phone shows up near camp. Turn it on from the Guard tab, or let it start by itself once you&rsquo;ve been parked for 10 minutes.')]))
 detector = detector.replace("@@DGLOSS@@", glossary([
     ("LoRa", "Long-range, low-power radio. It carries short texts for miles without cell service or a license."),

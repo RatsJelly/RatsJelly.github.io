@@ -9,7 +9,7 @@ the last number rolls over at 99 (0.0.99b -> 0.1.0b). Every site version before 
 import math, os, html, json, re
 import versions_page, review
 
-SITE_VERSION = "W0.41"
+SITE_VERSION = "W0.42"
 # Set True once rockcatlabs.com is bought and verified in GitHub: writes the CNAME file for the custom domain.
 USE_DOMAIN = True
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -780,10 +780,7 @@ support = ("""
 <details><summary>Is there an iPhone version?</summary><p>In development. Android and Android Auto come first.</p></details>
 </div></section>
 <section class="band" id="responsible"><div class="wrap"><h2>Use it responsibly</h2>
-<p>Trail Dash and the Dash Detector help you see what&rsquo;s around you and protect yourself. You&rsquo;re responsible for following the laws where you use them. This is general information, not legal advice.</p>
-<p><b>Don&rsquo;t use it to follow anyone.</b> In California, Penal Code 637.7 says no person or business may use an electronic tracking device to find out where a person is or where they go. Many other states have similar laws, and stalking laws apply everywhere. Trail Dash logs when and where it saw an item tracker such as an AirTag. Use those logs only to check whether something is tracking you, never to keep tabs on someone else.</p>
-<p><b>Don&rsquo;t replay or jam signals.</b> Picking up key fob and remote signals is fine. Replaying a signal to open a car, garage or gate you don&rsquo;t own is against the law, and so is jamming any signal. If you transmit on any radio band, including 315, 318 and 433&nbsp;MHz, follow the FCC rules for that band.</p>
-<p><b>Keep what you pick up to yourself.</b> Federal law limits sharing or using radio messages that weren&rsquo;t meant for you. Trail Dash keeps its logs on your phone and sends them nowhere unless you export or share them, so think before you do.</p>
+<p>Trail Dash and the Dash Detector show you the signals around you. They only listen to the devices they find and never send anything to them. Follow all local laws and regulations where you use them.</p>
 </div></section>
 <section class="band paper" id="contact"><div class="wrap split">
 <div><h2>Still stuck? Write to us</h2><p class="muted">Pick what it is about; the message box shows which details help most.</p>%s

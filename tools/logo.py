@@ -16,7 +16,7 @@ def lockup(color, text):
 OG = ('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630"><rect width="1200" height="630" fill="#141110"/>'
       '<g transform="translate(110 175) scale(1.4)" %s>%s</g>'
       '<text x="460" y="300" font-family="Inter, Segoe UI, sans-serif" font-weight="700" font-size="92" fill="#F3E6CF" letter-spacing="-2">Rockcat Labs</text>'
-      '<text x="464" y="370" font-family="Inter, Segoe UI, sans-serif" font-size="34" fill="#BFB3A2">Trail Dash and the Trail Dash Detector</text>'
+      '<text x="464" y="370" font-family="Inter, Segoe UI, sans-serif" font-size="34" fill="#BFB3A2">Trail Dash and the Trail Dash Guard</text>'
       '<text x="464" y="420" font-family="Inter, Segoe UI, sans-serif" font-size="30" fill="#E8D0A6">Coming soon</text></svg>') % (G % (TAN, 10), MARK_PATHS)
 files = {
   "og-image.svg": OG,

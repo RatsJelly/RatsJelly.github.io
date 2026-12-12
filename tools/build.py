@@ -9,7 +9,7 @@ the last number rolls over at 99 (0.0.99b -> 0.1.0b). Every site version before 
 import math, os, html, json, re
 import versions_page, review
 
-SITE_VERSION = "W0.43"
+SITE_VERSION = "W0.44"
 # Set True once rockcatlabs.com is bought and verified in GitHub: writes the CNAME file for the custom domain.
 USE_DOMAIN = True
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -480,7 +480,31 @@ PAIRNEW_JS = r"""fetch('/trail-dash/manifest/heltec_v4.json',{cache:'no-store'})
  const a=k(m.version),b=k('0.0.17b');let ge=true;for(let i=0;i<Math.max(a.length,b.length);i++){const x=a[i]||0,y=b[i]||0;if(x!==y){ge=x>y;break}}
  if(ge)document.querySelectorAll('.pairnew').forEach(e=>e.hidden=false)}).catch(()=>{});"""
 
+# Product rename (owner Dec 11 2026 8:47-8:56 PM, APP hand-off claude/rename-trail-dash-guard-handoff.md):
+# "Dash Detector" is now "Trail Dash Guard" on first use in a page, "Guard" after that. Applied to every
+# rendered page, so older wording in versions.json and elsewhere follows. URLs and file names are unchanged.
+_RN = re.compile(r"(?:Trail )?Dash Detector(s?)")
+_RN_KEEP = ("Trail Dash and the Dash Detector show you", "Trail Dash and the Trail Dash Guard show you")
+def rename_product(page):
+    head, sep, body = page.partition("<body")
+    head = _RN.sub(lambda m: "Trail Dash Guard" + m.group(1), head)
+    body = body.replace(*_RN_KEEP)
+    start = body.find("<main>")
+    if start < 0: start = 0
+    body = _RN.sub(lambda m: "Trail Dash Guard" + m.group(1), body[:start]) + body[start:]   # menu and banner: full name
+    seen = [_RN_KEEP[1] in body[start:].split("Dash Detector")[0] if "Dash Detector" in body[start:] else False]
+    def sub(m):
+        if not seen[0]:
+            seen[0] = True
+            return "Trail Dash Guard" + m.group(1)
+        return "Guard" + m.group(1)
+    body = body[:start] + _RN.sub(sub, body[start:])
+    return head + sep + body
+
 def shell(fname, title, desc, body, extra_js="", base=""):
+    return rename_product(_shell(fname, title, desc, body, extra_js, base))
+
+def _shell(fname, title, desc, body, extra_js="", base=""):
     pages = ([] if PRIVACY_OFFLINE else [("privacy.html", "Privacy")]) if OFFLINE else NAV
     if fname == "privacy.html": pages = NAV   # owner 2026-12-03 11:30: privacy page has the normal menu
     nav = "".join('<a href="%s"%s%s>%s</a>' % (f, ' class="navcta"' if f == "start.html" else '', ' aria-current="page"' if f == fname else '', t) for f, t in pages)
@@ -1021,9 +1045,9 @@ CREDITS_LIST = [
     ("CHIRP", "Radio programming (Android port)", "GNU GPL v3", "https://www.chirpmyradio.com/"),
     ("OkHttp", "Network requests", "Apache 2.0", "https://square.github.io/okhttp"),
     ("ZXing", "QR codes", "Apache 2.0", "https://github.com/zxing/zxing"),
-    ("NimBLE-Arduino 2.5.2", "The Detector&rsquo;s Bluetooth", "Apache 2.0", "https://github.com/h2zero/NimBLE-Arduino"),
-    ("LovyanGFX 1.3.0", "The Detector&rsquo;s screens", "FreeBSD (BSD-2)", "https://github.com/lovyan03/LovyanGFX"),
-    ("Arduino core for ESP32", "The Detector&rsquo;s firmware base", "LGPL-2.1", "https://github.com/espressif/arduino-esp32"),
+    ("NimBLE-Arduino 2.5.2", "The Guard&rsquo;s Bluetooth", "Apache 2.0", "https://github.com/h2zero/NimBLE-Arduino"),
+    ("LovyanGFX 1.3.0", "The Guard&rsquo;s screens", "FreeBSD (BSD-2)", "https://github.com/lovyan03/LovyanGFX"),
+    ("Arduino core for ESP32", "The Guard&rsquo;s firmware base", "LGPL-2.1", "https://github.com/espressif/arduino-esp32"),
 ]
 CREDITS = ('<section class="band paper" id="credits"><div class="wrap"><h2>Open-source credits</h2>'
     '<p class="muted">Trail Dash and the Dash Detector are built with these open-source projects. Thank you to everyone who makes them. Each is used under its own licence, and the app lists them all in its credits.</p>'

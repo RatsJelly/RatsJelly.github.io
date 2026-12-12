@@ -9,7 +9,7 @@ the last number rolls over at 99 (0.0.99b -> 0.1.0b). Every site version before 
 import math, os, html, json, re
 import versions_page, review
 
-SITE_VERSION = "W0.44"
+SITE_VERSION = "W0.45"
 # Set True once rockcatlabs.com is bought and verified in GitHub: writes the CNAME file for the custom domain.
 USE_DOMAIN = True
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -492,6 +492,7 @@ def rename_product(page):
     start = body.find("<main>")
     if start < 0: start = 0
     body = _RN.sub(lambda m: "Trail Dash Guard" + m.group(1), body[:start]) + body[start:]   # menu and banner: full name
+    body = re.sub(r'(<nav aria-label="Main">.*?</nav>)', lambda m: m.group(1).replace(">Trail Dash Guard</a>", ">Guard</a>"), body, count=1, flags=re.S)   # owner 9:02 PM: "call it Guard here"
     seen = [_RN_KEEP[1] in body[start:].split("Dash Detector")[0] if "Dash Detector" in body[start:] else False]
     def sub(m):
         if not seen[0]:

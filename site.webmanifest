@@ -1,0 +1,25 @@
+{
+  "name": "Rockcat Labs",
+  "short_name": "Rockcat Labs",
+  "start_url": "/",
+  "display": "browser",
+  "background_color": "#141110",
+  "theme_color": "#141110",
+  "icons": [
+    {
+      "src": "/logo/rockcat-icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/logo/rockcat-icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}
